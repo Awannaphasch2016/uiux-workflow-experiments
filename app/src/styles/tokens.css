@@ -1,0 +1,55 @@
+/* Studio Ledger design tokens (from Figma variables) */
+:root {
+  --color-paper: #f2ede3;
+  --color-sheet: #fbf8f2;
+  --color-sunk: #e9e2d4;
+  --color-rule: #dcd3c2;
+  --color-rule-strong: #b8ac97;
+  --color-ink: #1b2130;
+  --color-ink-2: #474c57;
+  --color-ink-3: #6c695f;
+  --color-seal: #b03a24;
+  --color-moss: #3d6047;
+  --color-ochre: #8c5a0e;
+  --color-ochre-tint: #f3e7cf;
+  --color-moss-tint: #e0e9dd;
+  --color-seal-tint: #f4ddd6;
+  --color-on-ink: #fbf8f2;
+
+  --font-display: 'Trirong', 'Sarabun', Georgia, serif;
+  --font-body: 'IBM Plex Sans Thai Looped', 'Sarabun', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --radius: 3px;
+  --radius-thumb: 2px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --touch: 44px;
+  --button-h: 52px;
+  --focus-ring: 0 0 0 2px var(--color-sheet), 0 0 0 4px var(--color-ink);
+  --shadow-pop: 0 8px 28px rgba(27, 33, 48, 0.22);
+}
+
+/* Type scale */
+.t-display-l { font: 600 26px/38px var(--font-display); }
+.t-display-m { font: 500 20px/30px var(--font-display); }
+.t-figure-hero { font: 500 34px/44px var(--font-display); }
+.t-title-client { font: 500 17px/26px var(--font-display); }
+.t-body-m { font: 400 15px/24px var(--font-body); }
+.t-body-s { font: 400 13px/20px var(--font-body); }
+.t-label-m { font: 500 15px/22px var(--font-body); }
+.t-label-s { font: 500 12px/18px var(--font-body); }
+.t-overline { font: 600 12px/18px var(--font-body); }
+.t-caption { font: 400 12px/18px var(--font-body); }
+.t-figure-m { font: 500 17px/24px var(--font-display); }
+.t-figure-s { font: 400 14px/20px var(--font-display); }
+.t-mono-id { font: 400 11.5px/16px var(--font-mono); letter-spacing: 0.23px; }
+.t-mono-id-strong { font: 500 12.5px/18px var(--font-mono); letter-spacing: 0.125px; }
+.t-num { font-variant-numeric: tabular-nums; }
