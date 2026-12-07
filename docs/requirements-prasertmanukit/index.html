@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สรุปความต้องการและแผนพัฒนาระบบ — Bank Studio / Luminos | NISIA Studio</title>
+<style>
+  @font-face { font-family: "Sarabun"; font-weight: 400; src: url("assets/fonts/sarabun-thai-400-normal.woff2") format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+  @font-face { font-family: "Sarabun"; font-weight: 400; src: url("assets/fonts/sarabun-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Sarabun"; font-weight: 500; src: url("assets/fonts/sarabun-thai-500-normal.woff2") format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+  @font-face { font-family: "Sarabun"; font-weight: 500; src: url("assets/fonts/sarabun-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Sarabun"; font-weight: 600; src: url("assets/fonts/sarabun-thai-600-normal.woff2") format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+  @font-face { font-family: "Sarabun"; font-weight: 600; src: url("assets/fonts/sarabun-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Sarabun"; font-weight: 700; src: url("assets/fonts/sarabun-thai-700-normal.woff2") format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+  @font-face { font-family: "Sarabun"; font-weight: 700; src: url("assets/fonts/sarabun-latin-700-normal.woff2") format("woff2"); }
+
+  :root {
+    --blue: #1f4fd8;
+    --blue-soft: #eef2fd;
+    --ink: #141414;
+    --muted: #5b6170;
+    --line: #dfe3ea;
+    --bg: #f5f6f8;
+    --orange: #ef7d22;
+    --orange-soft: #fdf1e6;
+    --green: #1f8a52;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Sarabun", system-ui, sans-serif; font-size: 14.5px; line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+  .page {
+    max-width: 210mm; margin: 24px auto; background: #fff;
+    padding: 18mm 16mm; box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  }
+  h1, h2, h3 { line-height: 1.3; margin: 0; }
+  h2 {
+    font-size: 19px; font-weight: 700; margin: 26px 0 12px; padding: 6px 0 6px;
+    border-bottom: 2px solid var(--ink);
+  }
+  h2 .no { color: var(--blue); font-weight: 700; margin-right: 10px; }
+  h3 { font-size: 15.5px; font-weight: 700; margin: 18px 0 8px; }
+  p { margin: 0 0 8px; }
+  ul { margin: 4px 0 8px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12.5px; }
+
+  /* Header */
+  .doc-head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+  .doc-head img { width: 92px; height: auto; }
+  .company { text-align: right; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .company strong { color: var(--ink); font-size: 15px; }
+  .title-block { margin: 22px 0 14px; }
+  .eyebrow { color: var(--blue); font-weight: 600; letter-spacing: .04em; font-size: 12.5px; text-transform: uppercase; }
+  .title-block h1 { font-size: 25px; font-weight: 700; margin-top: 4px; }
+  .title-block .sub { color: var(--muted); margin-top: 4px; }
+
+  table { width: 100%; border-collapse: collapse; }
+  .meta td { padding: 5px 10px; border: 1px solid var(--line); font-size: 13.5px; vertical-align: top; }
+  .meta td:nth-child(odd) { background: var(--bg); width: 19%; font-weight: 600; white-space: nowrap; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 4px; }
+  .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .kpi .v { font-size: 22px; font-weight: 700; line-height: 1.2; }
+  .kpi .l { font-size: 12.5px; color: var(--muted); }
+  .kpi.accent { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .kpi.accent .l { color: #dbe4ff; }
+
+  .callout { background: var(--blue-soft); border-left: 4px solid var(--blue); padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 10px 0; }
+  .callout.warn { background: var(--orange-soft); border-left-color: var(--orange); }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; break-inside: avoid; }
+  .card h3 { margin-top: 0; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 99px; background: var(--bg); color: var(--muted); border: 1px solid var(--line); white-space: nowrap; }
+  .tag.must { background: #1414140d; color: var(--ink); border-color: #14141433; }
+  .tag.should { background: var(--blue-soft); color: var(--blue); border-color: #1f4fd833; }
+  .tag.could { background: #fff; color: var(--muted); }
+  .tag.tbc { background: var(--orange-soft); color: #b55a10; border-color: #ef7d2244; }
+
+  .req { font-size: 13.5px; }
+  .req th { text-align: left; font-weight: 600; background: var(--ink); color: #fff; padding: 6px 8px; font-size: 12.5px; }
+  .req td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .req td:first-child { white-space: nowrap; font-weight: 600; color: var(--blue); width: 62px; }
+  .req td:last-child { width: 72px; text-align: right; }
+  .req tr { break-inside: avoid; }
+  .req thead, .req tr:first-child { break-after: avoid; }
+
+  .module { break-inside: auto; }
+  .module-head { display: flex; justify-content: space-between; align-items: baseline; margin: 20px 0 6px; }
+  .module-head h3 { margin: 0; }
+
+  /* Phase plan */
+  .gantt { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 10px 0 14px; break-inside: avoid; }
+  .g-scale, .g-row { display: grid; grid-template-columns: 170px 1fr; gap: 10px; align-items: center; }
+  .g-scale .ticks { display: grid; grid-template-columns: repeat(6, 1fr); font-size: 11.5px; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  .g-row { margin-top: 8px; font-size: 13px; }
+  .g-track { position: relative; height: 20px; background: var(--bg); border-radius: 4px; }
+  .g-bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; color: #fff; font-size: 11.5px; font-weight: 600; display: flex; align-items: center; padding-left: 8px; white-space: nowrap; }
+  .g-bar.p1 { background: var(--blue); }
+  .g-bar.p2 { background: #3b6cf0; }
+  .g-bar.p3 { background: #6b8ff5; }
+  .g-bar.p4 { background: var(--ink); }
+  .g-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--orange); }
+
+  .phase { border: 1px solid var(--line); border-radius: 8px; margin: 12px 0; overflow: hidden; break-inside: avoid; }
+  .phase-head { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; background: var(--ink); color: #fff; }
+  .phase-head .name { font-weight: 700; font-size: 15.5px; }
+  .phase-head .md { font-weight: 700; background: var(--blue); padding: 2px 10px; border-radius: 99px; font-size: 13px; }
+  .phase-body { padding: 10px 14px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; font-size: 13.5px; }
+  .phase-body h4 { margin: 0 0 4px; font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+  .phase-body ul { margin: 0; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; font-size: 12.5px; }
+  .flow .st { border: 1.5px solid var(--orange); background: var(--orange-soft); padding: 3px 10px; border-radius: 6px; font-weight: 600; }
+  .flow .st.end { background: var(--orange); color: #fff; }
+  .flow .st.drop { border-style: dashed; border-color: var(--muted); background: #fff; color: var(--muted); }
+  .flow .ar { color: var(--muted); }
+
+  .calc td { padding: 5px 10px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .calc td[colspan] { text-align: left !important; padding-top: 9px; }
+  .calc td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .calc tr.total td { font-weight: 700; border-top: 2px solid var(--ink); border-bottom: none; }
+
+  .qa { counter-reset: q; list-style: none; padding: 0; }
+  .qa li { counter-increment: q; padding: 7px 0 7px 34px; border-bottom: 1px solid var(--line); position: relative; font-size: 13.5px; break-inside: avoid; }
+  .qa li::before { content: counter(q); position: absolute; left: 0; top: 7px; width: 22px; height: 22px; border-radius: 50%; background: var(--orange-soft); color: #b55a10; font-weight: 700; font-size: 12px; display: grid; place-items: center; }
+
+  .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; text-align: center; font-size: 13.5px; break-inside: avoid; }
+  .sign .line { border-bottom: 1px dotted var(--ink); height: 46px; margin-bottom: 6px; }
+
+  .foot { margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
+  .break { break-before: page; }
+  .tw { white-space: nowrap; }
+
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  @media print {
+    body { background: #fff; font-size: 13.5px; }
+    .page { margin: 0; padding: 0; box-shadow: none; max-width: none; }
+    h2 { break-after: avoid; }
+    h3, .module-head { break-after: avoid; }
+  }
+  @media (max-width: 720px) {
+    .page { padding: 18px; margin: 0; }
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .two, .phase-body { grid-template-columns: 1fr; }
+    .g-scale, .g-row { grid-template-columns: 110px 1fr; }
+    .doc-head { flex-direction: column; }
+    .company { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- ===== Header ===== -->
+  <header class="doc-head">
+    <img src="assets/nisia-logo.png" alt="NISIA Studio">
+    <div class="company">
+      <strong>ห้างหุ้นส่วนจำกัด นีเซียสตูดิโอ</strong><br>
+      เลขประจำตัวผู้เสียภาษี 0573569002581<br>
+      179 หมู่ที่ 4 ซอย 1 ถนน 1209 ตำบลท่าข้าวเปลือก<br>
+      อำเภอแม่จัน จังหวัดเชียงราย 57110<br>
+      โทร 063-803-0617
+    </div>
+  </header>
+
+  <div class="title-block">
+    <div class="eyebrow">Requirements Summary &amp; Phase Plan</div>
+    <h1>สรุปความต้องการและแผนการพัฒนาระบบ</h1>
+    <div class="sub">ระบบบริหารสต็อก ใบเสนอราคา และงานหน้างาน/ติดตั้ง สำหรับ Bank Studio และ Luminos</div>
+  </div>
+
+  <table class="meta">
+    <tr><td>ลูกค้า</td><td>คุณแบงค์ — Bank Studio / Luminos</td><td>ผู้พัฒนา</td><td>หจก. นีเซียสตูดิโอ</td></tr>
+    <tr><td>ที่มาของข้อมูล</td><td>บันทึกเสียงการประชุม (ประมาณ 56 นาที) ซอยประเสริฐมนูกิจ 5 แยก 1/19</td><td>วันที่ประชุม</td><td>30 พฤศจิกายน 2569</td></tr>
+    <tr><td>ระยะเวลาพัฒนา</td><td>30 Man-day</td><td>วันที่จัดทำเอกสาร</td><td>7 ธันวาคม 2569</td></tr>
+  </table>
+
+  <div class="kpis">
+    <div class="kpi accent"><div class="v">30 MD</div><div class="l">ระยะเวลาพัฒนารวม</div></div>
+    <div class="kpi"><div class="v">4 เฟส</div><div class="l">ส่งมอบทีละส่วน เริ่มจากสต็อก</div></div>
+    <div class="kpi"><div class="v">36,000 ฿</div><div class="l">หลังส่วนลด 20% (จาก 45,000 ฿)</div></div>
+    <div class="kpi"><div class="v">7 วัน</div><div class="l">ส่งลิงก์ต้นแบบระบบสต็อกให้ทดลอง</div></div>
+  </div>
+
+  <!-- ===== 1. Summary ===== -->
+  <h2><span class="no">1</span> สรุปภาพรวม</h2>
+  <p>ลูกค้าทำธุรกิจไฟส่องสว่าง 2 ส่วน คือ <strong>Bank Studio</strong> (ขายสินค้าออนไลน์ผ่าน Shopee / Lazada) และ <strong>Luminos</strong> (ออกแบบและติดตั้งระบบไฟตามหน้างาน) ปัจจุบันดำเนินงานโดยไม่มีระบบกลาง ทั้งการนับสต็อก คำนวณกำไรจริง ทำใบเสนอราคา และสื่อสารงานติดตั้งกับช่าง ทำให้เจ้าของต้องตอบคำถามเองตลอดเวลา</p>
+  <p>ลูกค้าขอให้ <strong>ทำทีละส่วนตามลำดับความสำคัญ</strong> ไม่ทำภาพใหญ่ทั้งหมดในครั้งเดียว ใช้งานบน <strong>มือถือเป็นหลัก</strong> แต่ต้องแสดงผลบนเว็บ (คอมพิวเตอร์) ได้ลงตัวเช่นกัน และเน้นหน้าตา <strong>มินิมอล ดูง่าย</strong></p>
+  <div class="callout">
+    <strong>ลำดับที่ลูกค้ากำหนด:</strong> ① ระบบสต็อก → ② ใบเสนอราคา → ③ การดูหน้างาน (บันทึกหน้างาน / ใบงานติดตั้ง)<br>
+    <span class="small muted">ระบบ Workflow ติดตามลูกค้า (CRM) และ To-do/ปฏิทินเป็นแนวคิดเพิ่มเติมที่ลูกค้าเสนอระหว่างประชุม จัดไว้เป็นเฟสถัดไป (ดูหัวข้อ 5)</span>
+  </div>
+
+  <!-- ===== 2. Business context ===== -->
+  <h2><span class="no">2</span> บริบทธุรกิจของลูกค้า</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Bank Studio — ขายออนไลน์</h3>
+      <ul>
+        <li>ขายผ่าน Shopee และ Lazada ประมาณ 200–300 SKU</li>
+        <li>สินค้าแบ่งตาม <strong>แบรนด์</strong> (มี 2 แบรนด์) แล้วจึงเป็นรายการสินค้า</li>
+        <li>พนักงานบันทึกยอดขายออกประจำวัน (ประมาณ 16:00 น.)</li>
+        <li>เจ้าของต้องการเห็นรายได้รายเดือนและกำไรสุทธิจริง หลังหักค่าธรรมเนียมแพลตฟอร์ม</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Luminos — ออกแบบและติดตั้งไฟ</h3>
+      <ul>
+        <li>สต็อกจำนวนน้อยกว่า แบ่งตาม <strong>หมวดหมู่</strong> เช่น ไฟเส้น, Controller, หม้อแปลง, Accessory (ลูกค้ากำหนดหมวดเอง)</li>
+        <li>งานเริ่มจากลูกค้าทัก → ไปดูหน้างาน → ใบเสนอราคา → มัดจำ → ติดตั้ง</li>
+        <li>บิลต้องแยกเป็น <strong>ค่าสินค้า</strong> และ <strong>ค่าติดตั้ง</strong> เพราะค่าติดตั้งถูกหัก ณ ที่จ่าย 3%</li>
+        <li>ช่างมักโทรถามรายละเอียดหน้างาน เพราะไม่มีเอกสารสรุปงานที่ชัดเจน</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small muted" style="margin-top:8px">สต็อกของทั้งสองธุรกิจ <strong>แยกกันโดยสิ้นเชิง</strong> ไม่มีการโอนสินค้าข้ามคลัง ทั้งสองธุรกิจออกเอกสารได้ทั้งแบบมี VAT และไม่มี VAT</p>
+
+  <!-- ===== 3. Requirements ===== -->
+  <h2><span class="no">3</span> ความต้องการของระบบ</h2>
+  <p class="small muted">ลำดับความสำคัญ: <span class="tag must">Must</span> จำเป็นต้องมี · <span class="tag should">Should</span> ควรมี · <span class="tag could">Could</span> มีได้ถ้าเวลาเอื้อ · <span class="tag tbc">รอยืนยัน</span> ต้องยืนยันรายละเอียดกับลูกค้า</p>
+
+  <div class="module">
+    <div class="module-head"><h3>3.1 ระบบสต็อกสินค้า (STK)</h3><span class="tag must">เฟส 1</span></div>
+    <table class="req">
+      <tr><th>รหัส</th><th>ความต้องการ</th><th>ระดับ</th></tr>
+      <tr><td>STK-01</td><td>รองรับ 2 คลังแยกกันสมบูรณ์ คือ Bank Studio และ Luminos เลือกคลังที่หน้าแรก ไม่มีการโอนสินค้าข้ามคลัง</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>STK-02</td><td>Bank Studio จัดกลุ่มตาม <strong>แบรนด์ → สินค้า</strong> / Luminos จัดกลุ่มตาม <strong>หมวดหมู่ → สินค้า</strong> โดยผู้ใช้เพิ่ม/แก้แบรนด์และหมวดหมู่เองได้</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>STK-03</td><td>ข้อมูลสินค้า: รูปภาพ, ชื่อ, SKU, ราคาขาย, จำนวนคงเหลือ แสดงเป็นรายการพร้อมรูป กดดูรูปขยายได้</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>STK-04</td><td>ค้นหาสินค้าข้ามแบรนด์/หมวด เช่น พิมพ์ "E27" แล้วแสดงทุกรายการที่เกี่ยวข้อง</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>STK-05</td><td>สร้าง <strong>QR Code ต่อสินค้า</strong> และสั่งพิมพ์หลายดวงของสินค้าเดียวพร้อมกัน เพื่อนำไปติดที่สินค้า</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>STK-06</td><td>ยิง QR เพื่อตัดสต็อกออกแบบ POS ด้วยกล้องมือถือ เห็นทันทีว่าเป็นสินค้าใด และรับสินค้าเข้าได้</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>STK-07</td><td>รับสินค้าเข้าเป็น <strong>ล็อต</strong> พร้อมต้นทุนของล็อตนั้น (ต้นทุนแต่ละล็อตไม่เท่ากัน) ไม่ต้องพิมพ์ QR แยกตามล็อต</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>STK-08</td><td>คิดต้นทุนขายแบบ <strong>FIFO</strong> (เข้าก่อน–ออกก่อน) เมื่อการขายหนึ่งครั้งคร่อมสองล็อต ให้แยกคิดต้นทุนตามล็อต</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>STK-09</td><td>บันทึกการขายต่อออเดอร์ พร้อมช่องกรอก <strong>% ค่าธรรมเนียมแพลตฟอร์ม</strong> ที่เปลี่ยนได้ทุกออเดอร์ (เช่น Shopee ประมาณ 28.5%, ชำระด้วยบัตรเครดิตอัตราต่างกัน)</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>STK-10</td><td>คำนวณ <strong>รายรับสุทธิจริง</strong> และ <strong>กำไรสุทธิ</strong> ต่อออเดอร์ สรุปรายวันและรายเดือน แยกตามคลัง</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>STK-11</td><td>แสดง <strong>มูลค่าสต็อกคงเหลือ</strong> ทั้งหมดตามต้นทุน (บริษัทมีสินค้ามูลค่าเท่าไร)</td><td><span class="tag should">Should</span></td></tr>
+      <tr><td>STK-12</td><td>สิทธิ์ผู้ใช้: <strong>เจ้าของ/แอดมิน</strong> กรอกและเห็นต้นทุน กำไร มูลค่าสต็อก ส่วน <strong>พนักงาน</strong> บันทึกเข้า-ออกและยอดขายได้ แต่ไม่เห็นต้นทุนและกำไร</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>STK-13</td><td>นำเข้าข้อมูลสินค้าตั้งต้นจากไฟล์ Excel/CSV (เช่น ไฟล์ที่ export จาก Shopee) เพื่อไม่ต้องคีย์ใหม่ทั้งหมด</td><td><span class="tag should">Should</span> <span class="tag tbc">รอไฟล์ตัวอย่าง</span></td></tr>
+    </table>
+
+    <div class="two" style="margin-top:10px">
+      <div class="card">
+        <h3 style="font-size:14px">ตัวอย่างการคำนวณกำไรสุทธิ (STK-09/10)</h3>
+        <table class="calc">
+          <tr><td>ราคาขายบน Shopee</td><td>100.00</td></tr>
+          <tr><td>หักค่าธรรมเนียม 28%</td><td>−28.00</td></tr>
+          <tr><td>รายรับสุทธิจริง</td><td>72.00</td></tr>
+          <tr><td>หักต้นทุนสินค้า (จากล็อต)</td><td>−65.00</td></tr>
+          <tr class="total"><td>กำไรสุทธิ</td><td>7.00</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3 style="font-size:14px">ตัวอย่างต้นทุนแบบ FIFO (STK-08)</h3>
+        <p class="small">ล็อต 1 เหลือ 5 ชิ้น (ต้นทุน 100 ฿) · ล็อต 2 มี 40 ชิ้น (ต้นทุน 95 ฿) · ขายออก 10 ชิ้น</p>
+        <table class="calc">
+          <tr><td>5 ชิ้นแรก × 100 (ล็อต 1)</td><td>500.00</td></tr>
+          <tr><td>5 ชิ้นถัดไป × 95 (ล็อต 2)</td><td>475.00</td></tr>
+          <tr class="total"><td>ต้นทุนขายรวม</td><td>975.00</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div class="module-head"><h3>3.2 ระบบใบเสนอราคา (QTN)</h3><span class="tag must">เฟส 2</span></div>
+    <table class="req">
+      <tr><th>รหัส</th><th>ความต้องการ</th><th>ระดับ</th></tr>
+      <tr><td>QTN-01</td><td>ใบเสนอราคาแยก 2 ส่วนชัดเจน: <strong>ค่าสินค้า</strong> และ <strong>ค่าติดตั้ง (บริการ)</strong> แต่ลูกค้าดูได้ใน <strong>ลิงก์/หน้าเดียว</strong> เปรียบเทียบได้ ไม่ต้องเปิด 2 ลิงก์</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>QTN-02</td><td>เลือกได้ว่าเอกสารเป็นแบบ <strong>มี VAT</strong> หรือ <strong>ไม่มี VAT</strong> และ <strong>รันเลขที่เอกสารแยกกัน</strong> ตามประเภท</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>QTN-03</td><td>คำนวณ VAT 7% และ <strong>หัก ณ ที่จ่าย 3% เฉพาะค่าติดตั้ง</strong> (ไม่หักจากค่าสินค้า) แสดงยอดที่ลูกค้าต้องชำระจริง</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>QTN-04</td><td>รายการสินค้าในใบเสนอราคาแสดง <strong>รูปภาพ, ชื่อสินค้า, ราคา, ส่วนลด, VAT</strong> ดึงจากสินค้าในระบบสต็อก</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>QTN-05</td><td>ส่งให้ลูกค้าเป็น <strong>ลิงก์</strong> และมี <strong>QR Code</strong> ท้ายเอกสาร แทนการส่งไฟล์</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>QTN-06</td><td>ลูกค้าชำระเงินแล้ว <strong>แนบสลิปผ่านลิงก์</strong> เข้าระบบหลังบ้านได้ทันที และหลังบ้านแจ้งสถานะว่าได้รับสลิปแล้ว</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>QTN-07</td><td>ดีไซน์มินิมอล ดูง่ายบนมือถือ มีโลโก้ลูกค้า และ Export/พิมพ์เป็น PDF ได้</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>QTN-08</td><td>เงื่อนไขการขาย/ติดตั้งแบบย่อในใบเสนอราคา (สัญญาฉบับเต็มที่ทนายร่างแยกเป็นเอกสารต่างหาก)</td><td><span class="tag should">Should</span></td></tr>
+      <tr><td>QTN-09</td><td>โลโก้สลับขาว/ดำอัตโนมัติตามโหมดสว่าง/มืด หรือตามช่วงเวลา (ผู้พัฒนาเสนอ)</td><td><span class="tag could">Could</span></td></tr>
+    </table>
+
+    <div class="card" style="margin-top:10px; break-inside: avoid;">
+      <h3 style="font-size:14px">ตัวอย่างการคำนวณ (QTN-03) — ใบเสนอราคาแบบมี VAT</h3>
+      <table class="calc">
+        <tr><td colspan="2" style="font-weight:600">ส่วนที่ 1: ค่าสินค้า</td></tr>
+        <tr><td>ค่าสินค้า</td><td>20,000.00</td></tr>
+        <tr><td>VAT 7%</td><td>1,400.00</td></tr>
+        <tr><td colspan="2" style="font-weight:600">ส่วนที่ 2: ค่าติดตั้ง</td></tr>
+        <tr><td>ค่าติดตั้ง</td><td>10,000.00</td></tr>
+        <tr><td>VAT 7%</td><td>700.00</td></tr>
+        <tr><td>หัก ณ ที่จ่าย 3% (คิดจากค่าติดตั้งก่อน VAT)</td><td>−300.00</td></tr>
+        <tr class="total"><td>ยอดที่ลูกค้าชำระจริง</td><td>31,800.00</td></tr>
+      </table>
+      <p class="small muted" style="margin:6px 0 0">ถ้ารวมค่าสินค้ากับค่าบริการในบิลเดียว ลูกค้าจะหัก ณ ที่จ่ายจากค่าสินค้าไปด้วย ซึ่งไม่ถูกต้อง จึงต้องแยกส่วน</p>
+    </div>
+  </div>
+
+  <div class="module">
+    <div class="module-head"><h3>3.3 การดูหน้างานและใบงานติดตั้ง (SRV)</h3><span class="tag must">เฟส 3</span></div>
+    <table class="req">
+      <tr><th>รหัส</th><th>ความต้องการ</th><th>ระดับ</th></tr>
+      <tr><td>SRV-01</td><td>แบบฟอร์มบันทึกหน้างานบนมือถือ: ถ่าย/แนบรูปหน้างาน, จดรายการและจำนวน (เช่น ไฟเส้นกี่ม้วน, Controller กี่ตัว, หม้อแปลง), หมายเหตุ แทนการจดมือ</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>SRV-02</td><td>จับคู่รูปภาพกับรายการที่จด และรวมจำนวนตามประเภทอัตโนมัติ (เช่น รวมจำนวนม้วนทั้งหมด)</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>SRV-03</td><td>แปลงบันทึกหน้างานเป็น <strong>ใบเสนอราคา</strong> ได้ในคลิกเดียว (เชื่อมกับเฟส 2)</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>SRV-04</td><td><strong>ใบงานติดตั้งสำหรับช่าง</strong>: รูปหน้างาน, สินค้าที่ใช้และตำแหน่งที่ติด, วิธีติดตั้ง/การเดินสาย, หมายเหตุ เพื่อให้ช่างทำงานได้โดยไม่ต้องโทรถาม</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>SRV-05</td><td>ใบส่งของ (Delivery Note) แยกจากใบงานติดตั้ง</td><td><span class="tag should">Should</span> <span class="tag tbc">รอยืนยัน</span></td></tr>
+      <tr><td>SRV-06</td><td>ตัดสต็อกคลัง Luminos อัตโนมัติจากสินค้าในใบงานเมื่องานติดตั้งเสร็จ</td><td><span class="tag should">Should</span></td></tr>
+    </table>
+  </div>
+
+  <div class="module">
+    <div class="module-head"><h3>3.4 ความต้องการทั่วไป (NFR)</h3><span class="tag">ทุกเฟส</span></div>
+    <table class="req">
+      <tr><th>รหัส</th><th>ความต้องการ</th><th>ระดับ</th></tr>
+      <tr><td>NFR-01</td><td>Mobile-first ใช้งานหลักบนมือถือ แต่หน้าเว็บบนคอมพิวเตอร์ต้องจัดวางลงตัวเช่นกัน</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>NFR-02</td><td>ดีไซน์มินิมอล ดูง่าย พนักงานใหม่เรียนรู้ได้เร็ว (สีหลักน้ำเงิน, ส่วน Workflow ใช้สีส้มตามที่ลูกค้าชอบ)</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>NFR-03</td><td>ระบบล็อกอินและสิทธิ์ผู้ใช้อย่างน้อย 2 ระดับ (เจ้าของ/แอดมิน, พนักงาน)</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>NFR-04</td><td>ใช้โลโก้ลูกค้า (ไฟล์ PNG ทั้งแบบขาวและดำ) บนระบบและเอกสาร</td><td><span class="tag must">Must</span></td></tr>
+      <tr><td>NFR-05</td><td>ปรับแต่งได้ตามการทำงานจริง (โปรแกรมสต็อกสำเร็จรูปไม่ยืดหยุ่นพอ คือเหตุผลหลักของโครงการ)</td><td><span class="tag must">Must</span></td></tr>
+    </table>
+  </div>
+
+  <!-- ===== 4. Phase plan ===== -->
+  <h2 class="break"><span class="no">4</span> แผนการพัฒนาแบ่งเป็นเฟส (30 Man-day)</h2>
+  <p>ส่งมอบตามลำดับที่ลูกค้ากำหนด แต่ละเฟสส่งลิงก์ให้ทดลองใช้และรับฟีดแบ็กก่อนเริ่มเฟสถัดไป</p>
+
+  <div class="gantt">
+    <div class="g-scale"><div></div><div class="ticks"><span>MD 1</span><span>6</span><span>11</span><span>16</span><span>21</span><span>26–30</span></div></div>
+    <div class="g-row"><div>เฟส 1 · ระบบสต็อก</div><div class="g-track"><div class="g-bar p1" style="left:0;width:43.33%">13 MD</div><div class="g-mark" style="left:16.67%" title="ส่งลิงก์ต้นแบบภายใน 7 วัน"></div></div></div>
+    <div class="g-row"><div>เฟส 2 · ใบเสนอราคา</div><div class="g-track"><div class="g-bar p2" style="left:43.33%;width:26.67%">8 MD</div></div></div>
+    <div class="g-row"><div>เฟส 3 · หน้างาน/ใบงาน</div><div class="g-track"><div class="g-bar p3" style="left:70%;width:20%">6 MD</div></div></div>
+    <div class="g-row"><div>เฟส 4 · ทดสอบ/ส่งมอบ</div><div class="g-track"><div class="g-bar p4" style="left:90%;width:10%">3</div></div></div>
+    <p class="small muted" style="margin:10px 0 0"><span style="display:inline-block;width:10px;height:10px;background:var(--orange);vertical-align:middle"></span> ส่งลิงก์ต้นแบบระบบสต็อกให้ลูกค้าทดลองภายใน 7 วันหลังเริ่มงาน (ตามที่ตกลงในการประชุม) · 1 MD = 1 วันทำงานของนักพัฒนา 1 คน</p>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head"><span class="name">เฟส 1 — ระบบสต็อกสินค้า</span><span class="md">13 MD</span></div>
+    <div class="phase-body">
+      <div>
+        <h4>ขอบเขตงาน</h4>
+        <ul>
+          <li>ออกแบบ Flow และหน้าจอ (มือถือ + เว็บ) ส่งต้นแบบให้ลูกค้าทดลองภายใน 7 วัน</li>
+          <li>วางระบบพื้นฐาน: ล็อกอิน, สิทธิ์ผู้ใช้, ฐานข้อมูล, โฮสติ้ง</li>
+          <li>2 คลัง, แบรนด์/หมวดหมู่, สินค้าพร้อมรูป, ค้นหา</li>
+          <li>QR Code ต่อสินค้า, พิมพ์หลายดวง, ยิงเข้า-ออกด้วยกล้องมือถือ</li>
+          <li>ล็อตและต้นทุน FIFO, ค่าธรรมเนียมต่อออเดอร์, กำไรสุทธิ, มูลค่าสต็อก</li>
+          <li>รายงานรายวัน/รายเดือนแยกคลัง</li>
+        </ul>
+        <p class="small muted" style="margin-top:4px">ครอบคลุม STK-01 ถึง STK-13</p>
+      </div>
+      <div>
+        <h4>เกณฑ์ตรวจรับ</h4>
+        <ul>
+          <li>พนักงานยิง QR ตัดสต็อกบนมือถือได้ จำนวนคงเหลือถูกต้อง</li>
+          <li>ขายคร่อมล็อตแล้วต้นทุนคิดแบบ FIFO ถูกต้องตามตัวอย่างในหัวข้อ 3.1</li>
+          <li>บัญชีพนักงานมองไม่เห็นต้นทุนและกำไร</li>
+          <li>รายงานรายเดือน Bank Studio แสดงรายได้และกำไรสุทธิ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head"><span class="name">เฟส 2 — ระบบใบเสนอราคา</span><span class="md">8 MD</span></div>
+    <div class="phase-body">
+      <div>
+        <h4>ขอบเขตงาน</h4>
+        <ul>
+          <li>สร้างใบเสนอราคาโดยดึงสินค้าจากสต็อก พร้อมรูปภาพ</li>
+          <li>แยกส่วนค่าสินค้า/ค่าติดตั้งในหน้าเดียว</li>
+          <li>เลขที่เอกสาร VAT และไม่มี VAT แยกชุด, VAT 7%, หัก ณ ที่จ่าย 3%</li>
+          <li>ลิงก์ + QR สำหรับลูกค้า, อัปโหลดสลิป, สถานะการชำระ</li>
+          <li>เทมเพลตมินิมอลพร้อมโลโก้, Export PDF, เงื่อนไขแบบย่อ</li>
+        </ul>
+        <p class="small muted" style="margin-top:4px">ครอบคลุม QTN-01 ถึง QTN-09</p>
+      </div>
+      <div>
+        <h4>เกณฑ์ตรวจรับ</h4>
+        <ul>
+          <li>ยอดชำระตรงกับตัวอย่างในหัวข้อ 3.2</li>
+          <li>เลขที่เอกสารแต่ละประเภทรันต่อเนื่องไม่ปนกัน</li>
+          <li>ลูกค้าเปิดลิงก์บนมือถือ เห็นทั้ง 2 ส่วน และแนบสลิปได้</li>
+          <li>สลิปที่แนบเข้ามาปรากฏในหลังบ้านทันที</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head"><span class="name">เฟส 3 — การดูหน้างานและใบงานติดตั้ง</span><span class="md">6 MD</span></div>
+    <div class="phase-body">
+      <div>
+        <h4>ขอบเขตงาน</h4>
+        <ul>
+          <li>ฟอร์มบันทึกหน้างานบนมือถือ (รูป + รายการ + จำนวน + หมายเหตุ)</li>
+          <li>รวมจำนวนตามประเภท และแปลงเป็นใบเสนอราคา</li>
+          <li>ใบงานติดตั้งสำหรับช่าง (ตำแหน่ง, สินค้า, วิธีติดตั้ง)</li>
+          <li>ตัดสต็อก Luminos เมื่อปิดงาน</li>
+        </ul>
+        <p class="small muted" style="margin-top:4px">ครอบคลุม SRV-01 ถึง SRV-06</p>
+      </div>
+      <div>
+        <h4>เกณฑ์ตรวจรับ</h4>
+        <ul>
+          <li>ใช้ตัวอย่างโน้ตหน้างานจริงของลูกค้าบันทึกเข้าระบบได้ครบ</li>
+          <li>ช่างเปิดใบงานบนมือถือแล้วเข้าใจงานโดยไม่ต้องโทรถาม</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head"><span class="name">เฟส 4 — ทดสอบ ย้ายข้อมูล อบรม และส่งมอบ</span><span class="md">3 MD</span></div>
+    <div class="phase-body">
+      <div>
+        <h4>ขอบเขตงาน</h4>
+        <ul>
+          <li>ทดสอบร่วมกับลูกค้า (UAT) และแก้ไขตามผลทดสอบ</li>
+          <li>นำเข้าข้อมูลสินค้าตั้งต้น</li>
+          <li>อบรมเจ้าของและพนักงาน พร้อมคู่มือสั้นแบบมีภาพ</li>
+          <li>ส่งมอบระบบขึ้นใช้งานจริง</li>
+        </ul>
+      </div>
+      <div>
+        <h4>เกณฑ์ตรวจรับ</h4>
+        <ul>
+          <li>พนักงานใช้งานจริงครบวงจร (รับเข้า → ขาย → รายงาน) ได้ด้วยตนเอง</li>
+          <li>ลูกค้าลงนามตรวจรับงาน</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 5. Future ===== -->
+  <h2><span class="no">5</span> เฟสถัดไป (นอกขอบเขต 30 Man-day)</h2>
+  <p>ลูกค้าเสนอแนวคิดเหล่านี้ระหว่างประชุม ผู้พัฒนาจะออกแบบและประเมินระยะเวลาแยก หลังส่งมอบเฟส 1–4</p>
+
+  <div class="card" style="break-inside: avoid;">
+    <h3 style="margin-top:0">5.1 Workflow ติดตามลูกค้า / CRM (บอร์ดแบบลากวาง โทนสีส้ม)</h3>
+    <div class="flow">
+      <span class="st">ลูกค้าทัก</span><span class="ar">→</span>
+      <span class="st">พูดคุย/สนใจ</span><span class="ar">→</span>
+      <span class="st">ดูหน้างาน</span><span class="ar">→</span>
+      <span class="st">มัดจำ</span><span class="ar">→</span>
+      <span class="st">นัดวันติดตั้ง</span><span class="ar">→</span>
+      <span class="st">ติดตั้ง</span><span class="ar">→</span>
+      <span class="st">ดูแลหลังติดตั้ง 30 วัน</span><span class="ar">→</span>
+      <span class="st end">Finish</span>
+    </div>
+    <div class="flow"><span class="st drop">ไม่ไปต่อ (ปัดลง)</span><span class="small muted">ออกจาก Flow ได้ทุกขั้น · ลูกค้าที่จบงานกลายเป็นฐานลูกค้าเดิม (Potential Customer) และกลับเข้ารอบใหม่ได้</span></div>
+    <ul class="small">
+      <li>เห็นภาพรวมว่าตอนนี้มีลูกค้ารายใดอยู่ขั้นใด และอัตราที่ลูกค้าเปลี่ยนเป็นงานจริง (เช่น จาก 10 รายเหลือ 1)</li>
+      <li>เชื่อมกับใบเสนอราคา บันทึกหน้างาน และใบงานติดตั้งที่ทำในเฟส 2–3</li>
+    </ul>
+  </div>
+
+  <div class="two" style="margin-top:12px">
+    <div class="card">
+      <h3 style="margin-top:0">5.2 To-do รายวันและปฏิทิน</h3>
+      <p class="small">งานย่อยนอก Workflow เช่น สั่งราง ส่งของซ่อม พร้อมปฏิทินและกระดิ่งแจ้งเตือน ให้พนักงานกดบันทึกและติดตามได้ <span class="tag tbc">รอออกแบบ</span></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">5.3 เชื่อมข้อมูล Shopee / Lazada</h3>
+      <p class="small">ดึงรายการสินค้า ราคา และจำนวนจากแพลตฟอร์มอัตโนมัติ ลูกค้าตกลงให้ทำเป็นขั้นตอนถัดไป ในเฟส 1 ใช้การนำเข้าไฟล์ Excel/CSV แทน</p>
+    </div>
+  </div>
+
+  <!-- ===== 6. Commercial ===== -->
+  <h2><span class="no">6</span> ค่าใช้จ่ายและเงื่อนไขการชำระเงิน</h2>
+  <div class="two">
+    <table class="calc">
+      <tr><td>ค่าพัฒนา 30 Man-day × 1,500 บาท</td><td>45,000.00</td></tr>
+      <tr><td>ส่วนลด 20%</td><td>−9,000.00</td></tr>
+      <tr class="total"><td>ราคาสุทธิ</td><td>36,000.00</td></tr>
+    </table>
+    <table class="calc">
+      <tr><td>มัดจำ 30% ก่อนเริ่มงาน</td><td>10,800.00</td></tr>
+      <tr><td>ยอดคงเหลือ 70%</td><td>25,200.00</td></tr>
+      <tr><td colspan="2" class="small muted" style="text-align:left">งวดชำระส่วนที่เหลือ: เสนอแบ่งตามการส่งมอบเฟส 1 และเฟส 4 <span class="tag tbc">รอยืนยัน</span></td></tr>
+    </table>
+  </div>
+  <p class="small muted" style="margin-top:8px">ราคาข้างต้นยังไม่รวมภาษีมูลค่าเพิ่ม (ถ้ามี) ค่าโดเมน โฮสติ้ง และบริการภายนอก ซึ่งจะแจ้งแยกตามการใช้งานจริง ลูกค้าสามารถเพิ่มความต้องการเล็กน้อยระหว่างโครงการได้ ส่วนที่เกินขอบเขตเอกสารนี้จะประเมินเพิ่มเติมก่อนดำเนินการ</p>
+
+  <!-- ===== 7. Open questions ===== -->
+  <h2><span class="no">7</span> ประเด็นที่ต้องยืนยันกับลูกค้า</h2>
+  <ol class="qa">
+    <li><strong>ชื่อแบรนด์ทั้ง 2 แบรนด์ของ Bank Studio</strong> และรายชื่อหมวดหมู่เริ่มต้นของ Luminos (ในบันทึกเสียงฟังชื่อแบรนด์ได้ไม่ชัด)</li>
+    <li><strong>ไฟล์ตัวอย่างสินค้าจาก Shopee</strong> (Excel/CSV) เพื่อออกแบบการนำเข้าข้อมูลตั้งต้น</li>
+    <li><strong>ตัวอย่างใบเสนอราคาปัจจุบัน</strong> และ <strong>ตัวอย่างโน้ตหน้างานจริง</strong> (รูป + ข้อความ) เพื่อใช้ออกแบบเฟส 2–3</li>
+    <li><strong>ไฟล์โลโก้ PNG</strong> แบบพื้นหลังโปร่งใส ทั้งสีขาวและสีดำ (และโลโก้ Luminos ถ้าแยกกัน)</li>
+    <li><strong>ข้อมูลบริษัทผู้ออกเอกสาร</strong> ของแต่ละธุรกิจ (ชื่อ เลขผู้เสียภาษี ที่อยู่) และรูปแบบเลขที่เอกสารที่ต้องการ</li>
+    <li><strong>ข้อความเงื่อนไขแบบย่อ</strong> สำหรับท้ายใบเสนอราคา (สรุปจากสัญญาที่ทนายร่าง)</li>
+    <li><strong>ใบส่งของ</strong> ต้องการเป็นเอกสารแยกจากใบงานติดตั้งหรือไม่</li>
+    <li><strong>จำนวนผู้ใช้</strong> และรายชื่อพนักงานที่ต้องใช้ระบบ แยกตามสิทธิ์</li>
+    <li>ในการประชุมมีการกล่าวถึง <strong>ยอด 1,800 บาท และ 1,200 บาท</strong> ซึ่งไม่ชัดเจนจากบันทึกเสียงว่าเป็นค่าใช้จ่ายรายการใด ขอยืนยันอีกครั้ง</li>
+    <li><strong>งวดชำระเงิน</strong> ของยอดคงเหลือ 25,200 บาท</li>
+  </ol>
+
+  <!-- ===== Sign ===== -->
+  <div class="sign">
+    <div>
+      <div class="line"></div>
+      ผู้เสนอ — หจก. นีเซียสตูดิโอ<br>
+      <span class="muted small">วันที่ ......../......../........</span>
+    </div>
+    <div>
+      <div class="line"></div>
+      ผู้อนุมัติ — คุณแบงค์ (Bank Studio / Luminos)<br>
+      <span class="muted small">วันที่ ......../......../........</span>
+    </div>
+  </div>
+
+  <div class="foot">
+    เอกสารนี้สรุปจากบันทึกเสียงการประชุมโดยการถอดความอัตโนมัติ รายการที่ระบุว่า "รอยืนยัน" ต้องตรวจสอบกับลูกค้าก่อนเริ่มพัฒนา · NISIA Studio · โทร 063-803-0617
+  </div>
+</main>
+<script>
+/* Thai has no spaces between words and some renderers break lines mid-word.
+   Wrap each Thai word in a no-wrap span so lines only break at word boundaries. */
+(function () {
+  var thai = /[\u0E00-\u0E7F]/;
+  var seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter("th", { granularity: "word" }) : null;
+  function span(text) {
+    var el = document.createElement("span");
+    el.className = "tw";
+    el.textContent = text;
+    return el;
+  }
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var nodes = [];
+  while (walker.nextNode()) {
+    var n = walker.currentNode;
+    if (thai.test(n.nodeValue) && !n.parentNode.closest("script,style")) nodes.push(n);
+  }
+  nodes.forEach(function (n) {
+    var frag = document.createDocumentFragment();
+    /* Keep each space-separated Thai phrase on one line; split very long
+       phrases at word boundaries so they can still wrap in narrow cells. */
+    n.nodeValue.split(/(\s+)/).forEach(function (run) {
+      if (!run) return;
+      if (!thai.test(run)) { frag.appendChild(document.createTextNode(run)); return; }
+      if (run.length <= 36 || !seg) { frag.appendChild(span(run)); return; }
+      var chunk = "";
+      for (var part of seg.segment(run)) {
+        if (chunk.length + part.segment.length > 20 && chunk) { frag.appendChild(span(chunk)); chunk = ""; }
+        chunk += part.segment;
+      }
+      if (chunk) frag.appendChild(span(chunk));
+    });
+    n.parentNode.replaceChild(frag, n);
+  });
+})();
+</script>
+</body>
+</html>
