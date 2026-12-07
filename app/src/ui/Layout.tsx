@@ -43,7 +43,8 @@ export function PageTitle({ children, action }: { children: ReactNode; action?: 
 }
 
 export function Avatar({ name, size = 36, label }: { name: string; size?: number; label?: string }) {
-  const letter = Array.from(name.trim())[0] ?? '?';
+  // Thai leading vowels (เ แ โ ใ ไ) are not initials: use the first consonant/letter instead.
+  const letter = Array.from(name.trim()).find((ch) => !/[\u0E40-\u0E44]/.test(ch)) ?? '?';
   return (
     <span className="ui-avatar" style={{ width: size, height: size }} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}>
       {letter.toUpperCase()}

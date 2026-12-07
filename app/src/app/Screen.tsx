@@ -1,4 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
+import { useSession } from '../state/db';
+import { useToast } from '../ui';
 import { useLocation } from 'react-router-dom';
 import { can, WAREHOUSE_NAME } from '../domain';
 import { AppShell } from './AppShell';
@@ -44,12 +46,21 @@ export function Screen({ title, header, hideNav, wide, children }: ScreenProps) 
   useEffect(() => {
     document.title = `${title} · ${WAREHOUSE_NAME[warehouse]}`;
     // A11Y-07: after navigation focus moves to the screen's h1.
-    const h1 = document.querySelector<HTMLElement>('main h1');
+    const h1 = document.querySelector<HTMLElement>('.app-column h1');
     if (h1) {
       if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1');
       h1.focus({ preventScroll: true });
     }
   }, [title, warehouse, loc.pathname]);
+  // COM-01.5 / COM-02.6: one-shot "สลับไปคลัง {name}" toast after an automatic warehouse switch, on whichever screen loads.
+  const session = useSession();
+  const toast = useToast();
+  useEffect(() => {
+    if (session.toast) {
+      toast.info(session.toast);
+      session.dismissToast();
+    }
+  }, [session.toast]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <AppShell activePath={loc.pathname} moreItems={moreItems} header={header ?? <HomeHeader />} hideNav={hideNav} wide={wide}>
       {children}

@@ -32,3 +32,6 @@ table { border-collapse: collapse; }
   .ui-bottombar, .app-nav, .app-sidebar, .ui-toasts, .no-print { display: none !important; }
   .ui-sheet { break-inside: avoid; }
 }
+
+/* Headings receive programmatic focus after navigation (A11Y-07); they are not interactive, so no ring. */
+h1[tabindex="-1"]:focus { outline: none; }

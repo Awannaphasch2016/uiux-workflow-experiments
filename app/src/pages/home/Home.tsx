@@ -1,14 +1,14 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   fmtBaht, getHomeTiles, getMoneyReport, getStockValue, listProducts, today, WAREHOUSE_NAME, type HomeTiles,
 } from '../../domain';
-import { useDB, useSession } from '../../state/db';
+import { useDB } from '../../state/db';
 import { DomainErrorPage } from '../../app/ErrorPages';
 import { Screen } from '../../app/Screen';
 import { useCtx } from '../../app/session';
 import {
-  EmptyState, HeroCard, Pad, ProductRow, SearchField, SectionHeader, ShortcutGrid, ShortcutTile, StatGrid, StatTile, useToast,
+  EmptyState, HeroCard, Pad, ProductRow, SearchField, SectionHeader, ShortcutGrid, ShortcutTile, StatGrid, StatTile,
 } from '../../ui';
 import { LOW_STOCK } from '../common/util';
 
@@ -20,13 +20,8 @@ function TileLink({ to, children, label }: { to: string; children: React.ReactNo
 export default function Home() {
   const db = useDB();
   const ctx = useCtx();
-  const s = useSession();
   const nav = useNavigate();
-  const toast = useToast();
   const [q, setQ] = useState('');
-  useEffect(() => {
-    if (s.toast) { toast.info(s.toast); s.dismissToast(); }
-  }, [s.toast]); // eslint-disable-line react-hooks/exhaustive-deps
 
   let tiles: HomeTiles;
   try { tiles = getHomeTiles(db, ctx); } catch (e) { return <DomainErrorPage error={e} />; }

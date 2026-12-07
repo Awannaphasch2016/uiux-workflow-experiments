@@ -1,3 +1,4 @@
+import { bangkokDate } from './dates';
 import type { DB } from './types';
 import { createEmptyDB } from './emptyDb';
 import {
@@ -17,7 +18,8 @@ export const SEED_TODAY = '2026-12-07';
  *  10/12/2569), FX-QT-VAT issued with a slip waiting for review, FX-QT-BS, FX-SURVEY-1 (DRAFT), FX-MONTH (November 2569 orders,
  *  return, write-off, cost-pending lot) and a few December orders (some today). The clock is left unset (real time).
  */
-export function createSeedDB(): DB {
+/** `today` (YYYY-MM-DD) pins the day of "today's" demo orders; default: the real Bangkok date if later than SEED_TODAY. */
+export function createSeedDB(opts: { today?: string } = {}): DB {
   const db = createEmptyDB(null);
   const cat = fxCatBS(db);
   fxCatLM(db);
@@ -45,13 +47,17 @@ export function createSeedDB(): DB {
     const q = db.quotations.find((x) => x.id === vat.id)!;
     uploadSlip(db, { token: q.token as string, file: fakeSlip('deposit'), amount: 10000, note: 'โอนมัดจำ' });
   });
-  withClock(db, '2026-12-07', '10:05', () => {
+  // "Today's" demo orders land on the real Bangkok date when it is later than SEED_TODAY, so Home and the day report are
+  // never empty on the day someone opens the demo. Times are kept in the past for that day.
+  const realToday = bangkokDate(Date.now());
+  const day = opts.today ?? (realToday > SEED_TODAY ? realToday : SEED_TODAY);
+  withClock(db, day, '10:05', () => {
     createAndConfirmOrder(db, staff, { channelId: shopee, externalRef: 'SP-2612070001', lines: [{ productId: cat['A-E27-W'].id, qty: 3 }] });
   });
-  withClock(db, '2026-12-07', '11:40', () => {
+  withClock(db, day, '11:40', () => {
     createAndConfirmOrder(db, admin, { channelId: direct, lines: [{ productId: cat['A-PNL-18'].id, qty: 1 }] });
   });
-  withClock(db, '2026-12-07', '12:10', () => {
+  withClock(db, day, '12:10', () => {
     saveOrderDraft(db, staff, { channelId: lazada, lines: [{ productId: cat['A-GU10-C'].id, qty: 2 }] });
   });
   db.clockOverride = null;

@@ -20,7 +20,7 @@ export function HomeHeader() {
     }
   };
   return (
-    <div className="home-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '4px 20px 12px' }}>
+    <div className="home-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, width: '100%' }}>
       <WarehouseSwitcher name={WAREHOUSE_NAME[s.warehouse]} onClick={multi ? () => setWhOpen(true) : undefined} />
       <button type="button" onClick={() => setMenuOpen(true)} aria-label={`เมนูผู้ใช้ ${s.user.displayName}`}
         style={{ background: 'none', border: 0, padding: 4, minWidth: 44, minHeight: 44, cursor: 'pointer' }}>

@@ -11,7 +11,7 @@ import { listSlipsToVerify } from './payments';
 
 describe('createSeedDB', () => {
   it('builds a lively, internally consistent demo database', () => {
-    const db = createSeedDB();
+    const db = createSeedDB({ today: SEED_TODAY });
     expect(db.clockOverride).toBeNull();
     for (const u of ['admin1', 'staff_bs', 'staff_lm', 'staff_both']) expect(signIn(db, u, 'demo1234').ok).toBe(true);
     // behave as if today is the seed date
