@@ -107,9 +107,9 @@ plan.forEach((p) => {
   if (p.scene.tap) {
     const press = r2(e - 1.3);
     add(`tl.fromTo('#hl-${i}', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, ${r2(s + 1.2)});`);
-    add(`tl.fromTo('#fg-${i}', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, ${r2(press - 0.45)});`);
+    add(`tl.fromTo('#fg-${i}', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out', immediateRender: false }, ${r2(press - 0.45)});`);
     add(`tl.to('#fg-${i}', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, ${press});`);
-    add(`tl.fromTo('#rp-${i}', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, ${press});`);
+    add(`tl.fromTo('#rp-${i}', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out', immediateRender: false }, ${press});`);
     add(`tl.to('#hl-${i}, #fg-${i}', { autoAlpha: 0, duration: 0.25 }, ${r2(e - 0.2)});`);
   }
 });
