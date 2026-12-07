@@ -32,3 +32,10 @@ npx hyperframes check <project-dir> && npx hyperframes render <project-dir> -o o
 ```
 
 The sample slip in the recording is stamped "ตัวอย่างสลิป (DEMO)". The site photo is a drawn illustration marked DEMO. All customer names, numbers and amounts are sample data.
+
+## Rendered videos
+
+- [`renders/owner-walkthrough.mp4`](renders/owner-walkthrough.mp4): 2:40, 1920×1080, 9 chapters
+- [`renders/staff-walkthrough.mp4`](renders/staff-walkthrough.mp4): 1:26, 1920×1080, 6 chapters
+
+The videos are silent. Add a music bed or voice-over in an editor if the client wants sound.
