@@ -1,0 +1,111 @@
+/* Studio Ledger — design tokens from the Figma file (Foundations / Ledger · Overview). */
+:root {
+  --paper: #f2ede3; /* color/paper — app background */
+  --sheet: #fbf8f2; /* color/sheet — cards, rows */
+  --sunk: #e9e2d4; /* color/sunk — inputs, thumbnails */
+  --rule: #dcd3c2; /* color/rule — hairlines */
+  --rule-strong: #b8ac97; /* color/rule-strong — borders, dashed */
+  --ink: #1b2130; /* color/ink */
+  --ink-2: #474c57;
+  --ink-3: #6c695f;
+  --on-ink: #fbf8f2;
+  --seal: #b03a24; /* brand seal, use sparingly */
+  --moss: #3d6047; /* paid / success */
+  --moss-tint: #e3eadf;
+  --ochre: #8c5a0e; /* pending / attention */
+  --ochre-tint: #f3e7cf;
+
+  --font-sans: 'IBM Plex Sans Thai Looped', system-ui, sans-serif;
+  --font-serif: 'Trirong', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius-btn: 3px;
+  --radius-card: 4px;
+  --pad-x: 20px; /* screen gutter */
+  --nav-h: 78px;
+
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+body {
+  min-height: 100dvh;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Type styles (Ledger/*) ---------- */
+.t-display-xl { font-family: var(--font-serif); font-weight: 500; font-size: 34px; line-height: 44px; } /* figure hero */
+.t-display-l { font-family: var(--font-serif); font-weight: 600; font-size: 26px; line-height: 38px; }
+.t-display-m { font-family: var(--font-serif); font-weight: 500; font-size: 20px; line-height: 30px; }
+.t-title-client { font-family: var(--font-serif); font-weight: 500; font-size: 17px; line-height: 26px; }
+.t-figure-m { font-weight: 500; font-size: 17px; line-height: 24px; font-variant-numeric: tabular-nums; }
+.t-figure-s { font-weight: 400; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+.t-body-m { font-weight: 400; font-size: 15px; line-height: 24px; }
+.t-body-s { font-weight: 400; font-size: 13px; line-height: 20px; }
+.t-label-m { font-weight: 500; font-size: 15px; line-height: 22px; }
+.t-label-s { font-weight: 500; font-size: 12px; line-height: 18px; }
+.t-caption { font-weight: 400; font-size: 12px; line-height: 18px; }
+.t-overline { font-weight: 600; font-size: 12px; line-height: 18px; }
+.t-mono { font-family: var(--font-mono); font-size: 11.5px; line-height: 16px; letter-spacing: 0.02em; }
+.t-mono-strong { font-family: var(--font-mono); font-weight: 500; font-size: 12.5px; line-height: 18px; letter-spacing: 0.01em; }
+
+.c-ink { color: var(--ink); }
+.c-ink-2 { color: var(--ink-2); }
+.c-ink-3 { color: var(--ink-3); }
+.c-seal { color: var(--seal); }
+.c-moss { color: var(--moss); }
+.c-ochre { color: var(--ochre); }
+.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media print {
+  :root { background: #fff; }
+  .no-print { display: none !important; }
+}
