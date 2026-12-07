@@ -22,6 +22,16 @@ METRICS
 2. <Metric name>: <what the artifact must show to score 8>.
 <... as many as you need; 5–10 keeps grading sharp>
 
+SCORING
+
+<Optional. Your own score anchors (they replace the shared ones) and extra gate rules, such as
+"missing evidence caps the metric at 7" or when N/A is allowed. Delete if the shared anchors fit.>
+
+OUTPUT
+
+<Optional. Extra scorecard columns, for example "Requirement IDs" or "Blocking gaps". Delete if
+none.>
+
 EXTRA CHECKS
 
 <Optional. Checks or output this grader adds on top of the shared method. Delete this section if

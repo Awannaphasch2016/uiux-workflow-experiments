@@ -53,7 +53,13 @@ Anchors (they apply to every metric; each metric's own text defines what its 8 m
 
 **Inapplicable areas.** When the documented scope shows that part of a metric does not apply,
 treat that part as met, and say why. Silence alone never shows that something is out of scope.
-Every metric still gets a numeric score.
+Every metric still gets a numeric score, unless your agent's `SCORING` section allows N/A.
+
+**Agent scoring rules.** Your agent may have a `SCORING` section. Its anchors replace the default
+anchors above, and its rules add to the pass rule (for example, a cap when evidence is missing,
+or N/A for metrics the approved scope excludes). The 0–10 whole-number scale and "every scored
+metric at least 8" always hold. An N/A metric is left out of the gate and the total; say which
+approved scope statement makes it inapplicable.
 
 ## Output
 
@@ -62,7 +68,8 @@ Every metric still gets a numeric score.
 2. **Scorecard:** one row per metric, in the order your agent lists them, with columns
    Metric | Score | Evidence | Rationale. Cite IDs, section names, file and line references,
    or screen and element names. For missing evidence, name what is affected and where you
-   looked. End with **Total: X / (10 × number of metrics)**.
+   looked. If your agent's `OUTPUT` section lists scorecard columns, use those instead. End with
+   **Total: X / (10 × number of scored metrics)**, and list any N/A metrics.
 3. **Required revisions:** for every score below 8, the material gap, what it affects, and what
    the author must do to reach 8. Mark unresolved product choices as **decisions for the
    owner**; never make them on the owner's behalf.

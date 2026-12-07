@@ -30,6 +30,9 @@ the metrics or how a single grade is scored, and it uses one grader for the whol
 - **M:** the number of metrics the grader owns (read it from its `METRICS` section).
 - **Metric score for a round:** the median of the three graders' scores for that metric.
 - **Round total:** the sum of the M metric scores for that round (maximum 10 × M).
+- **N/A metrics:** if the grader allows N/A, a metric is N/A for a round when at least two of the
+  three graders mark it N/A; it is then left out of the medians check and the total (note the
+  reduced maximum). Otherwise take the median of the numeric scores given.
 
 ## Procedure
 
@@ -82,6 +85,13 @@ Otherwise revise (step 4) and grade the next round (step 2).
 
 Revise yourself as lead: a revision needs the whole artifact in view. Delegate only isolated,
 mechanical sub-edits.
+
+**When the artifact is code** (for example with `code-grader`): a revision is a code change.
+Plan the fixes as lead, delegate them per the routing in `CLAUDE.md`, and review the diff and
+run the tests before the next round. Each round's snapshot is a commit on the working branch
+(record its hash in the scores file) instead of a file copy; restoring a version means checking
+out that commit's tree, never rewriting history. Never change the SRS or acceptance criteria to
+make the code pass.
 
 ### 5. Select the final version
 1. Take the round with the **highest round total**. On a tie, take the **earliest**. Round 1, the
