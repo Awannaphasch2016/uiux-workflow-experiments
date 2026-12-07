@@ -20,10 +20,13 @@ The main session runs on Opus (`.claude/settings.json`) and acts as **Team Lead*
 | Lookup of a known symbol/file, 1-2 line edit | Lead does it directly; delegating costs more than doing |
 
 If `haiku-coder` reports the task is bigger than briefed, re-send it to `sonnet-coder`.
+`sonnet-coder` can read Figma (design context, screenshots, metadata), so design-to-code
+screens go to it too.
 Independent tasks: launch the subagents in parallel in one message.
 
 ## Brief template (subagents see only this)
 - Goal and why
 - Files/paths to touch (repo-relative)
-- Exact acceptance criteria and how to verify (commands)
+- Exact acceptance criteria and how to verify (commands). For UI work this includes
+  screenshots at 390px and 1280px taken after the final change.
 - Constraints: what not to touch, style to follow
