@@ -50,6 +50,7 @@ function load(): AppState {
 
 let state: AppState = typeof localStorage === 'undefined' ? createSeed() : load();
 const listeners = new Set<() => void>();
+if (typeof localStorage !== 'undefined' && !localStorage.getItem(KEY)) queueMicrotask(() => persist());
 
 function persist() {
   try {
