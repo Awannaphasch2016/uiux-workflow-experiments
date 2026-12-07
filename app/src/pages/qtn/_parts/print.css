@@ -1,0 +1,61 @@
+/* A4 print views (quotation, work order, delivery note). Sarabun is embedded via the Google Fonts link in index.html. */
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm 18mm;
+  @bottom-right { content: "หน้า " counter(page) " / " counter(pages); font: 9pt 'Sarabun', sans-serif; color: #555; }
+}
+.doc-page { background: var(--color-paper); min-height: 100vh; padding: 12px; font-family: 'Sarabun', var(--font-body); }
+.doc-toolbar { max-width: 210mm; margin: 0 auto 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.doc-toolbar > .ui-btn { flex: 1 1 140px; }
+.doc-hint { max-width: 210mm; margin: 0 auto 12px; color: var(--color-ink-3); }
+.doc { max-width: 210mm; margin: 0 auto; background: #fff; color: #111; padding: 16px; font: 400 13px/1.45 'Sarabun', sans-serif; border: 1px solid var(--color-rule); }
+.doc p { margin: 0; }
+.doc h1, .doc h2, .doc h3 { font-family: 'Sarabun', sans-serif; margin: 0; }
+.doc-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.doc-issuer { display: flex; gap: 10px; align-items: flex-start; min-width: 0; flex: 1 1 260px; }
+.doc-issuer__name { font-weight: 600; font-size: 15px; }
+.doc-logo { max-width: 64px; max-height: 64px; object-fit: contain; }
+.doc-mono { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; background: #b03a24; color: #fff; font: 600 22px/1 'Sarabun', sans-serif; flex: none; }
+.doc-title { text-align: right; flex: 0 1 240px; }
+.doc-title h1 { font-size: 22px; font-weight: 600; }
+.doc-no { font: 600 14px/1.4 'IBM Plex Mono', monospace; overflow-wrap: anywhere; }
+.doc-h2 { font-size: 12px; font-weight: 600; color: #444; margin-bottom: 2px; }
+.doc-h3 { font-size: 13px; font-weight: 600; margin: 12px 0 4px; }
+.doc-strong { font-weight: 600; }
+.doc-customer { border: 1px solid #ccc; padding: 8px 10px; margin-bottom: 8px; }
+.doc-scroll { overflow-x: auto; }
+.doc-table { width: 100%; border-collapse: collapse; min-width: 540px; font-size: 12px; }
+.doc-table th, .doc-table td { border: 1px solid #bbb; padding: 4px 6px; vertical-align: top; text-align: left; }
+.doc-table th { background: #f1efe9; font-weight: 600; }
+.doc-n { width: 28px; text-align: center !important; }
+.doc-img { width: 48px; }
+.doc-img img { width: 40px; height: 40px; object-fit: cover; display: block; }
+.doc-r { text-align: right !important; font-variant-numeric: tabular-nums; }
+.doc-empty { text-align: center !important; color: #777; }
+.doc-totals { display: flex; justify-content: flex-end; margin: 12px 0; break-inside: avoid; }
+.doc-totals table { min-width: 260px; border-collapse: collapse; }
+.doc-totals td { padding: 3px 8px; }
+.doc-grand td { border-top: 2px solid #111; font-weight: 600; font-size: 14px; }
+.doc-foot { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; break-inside: avoid; margin-top: 8px; }
+.doc-notes { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.doc-pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.doc-qr { margin: 0; text-align: center; font-size: 10px; flex: none; }
+.doc-qr img { margin: 0 auto 2px; }
+.doc-qr .parts-qr { border: 0; padding: 0; }
+.doc-kv { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; }
+.doc-kv dt { color: #555; }
+.doc-kv dd { margin: 0; overflow-wrap: anywhere; }
+.doc-sign { display: flex; gap: 32px; margin-top: 56px; break-inside: avoid; }
+.doc-sign > div { flex: 1; border-top: 1px solid #111; padding-top: 4px; text-align: center; }
+.doc-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+.doc-photos img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+@media print {
+  html, body { background: #fff !important; }
+  .doc-page { background: #fff; padding: 0; min-height: 0; }
+  .doc-toolbar, .doc-hint, .app-skip { display: none !important; }
+  .doc { border: 0; padding: 0; max-width: none; font-size: 11pt; }
+  .doc-table { min-width: 0; font-size: 10pt; }
+  .doc-scroll { overflow: visible; }
+  tr, img { break-inside: avoid; }
+  thead { display: table-header-group; }
+}

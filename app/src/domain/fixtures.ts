@@ -207,8 +207,11 @@ let slipCounter = 0;
 /** A unique fake slip file. */
 export function fakeSlip(label = 'slip'): { name: string; mime: string; size: number; dataUrl: string } {
   slipCounter += 1;
-  const dataUrl = `data:image/png;base64,${btoa(`${label}-${slipCounter}-${Math.random()}`)}`;
-  return { name: `${label}-${slipCounter}.png`, mime: 'image/png', size: 2048, dataUrl };
+  // A real (renderable) SVG image; the counter keeps each file's content unique for the duplicate-slip hash check.
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420"><rect width="300" height="420" fill="#fbf8f2"/><rect x="0" y="0" width="300" height="64" fill="#3d6047"/><text x="150" y="40" font-size="20" fill="#fff" text-anchor="middle" font-family="sans-serif">โอนเงินสำเร็จ</text><text x="24" y="120" font-size="14" fill="#474c57" font-family="sans-serif">สลิปตัวอย่าง (${label})</text><text x="24" y="150" font-size="12" fill="#6c695f" font-family="monospace">REF ${String(slipCounter).padStart(6, '0')}</text><line x1="24" y1="180" x2="276" y2="180" stroke="#dcd3c2"/><text x="24" y="390" font-size="11" fill="#6c695f" font-family="sans-serif">ข้อมูลทดสอบ ไม่ใช่สลิปจริง</text></svg>`;
+  const dataUrl = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+  // Declared as PNG so it passes the slip type check (seed shortcut); the data URL itself is SVG and renders in <img>.
+  return { name: `${label}-${slipCounter}.png`, mime: 'image/png', size: dataUrl.length, dataUrl };
 }
 
 /** FX-JOB (LM; needs FX-CAT-LM): lots, quotation issued 01/12/2569 with a confirmed 15,000 slip (DEPOSIT_PAID), WO-LM-2569-0001 SCHEDULED for 10/12/2569 09:00. */
@@ -241,8 +244,8 @@ export function fxJob(db: DB): { quotation: Quotation; workOrder: WorkOrder } {
 }
 
 /** Tiny placeholder "photo" (SVG data URL). */
-export function placeholderPhoto(label: string, color = '#1D4ED8'): string {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240"><rect width="320" height="240" fill="${color}"/><text x="160" y="128" font-size="22" fill="#fff" text-anchor="middle" font-family="sans-serif">${label}</text></svg>`;
+export function placeholderPhoto(label: string, color = '#d9cfbd'): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240"><rect width="320" height="240" fill="${color}"/><text x="160" y="128" font-size="22" fill="#1b2130" text-anchor="middle" font-family="sans-serif">${label}</text></svg>`;
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 /** FX-SURVEY-1 (LM; needs FX-CAT-LM): DRAFT, customer คุณทดสอบ, 5 items, 6 tagged photos, note. Created by `by` (default staff_lm). */
