@@ -34,3 +34,9 @@ Staff cannot see cost, profit or stock value (STK-12).
 Data lives in the browser (`localStorage`), so it is per device: the customer link
 (`/q/:token`) and the slip it uploads are only visible in the same browser. A shared
 backend (database, auth, file storage) is the next step before real use.
+
+## Deploy
+
+Vercel project `studio-ledger-fermat` (root directory `app`, Vite preset, SPA
+rewrite in `vercel.json`). Pushes to the production branch deploy automatically;
+`npx vercel deploy --prod` from the repository root also works.
