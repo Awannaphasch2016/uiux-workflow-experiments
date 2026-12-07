@@ -1,0 +1,282 @@
+{
+  "video": "staff",
+  "chapters": [
+    {
+      "id": "B1",
+      "titleTh": "พนักงาน Bank Studio — ขายและรับของ",
+      "titleEn": "Bank Studio staff — sell & receive"
+    },
+    {
+      "id": "B2",
+      "titleTh": "พนักงาน Luminos — สำรวจหน้างาน",
+      "titleEn": "Luminos staff — site survey"
+    },
+    {
+      "id": "B3",
+      "titleTh": "ช่างติดตั้ง — ลิงก์ใบงาน",
+      "titleEn": "Technician — work-order link"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "B1-login",
+      "chapter": "B1",
+      "captionTh": "พนักงานเข้าสู่ระบบด้วยบัญชีของตัวเอง",
+      "captionEn": "Staff sign in with their own account",
+      "image": "captures/staff/01-B1-login.png",
+      "tap": {
+        "x": 20,
+        "y": 435,
+        "w": 350,
+        "h": 52
+      }
+    },
+    {
+      "id": "B1-home",
+      "chapter": "B1",
+      "captionTh": "หน้าหลักพนักงาน: จำนวนออเดอร์ ไม่มีตัวเลขเงิน",
+      "captionEn": "Staff home shows counts only: no money, no cost",
+      "image": "captures/staff/02-B1-home.png",
+      "tap": {
+        "x": 20,
+        "y": 270,
+        "w": 82,
+        "h": 88
+      }
+    },
+    {
+      "id": "B1-scan-search",
+      "chapter": "B1",
+      "captionTh": "พิมพ์ชื่อสินค้า แตะผลลัพธ์เพื่อเพิ่ม",
+      "captionEn": "Type a product name and tap the result to add it",
+      "image": "captures/staff/03-B1-scan-search.png",
+      "tap": {
+        "x": 0,
+        "y": 524,
+        "w": 390,
+        "h": 90
+      }
+    },
+    {
+      "id": "B1-scan-added",
+      "chapter": "B1",
+      "captionTh": "แตะครั้งเดียว เพิ่ม +1 เข้าออเดอร์ทันที",
+      "captionEn": "One tap adds +1 to the running order",
+      "image": "captures/staff/04-B1-scan-added.png",
+      "tap": {
+        "x": 220,
+        "y": 417,
+        "w": 63,
+        "h": 19
+      }
+    },
+    {
+      "id": "B1-scan-grow",
+      "chapter": "B1",
+      "captionTh": "ออเดอร์โตขึ้นเรื่อยๆ: 3 ชิ้นใน 2 รายการ",
+      "captionEn": "The order keeps growing as you add items",
+      "image": "captures/staff/05-B1-scan-grow.png",
+      "tap": {
+        "x": 20,
+        "y": 714,
+        "w": 350,
+        "h": 52
+      }
+    },
+    {
+      "id": "B1-confirm",
+      "chapter": "B1",
+      "captionTh": "เลือกช่องทางและเลขอ้างอิง แล้วยืนยัน",
+      "captionEn": "Pick the channel and reference, then confirm",
+      "image": "captures/staff/06-B1-confirm.png",
+      "tap": {
+        "x": 201,
+        "y": 776,
+        "w": 169,
+        "h": 52
+      }
+    },
+    {
+      "id": "B1-order-done",
+      "chapter": "B1",
+      "captionTh": "SO-BS-2569-000009 บันทึกแล้ว สต็อกถูกตัดทันที",
+      "captionEn": "Order SO-BS-2569-000009 saved and stock deducted",
+      "image": "captures/staff/07-B1-order-done.png",
+      "tap": {
+        "x": 56,
+        "y": 19,
+        "w": 322,
+        "h": 18
+      }
+    },
+    {
+      "id": "B1-receive",
+      "chapter": "B1",
+      "captionTh": "รับเข้าล็อต: จำนวนและวันที่ ไม่มีช่องต้นทุน",
+      "captionEn": "Receive a lot: quantity and date only, no cost field",
+      "image": "captures/staff/08-B1-receive.png",
+      "tap": {
+        "x": 201,
+        "y": 752,
+        "w": 169,
+        "h": 52
+      }
+    },
+    {
+      "id": "B1-product",
+      "chapter": "B1",
+      "captionTh": "หน้าสินค้า: เห็นจำนวนคงเหลือ แต่ไม่เห็นต้นทุน",
+      "captionEn": "Product page: quantity on hand, never the cost",
+      "image": "captures/staff/09-B1-product.png",
+      "tap": {
+        "x": 258,
+        "y": 352,
+        "w": 95,
+        "h": 22
+      }
+    },
+    {
+      "id": "B1-reports",
+      "chapter": "B1",
+      "captionTh": "รายงานของพนักงาน: จำนวนที่ขายเท่านั้น",
+      "captionEn": "Staff report: units sold only, no money figures",
+      "image": "captures/staff/10-B1-reports.png",
+      "tap": {
+        "x": 34,
+        "y": 302,
+        "w": 336,
+        "h": 20
+      }
+    },
+    {
+      "id": "B1-403",
+      "chapter": "B1",
+      "captionTh": "หน้าของเจ้าของ พนักงานเข้าไม่ได้",
+      "captionEn": "Owner-only pages are blocked for staff",
+      "image": "captures/staff/11-B1-403.png",
+      "tap": {
+        "x": 114,
+        "y": 164,
+        "w": 162,
+        "h": 22
+      }
+    },
+    {
+      "id": "B2-home",
+      "chapter": "B2",
+      "captionTh": "หน้าหลัก Luminos: “บันทึกหน้างานใหม่”",
+      "captionEn": "Luminos home with “New site survey”",
+      "image": "captures/staff/12-B2-home.png",
+      "tap": {
+        "x": 20,
+        "y": 366,
+        "w": 82,
+        "h": 88
+      }
+    },
+    {
+      "id": "B2-form",
+      "chapter": "B2",
+      "captionTh": "กรอกลูกค้า เบอร์โทร ที่อยู่ และลิงก์แผนที่",
+      "captionEn": "Customer, phone, address and map link",
+      "image": "captures/staff/13-B2-form.png",
+      "tap": {
+        "x": 37,
+        "y": 126,
+        "w": 316,
+        "h": 48
+      }
+    },
+    {
+      "id": "B2-photos",
+      "chapter": "B2",
+      "captionTh": "แนบรูปหน้างาน 3 รูปจากกล้อง",
+      "captionEn": "Add three site photos from the camera",
+      "image": "captures/staff/14-B2-photos.png",
+      "tap": {
+        "x": 118,
+        "y": 385,
+        "w": 73,
+        "h": 73
+      }
+    },
+    {
+      "id": "B2-items",
+      "chapter": "B2",
+      "captionTh": "เพิ่มสินค้าจากสต็อก ใส่จำนวนและตำแหน่งติดตั้ง",
+      "captionEn": "Add stock items with quantity and install position",
+      "image": "captures/staff/15-B2-items.png",
+      "tap": {
+        "x": 37,
+        "y": 113,
+        "w": 316,
+        "h": 277
+      }
+    },
+    {
+      "id": "B2-tag",
+      "chapter": "B2",
+      "captionTh": "แท็กรูปให้ตรงกับรายการสินค้า",
+      "captionEn": "Tag the photo to the matching item",
+      "image": "captures/staff/16-B2-tag.png",
+      "tap": {
+        "x": 21,
+        "y": 640,
+        "w": 111,
+        "h": 111
+      }
+    },
+    {
+      "id": "B2-saved",
+      "chapter": "B2",
+      "captionTh": "บันทึกแล้ว SV-LM-2569-0002 ส่งต่อให้เจ้าของได้",
+      "captionEn": "Saved as SV-LM-2569-0002: the owner can turn it into a quote",
+      "image": "captures/staff/17-B2-saved.png",
+      "tap": {
+        "x": 0,
+        "y": 180,
+        "w": 390,
+        "h": 85
+      }
+    },
+    {
+      "id": "B2-workorders",
+      "chapter": "B2",
+      "captionTh": "ใบงานที่นัดไว้ เช่น WO-LM-2569-0001",
+      "captionEn": "Scheduled work orders such as WO-LM-2569-0001",
+      "image": "captures/staff/18-B2-workorders.png",
+      "tap": {
+        "x": 0,
+        "y": 120,
+        "w": 390,
+        "h": 85
+      }
+    },
+    {
+      "id": "B2-wo-detail",
+      "chapter": "B2",
+      "captionTh": "ดูใบงานได้อย่างเดียว ไม่มีราคา",
+      "captionEn": "Work orders are read-only, with no prices",
+      "image": "captures/staff/19-B2-wo-detail.png",
+      "tap": {
+        "x": 37,
+        "y": 219,
+        "w": 73,
+        "h": 18
+      }
+    },
+    {
+      "id": "B3-tech",
+      "chapter": "B3",
+      "captionTh": "ช่างเปิดลิงก์ ไม่ต้องมีบัญชี: นัดและที่อยู่",
+      "captionEn": "The installer opens the link, no account needed: time and address",
+      "image": "captures/staff/20-B3-tech.png",
+      "tap": {
+        "x": 199,
+        "y": 271,
+        "w": 154,
+        "h": 52
+      }
+    }
+  ]
+}

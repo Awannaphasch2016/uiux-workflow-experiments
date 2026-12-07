@@ -1,0 +1,614 @@
+{
+  "video": "owner",
+  "chapters": [
+    {
+      "id": "A1",
+      "titleTh": "เริ่มต้นวัน",
+      "titleEn": "Start the day"
+    },
+    {
+      "id": "A2",
+      "titleTh": "รับสินค้าเข้า",
+      "titleEn": "Receive stock"
+    },
+    {
+      "id": "A3",
+      "titleTh": "บันทึกยอดขาย",
+      "titleEn": "Record sales"
+    },
+    {
+      "id": "A4",
+      "titleTh": "ดูกำไรจริง",
+      "titleEn": "See true profit"
+    },
+    {
+      "id": "A5",
+      "titleTh": "พิมพ์ฉลาก QR",
+      "titleEn": "Print QR labels"
+    },
+    {
+      "id": "A6",
+      "titleTh": "ทำใบเสนอราคา",
+      "titleEn": "Quote an installation"
+    },
+    {
+      "id": "A7",
+      "titleTh": "รับชำระเงิน",
+      "titleEn": "Get paid"
+    },
+    {
+      "id": "A8",
+      "titleTh": "งานติดตั้ง",
+      "titleEn": "Run the install job"
+    },
+    {
+      "id": "A9",
+      "titleTh": "ควบคุมระบบ",
+      "titleEn": "Stay in control"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "A1-login",
+      "chapter": "A1",
+      "captionTh": "เข้าสู่ระบบด้วยบัญชีเจ้าของ",
+      "captionEn": "Sign in with the owner account",
+      "image": "captures/owner/01-A1-login.png",
+      "tap": {
+        "x": 20,
+        "y": 435,
+        "w": 350,
+        "h": 52
+      }
+    },
+    {
+      "id": "A1-choose",
+      "chapter": "A1",
+      "captionTh": "เลือกธุรกิจที่จะดู: Bank Studio",
+      "captionEn": "Pick the business to look at",
+      "image": "captures/owner/02-A1-choose.png",
+      "tap": {
+        "x": 20,
+        "y": 150,
+        "w": 350,
+        "h": 80
+      }
+    },
+    {
+      "id": "A1-home",
+      "chapter": "A1",
+      "captionTh": "ยอดขายและกำไรวันนี้ เห็นทันที",
+      "captionEn": "Today's sales and profit at a glance",
+      "image": "captures/owner/03-A1-home.png",
+      "tap": {
+        "x": 20,
+        "y": 257,
+        "w": 170,
+        "h": 96
+      }
+    },
+    {
+      "id": "A1-home-lowstock",
+      "chapter": "A1",
+      "captionTh": "สินค้าใกล้หมด เตือนให้สั่งเพิ่มก่อนขาดตลาด",
+      "captionEn": "Low-stock products flagged before you run out",
+      "image": "captures/owner/04-A1-home-lowstock.png",
+      "tap": {
+        "x": 0,
+        "y": 652,
+        "w": 390,
+        "h": 90
+      }
+    },
+    {
+      "id": "A2-search",
+      "chapter": "A2",
+      "captionTh": "ค้นหา “E27” เจอสินค้า 3 รายการ",
+      "captionEn": "Search “E27” to find the product fast",
+      "image": "captures/owner/05-A2-search.png",
+      "tap": {
+        "x": 86,
+        "y": 381,
+        "w": 284,
+        "h": 58
+      }
+    },
+    {
+      "id": "A2-lots",
+      "chapter": "A2",
+      "captionTh": "ล็อตตัดแบบ FIFO พร้อมต้นทุนต่อหน่วย",
+      "captionEn": "FIFO lots with the unit cost, visible to the owner only",
+      "image": "captures/owner/06-A2-lots.png",
+      "tap": {
+        "x": 294,
+        "y": 491,
+        "w": 59,
+        "h": 18
+      }
+    },
+    {
+      "id": "A2-receive",
+      "chapter": "A2",
+      "captionTh": "รับเข้า 24 ชิ้น ต้นทุนชิ้นละ ฿58.50",
+      "captionEn": "Receive 24 units at ฿58.50 each",
+      "image": "captures/owner/07-A2-receive.png",
+      "tap": {
+        "x": 201,
+        "y": 752,
+        "w": 169,
+        "h": 52
+      }
+    },
+    {
+      "id": "A2-after",
+      "chapter": "A2",
+      "captionTh": "สต็อกเพิ่มขึ้น ล็อตใหม่เข้าคิว FIFO",
+      "captionEn": "Stock goes up and the new lot joins the FIFO queue",
+      "image": "captures/owner/08-A2-after.png",
+      "tap": {
+        "x": 294,
+        "y": 558,
+        "w": 59,
+        "h": 18
+      }
+    },
+    {
+      "id": "A2-pending",
+      "chapter": "A2",
+      "captionTh": "ล็อตที่ยังไม่ใส่ต้นทุน รอเจ้าของกรอก",
+      "captionEn": "Lots without a cost wait here for the owner",
+      "image": "captures/owner/09-A2-pending.png",
+      "tap": {
+        "x": 20,
+        "y": 131,
+        "w": 288,
+        "h": 16
+      }
+    },
+    {
+      "id": "A3-items",
+      "chapter": "A3",
+      "captionTh": "เพิ่มสินค้า 2 รายการ จำนวนและราคาต่อหน่วย",
+      "captionEn": "Add two items with quantity and price",
+      "image": "captures/owner/10-A3-items.png",
+      "tap": {
+        "x": 37,
+        "y": 359,
+        "w": 316,
+        "h": 163
+      }
+    },
+    {
+      "id": "A3-channel",
+      "chapter": "A3",
+      "captionTh": "ช่องทาง Shopee หักค่าธรรมเนียม 28.5%",
+      "captionEn": "Shopee is chosen and its 28.5% fee is applied",
+      "image": "captures/owner/11-A3-channel.png",
+      "tap": {
+        "x": 37,
+        "y": 398,
+        "w": 316,
+        "h": 48
+      }
+    },
+    {
+      "id": "A3-confirm",
+      "chapter": "A3",
+      "captionTh": "ดูรายรับสุทธิก่อนกดยืนยันออเดอร์",
+      "captionEn": "Check net revenue, then confirm the order",
+      "image": "captures/owner/12-A3-confirm.png",
+      "tap": {
+        "x": 201,
+        "y": 776,
+        "w": 169,
+        "h": 52
+      }
+    },
+    {
+      "id": "A3-detail",
+      "chapter": "A3",
+      "captionTh": "ออเดอร์ SO-BS-2569-000009 ตัดสต็อก รู้กำไรทันที",
+      "captionEn": "Order SO-BS-2569-000009: stock deducted FIFO, profit known at once",
+      "image": "captures/owner/13-A3-detail.png",
+      "tap": {
+        "x": 56,
+        "y": 19,
+        "w": 322,
+        "h": 18
+      }
+    },
+    {
+      "id": "A4-day",
+      "chapter": "A4",
+      "captionTh": "รายงานรายวัน: ออเดอร์และกำไรสุทธิ",
+      "captionEn": "Day report: orders and net profit",
+      "image": "captures/owner/14-A4-day.png",
+      "tap": {
+        "x": 215,
+        "y": 325,
+        "w": 140,
+        "h": 18
+      }
+    },
+    {
+      "id": "A4-month",
+      "chapter": "A4",
+      "captionTh": "รายงานรายเดือน: ยอดขาย ค่าธรรมเนียม กำไร",
+      "captionEn": "Month report: sales, fees, COGS and net profit",
+      "image": "captures/owner/15-A4-month.png",
+      "tap": {
+        "x": 215,
+        "y": 303,
+        "w": 140,
+        "h": 18
+      }
+    },
+    {
+      "id": "A4-excluded",
+      "chapter": "A4",
+      "captionTh": "รายได้ที่ยังไม่รวมในกำไร (รอต้นทุน)",
+      "captionEn": "Revenue left out of profit until a cost is entered",
+      "image": "captures/owner/16-A4-excluded.png",
+      "tap": {
+        "x": 37,
+        "y": 413,
+        "w": 316,
+        "h": 18
+      }
+    },
+    {
+      "id": "A4-csv",
+      "chapter": "A4",
+      "captionTh": "ส่งออก CSV ให้นักบัญชี",
+      "captionEn": "Export a CSV for your accountant",
+      "image": "captures/owner/17-A4-csv.png",
+      "tap": {
+        "x": 20,
+        "y": 690,
+        "w": 176,
+        "h": 52
+      }
+    },
+    {
+      "id": "A4-stockvalue",
+      "chapter": "A4",
+      "captionTh": "มูลค่าสต็อกที่ราคาต้นทุน แยกตามแบรนด์",
+      "captionEn": "Stock value at cost, split by brand",
+      "image": "captures/owner/18-A4-stockvalue.png",
+      "tap": {
+        "x": 34,
+        "y": 242,
+        "w": 114,
+        "h": 44
+      }
+    },
+    {
+      "id": "A5-labels",
+      "chapter": "A5",
+      "captionTh": "เลือกสินค้า จำนวนสำเนา ตำแหน่งเริ่มต้น",
+      "captionEn": "Pick the product, copies and start position on the sheet",
+      "image": "captures/owner/19-A5-labels.png",
+      "tap": {
+        "x": 20,
+        "y": 278,
+        "w": 350,
+        "h": 52
+      }
+    },
+    {
+      "id": "A6-switch",
+      "chapter": "A6",
+      "captionTh": "สลับไปธุรกิจ Luminos จากหัวหน้าจอ",
+      "captionEn": "Switch the header to Luminos",
+      "image": "captures/owner/20-A6-switch.png",
+      "tap": {
+        "x": 21,
+        "y": 771,
+        "w": 348,
+        "h": 52
+      }
+    },
+    {
+      "id": "A6-customer",
+      "chapter": "A6",
+      "captionTh": "เลือกประเภทภาษีและกรอกข้อมูลลูกค้า",
+      "captionEn": "Choose VAT type and enter the customer",
+      "image": "captures/owner/21-A6-customer.png",
+      "tap": {
+        "x": 37,
+        "y": 272,
+        "w": 316,
+        "h": 48
+      }
+    },
+    {
+      "id": "A6-products",
+      "chapter": "A6",
+      "captionTh": "ค่าสินค้า: LED strip 10 เมตร + คอนโทรลเลอร์",
+      "captionEn": "Part 1: LED strip and controller with live line totals",
+      "image": "captures/owner/22-A6-products.png",
+      "tap": {
+        "x": 37,
+        "y": 0,
+        "w": 316,
+        "h": 281
+      }
+    },
+    {
+      "id": "A6-install",
+      "chapter": "A6",
+      "captionTh": "ส่วนที่ 2: ค่าติดตั้ง และสวิตช์หัก ณ ที่จ่าย 3%",
+      "captionEn": "Part 2: installation fee with the 3% withholding tax switch",
+      "image": "captures/owner/23-A6-install.png",
+      "tap": {
+        "x": 37,
+        "y": 400,
+        "w": 316,
+        "h": 44
+      }
+    },
+    {
+      "id": "A6-summary",
+      "chapter": "A6",
+      "captionTh": "สรุปยอด: สินค้า + VAT, ค่าติดตั้ง, หัก ณ ที่จ่าย",
+      "captionEn": "Summary: products + VAT, installation, WHT on installation only",
+      "image": "captures/owner/24-A6-summary.png",
+      "tap": {
+        "x": 37,
+        "y": 411,
+        "w": 316,
+        "h": 22
+      }
+    },
+    {
+      "id": "A6-issue",
+      "chapter": "A6",
+      "captionTh": "ตรวจครบแล้ว กด “ออกใบเสนอราคา”",
+      "captionEn": "All good: issue the quotation",
+      "image": "captures/owner/25-A6-issue.png",
+      "tap": {
+        "x": 201,
+        "y": 776,
+        "w": 169,
+        "h": 52
+      }
+    },
+    {
+      "id": "A6-issued",
+      "chapter": "A6",
+      "captionTh": "ออกเลขที่ QT-LM-V-2569-0003 สำเร็จ",
+      "captionEn": "Quotation QT-LM-V-2569-0003 issued",
+      "image": "captures/owner/26-A6-issued.png",
+      "tap": {
+        "x": 56,
+        "y": 19,
+        "w": 322,
+        "h": 18
+      }
+    },
+    {
+      "id": "A6-link",
+      "chapter": "A6",
+      "captionTh": "ลิงก์และ QR สำหรับส่งให้ลูกค้าทาง LINE",
+      "captionEn": "Customer link and QR code to send by LINE",
+      "image": "captures/owner/27-A6-link.png",
+      "tap": {
+        "x": 37,
+        "y": 413,
+        "w": 316,
+        "h": 18
+      }
+    },
+    {
+      "id": "A7-customer",
+      "chapter": "A7",
+      "captionTh": "ลูกค้าเปิดลิงก์: เห็นทั้ง 2 ส่วนของใบเสนอราคา",
+      "captionEn": "The customer opens the link and sees both parts",
+      "image": "captures/owner/28-A7-customer.png",
+      "tap": {
+        "x": 51,
+        "y": 614,
+        "w": 302,
+        "h": 18
+      }
+    },
+    {
+      "id": "A7-upload",
+      "chapter": "A7",
+      "captionTh": "แนบสลิปโอนมัดจำ ฿5,000",
+      "captionEn": "The customer attaches the transfer slip for the ฿5,000 deposit",
+      "image": "captures/owner/29-A7-upload.png",
+      "tap": {
+        "x": 37,
+        "y": 379,
+        "w": 316,
+        "h": 52
+      }
+    },
+    {
+      "id": "A7-received",
+      "chapter": "A7",
+      "captionTh": "ระบบแจ้งว่าได้รับสลิปแล้ว รอเจ้าของตรวจ",
+      "captionEn": "Slip received: now waiting for the owner to check",
+      "image": "captures/owner/30-A7-received.png",
+      "tap": {
+        "x": 37,
+        "y": 399,
+        "w": 316,
+        "h": 46
+      }
+    },
+    {
+      "id": "A7-slips",
+      "chapter": "A7",
+      "captionTh": "สลิปรอตรวจ: QT-LM-V-2569-0003",
+      "captionEn": "Slips to review: QT-LM-V-2569-0003",
+      "image": "captures/owner/31-A7-slips.png",
+      "tap": {
+        "x": 0,
+        "y": 180,
+        "w": 390,
+        "h": 71
+      }
+    },
+    {
+      "id": "A7-confirm",
+      "chapter": "A7",
+      "captionTh": "ยอดตรงกัน กด “ยืนยันรับชำระ”",
+      "captionEn": "Amounts match: confirm the payment",
+      "image": "captures/owner/32-A7-confirm.png",
+      "tap": {
+        "x": 201,
+        "y": 776,
+        "w": 169,
+        "h": 52
+      }
+    },
+    {
+      "id": "A7-deposit",
+      "chapter": "A7",
+      "captionTh": "สถานะเป็น “รับมัดจำแล้ว” ยอดคงเหลือคำนวณให้",
+      "captionEn": "Status moves to deposit paid and the balance is updated",
+      "image": "captures/owner/33-A7-deposit.png",
+      "tap": {
+        "x": 37,
+        "y": 410,
+        "w": 117,
+        "h": 24
+      }
+    },
+    {
+      "id": "A7-cash",
+      "chapter": "A7",
+      "captionTh": "ลูกค้าจ่ายส่วนที่เหลือเป็นเงินสด: บันทึกเอง",
+      "captionEn": "Record the remaining balance paid in cash",
+      "image": "captures/owner/34-A7-cash.png",
+      "tap": {
+        "x": 201,
+        "y": 771,
+        "w": 168,
+        "h": 52
+      }
+    },
+    {
+      "id": "A7-paid",
+      "chapter": "A7",
+      "captionTh": "ชำระครบแล้ว สถานะ “ชำระแล้ว”",
+      "captionEn": "Fully paid: status is now PAID",
+      "image": "captures/owner/35-A7-paid.png",
+      "tap": {
+        "x": 53,
+        "y": 71,
+        "w": 51,
+        "h": 18
+      }
+    },
+    {
+      "id": "A8-create",
+      "chapter": "A8",
+      "captionTh": "จากใบเสนอราคาที่ชำระแล้ว กด “สร้างใบงาน”",
+      "captionEn": "From the paid quotation, create the work order",
+      "image": "captures/owner/36-A8-create.png",
+      "tap": {
+        "x": 37,
+        "y": 484,
+        "w": 316,
+        "h": 52
+      }
+    },
+    {
+      "id": "A8-form",
+      "chapter": "A8",
+      "captionTh": "กรอกนัดหมาย ช่าง แผนที่ และวิธีติดตั้ง",
+      "captionEn": "Fill in appointment, technicians, map and method",
+      "image": "captures/owner/37-A8-form.png",
+      "tap": {
+        "x": 37,
+        "y": 398,
+        "w": 152,
+        "h": 48
+      }
+    },
+    {
+      "id": "A8-tech",
+      "chapter": "A8",
+      "captionTh": "ลิงก์ช่าง: นัด ที่อยู่ แผนที่ ไม่มีราคา",
+      "captionEn": "Technician link: schedule, address and map, no prices",
+      "image": "captures/owner/38-A8-tech.png",
+      "tap": {
+        "x": 37,
+        "y": 291,
+        "w": 154,
+        "h": 52
+      }
+    },
+    {
+      "id": "A8-complete-dlg",
+      "chapter": "A8",
+      "captionTh": "ยืนยัน “ปิดงานและตัดสต็อก” แบบ FIFO",
+      "captionEn": "Confirm: stock is deducted FIFO and profit is booked",
+      "image": "captures/owner/39-A8-complete-dlg.png",
+      "tap": {
+        "x": 201,
+        "y": 771,
+        "w": 168,
+        "h": 52
+      }
+    },
+    {
+      "id": "A8-done",
+      "chapter": "A8",
+      "captionTh": "ปิดงานแล้ว สต็อกถูกตัดและกำไรเข้ารายงาน",
+      "captionEn": "Closed: Luminos stock deducted, revenue and profit recorded",
+      "image": "captures/owner/40-A8-done.png",
+      "tap": {
+        "x": 293,
+        "y": 75,
+        "w": 60,
+        "h": 18
+      }
+    },
+    {
+      "id": "A8-dn",
+      "chapter": "A8",
+      "captionTh": "ใบส่งของ (DN) พร้อมช่องเซ็นรับ",
+      "captionEn": "Delivery note with signature lines",
+      "image": "captures/owner/41-A8-dn.png",
+      "tap": null
+    },
+    {
+      "id": "A9-users",
+      "chapter": "A9",
+      "captionTh": "สร้างบัญชีพนักงาน กำหนดคลังที่เห็นได้",
+      "captionEn": "Create staff accounts and assign warehouses",
+      "image": "captures/owner/42-A9-users.png",
+      "tap": {
+        "x": 20,
+        "y": 283,
+        "w": 288,
+        "h": 16
+      }
+    },
+    {
+      "id": "A9-settings",
+      "chapter": "A9",
+      "captionTh": "ตั้งค่าข้อมูลบริษัท ช่องทางขายและค่าธรรมเนียม",
+      "captionEn": "Issuer data, sales channels and fees",
+      "image": "captures/owner/43-A9-settings.png",
+      "tap": null
+    },
+    {
+      "id": "A9-audit",
+      "chapter": "A9",
+      "captionTh": "บันทึกการแก้ไข: ใครเปลี่ยนอะไร ก่อน-หลัง",
+      "captionEn": "Audit log: who changed what, before and after",
+      "image": "captures/owner/44-A9-audit.png",
+      "tap": {
+        "x": 0,
+        "y": 88,
+        "w": 390,
+        "h": 140
+      }
+    }
+  ]
+}
