@@ -1,0 +1,19 @@
+{
+  "name": "bank-studio-luminos-demo-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture": "node capture/capture.cjs",
+    "build": "node build.mjs owner && node build.mjs staff",
+    "lint": "hyperframes lint owner.html && hyperframes lint staff.html",
+    "render:owner": "hyperframes render -c owner.html -o out/owner-walkthrough.mp4",
+    "render:staff": "hyperframes render -c staff.html -o out/staff-walkthrough.mp4"
+  },
+  "devDependencies": {
+    "hyperframes": "0.10.21",
+    "gsap": "^3.12.5",
+    "@fontsource/ibm-plex-sans-thai-looped": "^5.0.0",
+    "@fontsource/trirong": "^5.0.0",
+    "@fontsource/ibm-plex-mono": "^5.0.0"
+  }
+}
