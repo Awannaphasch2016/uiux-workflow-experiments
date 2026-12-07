@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import type { IconName } from '../../ui/Icon';
 import { Icon } from '../../ui/Icon';
 import { actions, useAppState } from '../../store/store';
-import { canSeeCost, currentUser, isLow, productsOf, qtyOf, salesMonth, salesToday, warehouseStockValue, warehouses } from '../../store/selectors';
+import { canSeeCost, currentUser, isLow, productsOf, qtyOf, salesBetween, salesMonth, salesToday, warehouseStockValue, warehouses } from '../../store/selectors';
+import { summarizeSales } from '../../domain/calc';
 import { baht, bahtShort, int } from '../../lib/format';
 import { ProductRow, Screen, Seal, Sheet, toast } from '../../ui/kit';
 import './stock-core.css';
@@ -36,7 +37,10 @@ export default function HomeScreen() {
   const today = salesToday(s, w);
   const now = new Date();
   const month = salesMonth(s, w, now);
-  const prev = salesMonth(s, w, new Date(now.getFullYear(), now.getMonth() - 1, 1));
+  // Month-to-date vs the same days of last month, so early-month figures compare fairly.
+  const prevStart = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  const prevEnd = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate(), now.getHours(), now.getMinutes());
+  const prev = summarizeSales(salesBetween(s, w, prevStart, prevEnd));
   const pct = prev.profit > 0 ? Math.round(((month.profit - prev.profit) / prev.profit) * 100) : null;
   const prods = productsOf(s, w);
   const low = prods.filter((p) => isLow(s, p));

@@ -105,3 +105,16 @@ describe('numbers', () => {
     ]);
   });
 });
+
+describe('seed', () => {
+  it('quote totals match the Figma list (P2-01)', async () => {
+    const { createSeed } = await import('./seed');
+    const totals = Object.fromEntries(createSeed().quotes.map((q) => [q.docNo, quoteTotals(q).grand]));
+    expect(totals).toEqual({
+      'QT-V-2569-0012': 31800,
+      'QT-V-2569-0011': 58240,
+      'QT-N-2569-0034': 8900,
+      'QT-N-2569-0033': 14350,
+    });
+  });
+});

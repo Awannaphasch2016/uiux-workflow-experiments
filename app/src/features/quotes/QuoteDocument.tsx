@@ -40,7 +40,7 @@ export default function QuoteDocument({ quote, showDate }: { quote: Quote; showD
           <div className="qdoc__sechead t-overline"><Seal /> 1 ค่าสินค้า</div>
           {quote.items.map((i) => (
             <div key={i.id} className="qdoc__line">
-              <span className="qdoc__name">{i.name}{i.discountPct > 0 && <span className="t-caption c-ink-3"> · ส่วนลด {i.discountPct}%</span>}</span>
+              <span className="qdoc__name">{i.name}{i.discountPct > 0 && <span className="t-caption c-ink-3 qdoc__sub">ส่วนลด {i.discountPct}%</span>}</span>
               <span className="qdoc__qty c-ink-2">{i.qty} {i.unit}</span>
               <span className="qdoc__amt num">{money(lineTotal(i))}</span>
             </div>
@@ -53,7 +53,7 @@ export default function QuoteDocument({ quote, showDate }: { quote: Quote; showD
           <div className="qdoc__sechead t-overline"><Seal /> {hasGoods ? '2' : '1'} ค่าติดตั้ง</div>
           {quote.services.map((s) => (
             <div key={s.id} className="qdoc__line">
-              <span className="qdoc__name">{s.name}{s.note && <span className="t-caption c-ink-3"> · {s.note}</span>}</span>
+              <span className="qdoc__name">{s.name}{s.note && <span className="t-caption c-ink-3 qdoc__sub">{s.note}</span>}</span>
               <span className="qdoc__amt num">{money(s.amount)}</span>
             </div>
           ))}

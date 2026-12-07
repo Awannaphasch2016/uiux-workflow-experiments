@@ -89,3 +89,4 @@
   .qdoc__logo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .qdoc__sec, .qdoc__terms, .qdoc__total { break-inside: avoid; }
 }
+.qdoc__sub { display: block; }

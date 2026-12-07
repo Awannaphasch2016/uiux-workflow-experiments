@@ -56,13 +56,13 @@ export function createSeed(now = new Date()): AppState {
 
   // Lots: [productId, daysAgo, qtyIn, unitCost]
   const lotSpecs: [string, number, number, number][] = [
-    ['p-e27-9', 60, 120, 32],
-    ['p-e27-9', 35, 100, 30.5],
-    ['p-e27-12', 50, 60, 41],
-    ['p-gu10', 40, 80, 35],
-    ['p-sk-e27', 55, 400, 14],
-    ['p-st64', 45, 80, 72],
-    ['p-strip-b', 42, 30, 120],
+    ['p-e27-9', 60, 1200, 32],
+    ['p-e27-9', 35, 1000, 30.5],
+    ['p-e27-12', 50, 700, 41],
+    ['p-gu10', 40, 900, 35],
+    ['p-sk-e27', 55, 2600, 14],
+    ['p-st64', 45, 700, 72],
+    ['p-strip-b', 42, 500, 120],
     ['p-l-strip', 70, 30, 1400],
     ['p-l-strip-c', 70, 12, 1900],
     ['p-l-ctrl', 70, 14, 1650],
@@ -102,14 +102,14 @@ export function createSeed(now = new Date()): AppState {
   const targetLeft: Record<string, number> = { 'p-e27-12': 4, 'p-strip-b': 2 };
   let seq = 0;
   for (let ago = 34; ago >= 0; ago--) {
-    const n = ago === 0 ? 9 : 2 + Math.floor(rand() * 4);
+    const n = ago === 0 ? 42 : 24 + Math.floor(rand() * 20);
     for (let k = 0; k < n; k++) {
       const pid = sellable[Math.floor(rand() * sellable.length)];
       const product = products.find((p) => p.id === pid)!;
       const productLots = lots.filter((l) => l.productId === pid);
       const left = productLots.reduce((s, l) => s + l.qtyLeft, 0);
       const floor = targetLeft[pid] ?? 8;
-      const qty = Math.min(1 + Math.floor(rand() * 4), left - floor);
+      const qty = Math.min(1 + Math.floor(rand() * 5), left - floor);
       if (qty <= 0) continue;
       const draws = allocateFifo(productLots, qty);
       lots = applyDraws(lots, draws);
@@ -206,11 +206,11 @@ export function createSeed(now = new Date()): AppState {
       customerName: 'ร้านกาแฟ Doi Brew',
       status: 'pending',
       items: [
-        { id: 'qi-4', productId: 'p-l-strip-c', name: 'ไฟเส้น COB 3000K 5 ม.', qty: 8, unit: 'ม้วน', unitPrice: 3200, discountPct: 0 },
-        { id: 'qi-5', productId: 'p-l-ctrl', name: 'Controller WiFi 12V', qty: 3, unit: 'ตัว', unitPrice: 3000, discountPct: 0 },
-        { id: 'qi-6', productId: 'p-l-psu', name: 'หม้อแปลง 12V 150W', qty: 3, unit: 'ตัว', unitPrice: 2000, discountPct: 0 },
+        { id: 'qi-4', productId: 'p-l-strip-c', name: 'ไฟเส้น COB 3000K 5 ม.', qty: 10, unit: 'ม้วน', unitPrice: 3200, discountPct: 0 },
+        { id: 'qi-5', productId: 'p-l-ctrl', name: 'Controller WiFi 12V', qty: 4, unit: 'ตัว', unitPrice: 3000, discountPct: 0 },
+        { id: 'qi-6', productId: 'p-l-psu', name: 'หม้อแปลง 12V 150W', qty: 4, unit: 'ตัว', unitPrice: 2000, discountPct: 0 },
       ],
-      services: [{ id: 'qs-2', name: 'ค่าติดตั้งไฟร้านและเดินสาย', amount: 15000 }],
+      services: [{ id: 'qs-2', name: 'ค่าติดตั้งไฟร้านและเดินสาย', amount: 2500 }],
       events: [
         { at: t(3, 9, 0), label: 'สร้างใบเสนอราคา' },
         { at: t(3, 9, 5), label: 'ส่งลิงก์ให้ลูกค้า' },

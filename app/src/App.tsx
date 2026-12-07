@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useAppState } from './store/store';
 import { currentUser } from './store/selectors';
@@ -11,8 +11,6 @@ import ProductDetailScreen from './features/stock/ProductDetailScreen';
 import ProductFormScreen from './features/stock/ProductFormScreen';
 import ReceiveLotScreen from './features/stock/ReceiveLotScreen';
 import SaleScreen from './features/stock/SaleScreen';
-import ScanScreen from './features/stock/ScanScreen';
-import QrPrintScreen from './features/stock/QrPrintScreen';
 import GroupsScreen from './features/stock/GroupsScreen';
 import ImportScreen from './features/stock/ImportScreen';
 import ReportsScreen from './features/stock/ReportsScreen';
@@ -25,7 +23,11 @@ import SurveyEditScreen from './features/service/SurveyEditScreen';
 import SurveySummaryScreen from './features/service/SurveySummaryScreen';
 import JobScreen from './features/service/JobScreen';
 import JobCloseScreen from './features/service/JobCloseScreen';
-import CrmScreen from './features/crm/CrmScreen';
+
+// Heavier screens (camera scanner, QR sheet, CRM board) load on demand.
+const ScanScreen = lazy(() => import('./features/stock/ScanScreen'));
+const QrPrintScreen = lazy(() => import('./features/stock/QrPrintScreen'));
+const CrmScreen = lazy(() => import('./features/crm/CrmScreen'));
 
 /** Signed-in area. `nav` shows the bottom menu (side rail on desktop); `wide` lifts the column width cap. */
 function Private({ children, nav, wide }: { children: ReactNode; nav?: boolean; wide?: boolean }) {
@@ -34,7 +36,9 @@ function Private({ children, nav, wide }: { children: ReactNode; nav?: boolean; 
   if (!user) return <Navigate to="/login" replace state={{ from: loc.pathname + loc.search }} />;
   return (
     <div className={`shell${nav ? ' has-nav' : ''}`}>
-      <main className={`shell__main${wide ? ' shell__main--wide' : ''}`}>{children}</main>
+      <main className={`shell__main${wide ? ' shell__main--wide' : ''}`}>
+        <Suspense fallback={null}>{children}</Suspense>
+      </main>
       {nav && <NavBar />}
     </div>
   );

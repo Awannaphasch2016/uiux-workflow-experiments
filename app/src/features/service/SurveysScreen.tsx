@@ -28,8 +28,8 @@ export default function SurveysScreen() {
           ) : (
             surveys.map((sv) => (
               <Link key={sv.id} to={`/surveys/${sv.id}/summary`} className="row" style={{ flexDirection: 'column', gap: 2 }}>
-                <span style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'space-between' }}>
-                  <span className="t-mono c-ink-3">
+                <span style={{ display: 'flex', alignItems: 'center', gap: 4, justifyContent: 'space-between', flexWrap: 'wrap' }}>
+                  <span className="t-mono c-ink-3" style={{ whiteSpace: 'nowrap' }}>
                     {sv.docNo} · {dateShort(sv.createdAt)}
                   </span>
                   <span style={{ display: 'flex', gap: 6 }}>
@@ -48,8 +48,8 @@ export default function SurveysScreen() {
           ) : (
             jobs.map((j) => (
               <Link key={j.id} to={`/jobs/${j.id}`} className="row" style={{ flexDirection: 'column', gap: 2 }}>
-                <span style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'space-between' }}>
-                  <span className="t-mono c-ink-3">
+                <span style={{ display: 'flex', alignItems: 'center', gap: 4, justifyContent: 'space-between', flexWrap: 'wrap' }}>
+                  <span className="t-mono c-ink-3" style={{ whiteSpace: 'nowrap' }}>
                     {j.docNo} · {dateShort(j.scheduledAt)}
                   </span>
                   <JobTag job={j} />
