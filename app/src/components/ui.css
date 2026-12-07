@@ -1,0 +1,175 @@
+/* ---------- Screen shell ---------- */
+.screen-stage {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 32px 16px;
+}
+.screen {
+  position: relative;
+  width: var(--screen-w);
+  height: 958px;
+  max-height: calc(100dvh - 64px);
+  min-height: 640px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.screen__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.screen__footer { flex: 0 0 auto; }
+
+@media (max-width: 520px) {
+  .screen-stage { padding: 0; }
+  .screen {
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .statusbar { display: none !important; }
+  .screen__footer { padding-bottom: env(safe-area-inset-bottom); background: var(--color-sheet); }
+}
+
+/* ---------- StatusBar ---------- */
+.statusbar {
+  flex: 0 0 auto;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px 0 28px;
+}
+
+/* ---------- Seal ---------- */
+.seal { width: 6px; height: 6px; background: var(--color-seal); flex: 0 0 auto; }
+
+/* ---------- Icon ---------- */
+.icon { flex: 0 0 auto; }
+
+/* ---------- NavBar ---------- */
+.navbar {
+  height: 78px;
+  display: flex;
+  align-items: flex-start;
+  padding: 0 8px 16px;
+  background: var(--color-sheet);
+  border-top: 1px solid var(--color-rule);
+}
+.navbar__item {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-ink-3);
+}
+.navbar__item[aria-current='page'] { color: var(--color-ink); }
+.navbar__mark { height: 10px; width: 24px; display: flex; justify-content: center; }
+
+/* ---------- StatusMark ---------- */
+.statusmark { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.statusmark--awaiting {
+  background: var(--color-ochre-tint);
+  padding: 1px 8px 1px 6px;
+  border-radius: var(--radius-tag);
+}
+.statusmark--draft { color: var(--color-ink-3); }
+.statusmark--opened { color: var(--color-ink-2); }
+.statusmark--awaiting { color: var(--color-ochre); }
+.statusmark--paid { color: var(--color-moss); }
+
+/* ---------- Tag ---------- */
+.tag {
+  display: inline-flex;
+  align-items: flex-start;
+  padding: 1px 7px;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-tag);
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+.tag--seal { border-color: var(--color-seal); color: var(--color-seal); }
+.tag--moss { border-color: var(--color-moss); color: var(--color-moss); }
+.tag--ochre { border-color: var(--color-ochre); color: var(--color-ochre); }
+
+/* ---------- Button ---------- */
+.btn {
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  border-radius: var(--radius-btn);
+  white-space: nowrap;
+  transition: filter 120ms ease, background-color 120ms ease;
+}
+.btn--primary { background: var(--color-ink); color: var(--color-on-ink); }
+.btn--primary:hover { filter: brightness(1.25); }
+.btn--secondary {
+  background: var(--color-sheet);
+  border: 1px solid var(--color-rule-strong);
+  color: var(--color-ink);
+}
+.btn--secondary:hover { background: var(--color-paper); }
+.btn--block { width: 100%; }
+
+/* ---------- QuoteRow ---------- */
+.quoterow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 20px;
+  background: var(--color-sheet);
+  border-bottom: 1px solid var(--color-rule);
+  text-align: left;
+  width: 100%;
+}
+.quoterow__meta { display: flex; align-items: center; justify-content: space-between; }
+.quoterow__doc { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.quoterow__main { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+.quoterow__client { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- ProductRow ---------- */
+.productrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  background: var(--color-sheet);
+  border-bottom: 1px solid var(--color-rule);
+  text-align: left;
+  width: 100%;
+}
+.productrow__thumb {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  border-radius: 2px;
+  background: var(--color-sunk);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.productrow__info { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.productrow__qty { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; }
+
+/* ---------- LedgerLine ---------- */
+.ledgerline { display: flex; align-items: baseline; gap: 12px; padding: 7px 0; }
+.ledgerline__label { flex: 1 1 0; min-width: 0; }
+.ledgerline__value { text-align: right; white-space: nowrap; }

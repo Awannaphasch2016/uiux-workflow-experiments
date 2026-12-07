@@ -1,0 +1,11 @@
+.gallery { max-width: 1080px; margin: 0 auto; padding: 48px 24px 80px; background: var(--color-paper); min-height: 100dvh; }
+.gallery__head { padding-bottom: 24px; border-bottom: 2px solid var(--color-ink); margin-bottom: 32px; display: flex; flex-direction: column; gap: 8px; }
+.gallery__eyebrow { display: flex; align-items: center; gap: 10px; }
+.gallery__eyebrow .seal { width: 8px; height: 8px; }
+.gallery__title { font: 500 34px/44px var(--font-serif); color: var(--color-ink); }
+.gallery__section { margin-bottom: 32px; }
+.gallery__section-title { padding-bottom: 8px; border-bottom: 1px solid var(--color-rule); margin-bottom: 0; display: flex; gap: 8px; align-items: baseline; }
+.gallery__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.gallery__item { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-bottom: 1px solid var(--color-rule); background: var(--color-sheet); height: 100%; }
+.gallery__item:hover { background: var(--color-sunk); }
+.gallery__list li { border-right: 1px solid var(--color-rule); }

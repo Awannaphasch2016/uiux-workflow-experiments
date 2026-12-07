@@ -1,0 +1,44 @@
+/* Studio Ledger design tokens — mirrored from the Figma variables (color/*) and text styles (Ledger/*). */
+:root {
+  --color-paper: #f2ede3;
+  --color-sheet: #fbf8f2;
+  --color-sunk: #e9e2d4;
+  --color-rule: #dcd3c2;
+  --color-rule-strong: #b8ac97;
+  --color-ink: #1b2130;
+  --color-ink-2: #474c57;
+  --color-ink-3: #6c695f;
+  --color-on-ink: #fbf8f2;
+  --color-seal: #b03a24;
+  --color-moss: #3d6047;
+  --color-ochre: #8c5a0e;
+  --color-ochre-tint: #f3e7cf;
+
+  --font-sans: 'IBM Plex Sans Thai Looped', system-ui, sans-serif;
+  --font-serif: 'Trirong', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius-btn: 3px;
+  --radius-tag: 2px;
+  --screen-w: 390px;
+}
+
+/* Text styles (Ledger/*) */
+.t-overline   { font: 600 12px/18px var(--font-sans); }
+.t-label-s    { font: 500 12px/18px var(--font-sans); }
+.t-label-m    { font: 500 15px/22px var(--font-sans); }
+.t-caption    { font: 400 12px/18px var(--font-sans); }
+.t-body-s     { font: 400 13px/20px var(--font-sans); }
+.t-body-m     { font: 400 15px/24px var(--font-sans); }
+.t-figure-s   { font: 400 14px/20px var(--font-sans); }
+.t-figure-m   { font: 500 17px/24px var(--font-sans); }
+.t-title-client { font: 500 17px/26px var(--font-serif); }
+.t-mono-id    { font: 400 11.5px/16px var(--font-mono); letter-spacing: 0.02em; }
+
+.c-ink   { color: var(--color-ink); }
+.c-ink-2 { color: var(--color-ink-2); }
+.c-ink-3 { color: var(--color-ink-3); }
+.c-seal  { color: var(--color-seal); }
+.c-moss  { color: var(--color-moss); }
+.c-ochre { color: var(--color-ochre); }
+.c-rule-strong { color: var(--color-rule-strong); }
