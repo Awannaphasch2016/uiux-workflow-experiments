@@ -24,6 +24,13 @@ If `haiku-coder` reports the task is bigger than briefed, re-send it to `sonnet-
 screens go to it too.
 Independent tasks: launch the subagents in parallel in one message.
 
+## Graders
+- Grading method (scale, pass rule, output) lives in `.claude/skills/web-app-grader/`. It has no metrics.
+- Each grader agent in `.claude/agents/*-grader.md` owns a fixed metric set and preloads that skill.
+  Call a grader by name: `srs-grader` (is the SRS ready to build?), `code-grader` (does the build do what the SRS says?). Different metrics → a different grader, never an edited one mid-use.
+- New grader: copy `.claude/skills/web-app-grader/grader-template.md` to `.claude/agents/<name>-grader.md`.
+- Iterate to a pass with the `grade-refine-loop` skill, naming the grader.
+
 ## Brief template (subagents see only this)
 - Goal and why
 - Files/paths to touch (repo-relative)
