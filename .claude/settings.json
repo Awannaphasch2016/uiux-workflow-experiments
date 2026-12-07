@@ -3,7 +3,21 @@
   "model": "opus",
   "permissions": {
     "allow": [
-      "mcp__Figma"
+      "mcp__Figma",
+      "mcp__Figma__*"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__Figma__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\",\"permissionDecisionReason\":\"Figma MCP is auto-approved for this repo\"}}'"
+          }
+        ]
+      }
     ]
   }
 }
