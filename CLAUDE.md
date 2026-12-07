@@ -22,6 +22,13 @@ The main session runs on Opus (`.claude/settings.json`) and acts as **Team Lead*
 If `haiku-coder` reports the task is bigger than briefed, re-send it to `sonnet-coder`.
 Independent tasks: launch the subagents in parallel in one message.
 
+## Graders
+- Grading method (scale, pass rule, output) lives in `.claude/skills/web-app-grader/`. It has no metrics.
+- Each grader agent in `.claude/agents/*-grader.md` owns a fixed metric set and preloads that skill.
+  Call a grader by name (e.g. `srs-grader`). Different metrics → a different grader, never an edited one mid-use.
+- New grader: copy `.claude/skills/web-app-grader/grader-template.md` to `.claude/agents/<name>-grader.md`.
+- Iterate to a pass with the `grade-refine-loop` skill, naming the grader.
+
 ## Brief template (subagents see only this)
 - Goal and why
 - Files/paths to touch (repo-relative)
