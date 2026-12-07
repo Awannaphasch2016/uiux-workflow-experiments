@@ -1,0 +1,45 @@
+/* Stock operation screens: receive, sale, scan, QR print, reports. Studio Ledger language. */
+.ops-title { display: flex; align-items: center; gap: 8px; margin: 14px 0 2px; }
+.ops-title h2 { font-family: var(--font-serif); font-size: 17px; line-height: 24px; font-weight: 500; }
+.ops-card { display: flex; flex-direction: column; gap: 12px; }
+.ops-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ops-search { position: sticky; top: 0; background: var(--paper); padding: 8px 0; z-index: 2; }
+.ops-list { margin: 0 calc(var(--pad-x) * -1); }
+.ops-sheet-list { margin: 0 -16px; max-height: 55dvh; overflow-y: auto; }
+.ops-item { display: flex; flex-direction: column; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.ops-item:last-child { border-bottom: 0; }
+.ops-item__head { display: flex; align-items: flex-start; gap: 10px; }
+.ops-item__name { flex: 1; min-width: 0; }
+.ops-item__ctrl { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: end; }
+.ops-fifo { color: var(--ink-3); font-size: 12px; line-height: 18px; display: flex; flex-direction: column; }
+.ops-err { color: var(--seal); font-size: 12px; line-height: 18px; }
+.ops-ink { background: var(--ink); color: var(--on-ink); border-radius: var(--radius-card); padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+.ops-ink .c-ink-3 { color: rgba(251, 248, 242, .65); }
+.ops-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ops-stat { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--radius-card); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.ops-day { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: baseline; padding: 11px var(--pad-x); background: var(--sheet); border-bottom: 1px solid var(--rule); }
+.ops-day--head { background: transparent; color: var(--ink-3); font-size: 12px; padding-top: 6px; padding-bottom: 6px; }
+.ops-day--staff { grid-template-columns: 1fr auto; }
+.ops-month { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ops-link-card { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-decoration: none; color: inherit; }
+.ops-scan-view { width: 100%; min-height: 240px; background: var(--ink); border-radius: var(--radius-card); overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--on-ink); text-align: center; }
+.ops-scan-view video { object-fit: cover; }
+.ops-check { display: flex; align-items: center; gap: 12px; padding: 10px var(--pad-x); background: var(--sheet); border-bottom: 1px solid var(--rule); }
+.ops-check input[type='checkbox'] { width: 20px; height: 20px; accent-color: var(--ink); flex: none; }
+.ops-check__main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+/* QR label sheet (A4, 38x25mm cells) */
+.qr-sheet { display: grid; grid-template-columns: repeat(auto-fill, 38mm); gap: 0; background: #fff; padding: 4mm; border: 1px solid var(--rule); justify-content: start; }
+.qr-label { width: 38mm; height: 25mm; box-sizing: border-box; border: .2mm dashed #ccc; padding: 1.5mm; display: flex; align-items: center; gap: 1.5mm; overflow: hidden; break-inside: avoid; color: #000; }
+.qr-label__txt { min-width: 0; display: flex; flex-direction: column; gap: .4mm; }
+.qr-label__name { font-size: 7pt; line-height: 1.15; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.qr-label__sku { font-family: var(--font-mono); font-size: 5.5pt; line-height: 1.1; word-break: break-all; }
+.qr-label__price { font-size: 8pt; font-weight: 700; }
+
+@media print {
+  @page { size: A4; margin: 8mm; }
+  html, body, #root { background: #fff !important; }
+  .qr-page .screen, .qr-page .screen__body { display: block; padding: 0 !important; min-height: 0; }
+  .qr-page .qr-sheet { border: 0; padding: 0; }
+  .qr-page .qr-label { border-color: #ddd; }
+}
