@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Screen } from '../../app/Screen';
 import { Banner, Button, TopBar, useConfirm } from '../../ui';
 import type { FieldErrors } from './util';
+import './common.css';
 
 /** Sub-page: TopBar (back + title) header, no bottom nav (forms with a BottomActionBar). */
 export function SubScreen({

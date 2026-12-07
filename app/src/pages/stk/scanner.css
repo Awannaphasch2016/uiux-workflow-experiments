@@ -1,0 +1,7 @@
+.scan { position: relative; background: var(--color-ink); border-radius: var(--radius); min-height: 280px; overflow: hidden; display: flex; flex-direction: column; }
+.scan__region { width: 100%; min-height: 280px; }
+.scan__region video { width: 100% !important; object-fit: cover; }
+.scan__overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center; background: var(--color-ink); }
+.scan__hint { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; text-shadow: 0 1px 2px rgba(0,0,0,.6); pointer-events: none; }
+.scan__overlay, .scan__hint { color: var(--color-on-ink); }
+.scan__overlay .ui-btn--secondary { color: var(--color-ink); }

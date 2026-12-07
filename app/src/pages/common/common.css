@@ -1,0 +1,9 @@
+/* shared page-local helpers */
+.form-col { display: flex; flex-direction: column; flex: 1; gap: 12px; min-width: 0; }
+.form-col > .ui-bottombar { margin-top: auto; }
+.row-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.kv { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; align-items: baseline; }
+.kv > :first-child { color: var(--color-ink-2); min-width: 0; }
+.kv > :last-child { text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.pillrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.num { font-variant-numeric: tabular-nums; }
