@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Bank Studio · Luminos — Staff walkthrough</title>
+    <link rel="stylesheet" href="assets/fonts.css" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root { --paper:#f2ede3; --sheet:#fbf8f2; --sunk:#e9e2d4; --rule:#dcd3c2; --rule-strong:#b8ac97; --ink:#1b2130; --ink-2:#474c57; --ink-3:#6c695f; --seal:#b03a24; --moss:#3d6047; --ochre:#8c5a0e; --ochre-tint:#f3e7cf; --on-ink:#fbf8f2;
+        --serif:'Trirong', serif; --sans:'IBM Plex Sans Thai Looped', sans-serif; --mono:'IBM Plex Mono', 'IBM Plex Sans Thai Looped', monospace; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1920px; height:1080px; overflow:hidden; background:var(--paper); font-family:var(--sans); color:var(--ink); }
+      #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:var(--paper); }
+      .clip, .layer { position:absolute; inset:0; }
+      .shot, .cap, .hl, .ripple, .finger, .card, #stage, #outro { opacity:0; visibility:hidden; }
+      .grain { position:absolute; inset:0; background:
+          radial-gradient(1200px 700px at 78% 50%, rgba(233,226,212,.9), rgba(242,237,227,0) 70%),
+          linear-gradient(90deg, transparent 0 1039px, var(--rule) 1039px 1040px, transparent 1040px); }
+
+      /* intro */
+      #intro { display:flex; flex-direction:column; justify-content:center; padding:0 180px; z-index:30; background:var(--paper); }
+      .i-mark { width:120px; height:120px; border-radius:50%; border:3px solid var(--seal); display:grid; place-items:center; margin-bottom:56px; }
+      .i-mark span { width:96px; height:96px; border-radius:50%; background:var(--seal); color:var(--on-ink); display:grid; place-items:center; font:600 34px/1 var(--serif); }
+      .i-kicker { font:500 26px/1 var(--mono); letter-spacing:.18em; color:var(--ink-3); text-transform:uppercase; }
+      .i-title { font:600 112px/1.15 var(--serif); margin:28px 0 20px; }
+      .i-sub { font:400 40px/1.5 var(--sans); color:var(--ink-2); }
+      .i-label { margin-top:56px; display:inline-flex; gap:20px; align-items:baseline; font:600 34px/1 var(--sans); color:var(--ochre); border-top:2px solid var(--rule-strong); padding-top:28px; width:max-content; }
+      .i-label em { font:400 28px/1 var(--mono); font-style:normal; color:var(--ink-3); }
+
+      /* stage */
+      #stage { z-index:10; }
+      .brand { position:absolute; left:140px; top:84px; font:500 22px/1 var(--mono); letter-spacing:.18em; color:var(--ink-3); text-transform:uppercase; }
+      .brand b { color:var(--seal); font-weight:500; }
+      .cap { position:absolute; left:140px; top:250px; width:820px; }
+      .cap-tag { font:600 28px/1.4 var(--sans); color:var(--seal); margin-bottom:28px; }
+      .cap-tag span { font:400 24px/1 var(--mono); color:var(--ink-3); margin-left:10px; }
+      .cap-th { font:600 66px/1.38 var(--serif); color:var(--ink); }
+      .cap-en { margin-top:28px; font:400 32px/1.45 var(--sans); color:var(--ink-3); max-width:760px; }
+      .cap-n { position:absolute; top:-150px; right:0; font:500 22px/1 var(--mono); color:var(--ink-3); letter-spacing:.1em; }
+      .progress { position:absolute; left:140px; bottom:92px; width:820px; }
+      .chips { display:flex; gap:10px; margin-bottom:22px; }
+      .chip { font:500 22px/1 var(--mono); color:var(--ink-3); border:1.5px solid var(--rule-strong); border-radius:999px; padding:10px 16px; }
+      .chip { position:relative; }
+      .chip-on { position:absolute; inset:-1.5px; border-radius:999px; font-style:normal; display:grid; place-items:center; color:var(--on-ink); background:var(--ink); opacity:0; visibility:hidden; }
+      .track { height:4px; background:var(--rule); border-radius:2px; overflow:hidden; }
+      #bar { height:100%; background:var(--seal); transform-origin:0 50%; }
+      .phone { position:absolute; left:1222.5px; top:86px; width:435px; height:908px; border-radius:60px; background:var(--ink); padding:14px;
+        box-shadow: 0 50px 90px -30px rgba(27,33,48,.45), 0 0 0 2px #2c3345 inset; }
+      .screen { position:relative; width:407px; height:880px; border-radius:46px; overflow:hidden; background:var(--sheet); }
+      .shot { position:absolute; left:0; top:0; width:407px; height:880px; }
+      .hl { position:absolute; border:4px solid var(--seal); border-radius:16px; box-shadow:0 0 0 9999px rgba(27,33,48,.16); }
+      .ripple { position:absolute; width:80px; height:80px; border-radius:50%; background:var(--seal); }
+      .finger { position:absolute; width:44px; height:44px; border-radius:50%; background:rgba(251,248,242,.85); border:3px solid var(--seal); box-shadow:0 6px 16px rgba(27,33,48,.35); }
+
+      /* chapter cards */
+      .card { position:absolute; inset:0; z-index:20; background:var(--ink); color:var(--on-ink); display:flex; flex-direction:column; justify-content:center; padding:0 180px; }
+      .card-k { font:500 28px/1 var(--mono); letter-spacing:.14em; color:var(--ochre-tint); }
+      .card-th { font:600 128px/1.25 var(--serif); margin:36px 0 18px; }
+      .card-en { font:400 44px/1.3 var(--sans); color:var(--rule-strong); }
+
+      /* outro */
+      #outro { z-index:25; background:var(--ink); color:var(--on-ink); display:flex; flex-direction:column; justify-content:center; padding:0 180px; }
+      .o-title { font:600 96px/1.25 var(--serif); }
+      .o-sub { font:400 40px/1.5 var(--sans); color:var(--rule-strong); margin-top:18px; }
+      .o-grid { display:flex; gap:80px; margin-top:72px; border-top:2px solid #3a4152; padding-top:44px; }
+      .o-k { font:500 24px/1 var(--mono); letter-spacing:.14em; color:var(--ochre-tint); text-transform:uppercase; margin-bottom:18px; }
+      .o-v { font:500 34px/1.6 var(--mono); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="127.43" data-width="1920" data-height="1080">
+      <div class="clip" id="scene" data-start="0" data-duration="127.43" data-track-index="0">
+        <div class="grain"></div>
+
+        <div class="layer" id="stage">
+          <div class="brand"><b>●</b> Bank Studio · Luminos — มุมมองพนักงาน</div>
+      <div class="cap" id="cap-0">
+        <div class="cap-tag">B1 · พนักงาน Bank Studio — ขายและรับของ <span>Bank Studio staff — sell &amp; receive</span></div>
+        <h2 class="cap-th">พนักงานเข้าสู่ระบบด้วยบัญชีของตัวเอง</h2>
+        <p class="cap-en">Staff sign in with their own account</p>
+        <div class="cap-n">01 / 20</div>
+      </div>
+      <div class="cap" id="cap-1">
+        <div class="cap-tag">B1 · พนักงาน Bank Studio — ขายและรับของ <span>Bank Studio staff — sell &amp; receive</span></div>
+        <h2 class="cap-th">หน้าหลักพนักงาน: จำนวนออเดอร์ ไม่มีตัวเลขเงิน</h2>
+        <p class="cap-en">Staff home shows counts only: no money, no cost</p>
+        <div class="cap-n">02 / 20</div>
+      </div>
+      <div class="cap" id="cap-2">
+        <div class="cap-tag">B1 · พนักงาน Bank Studio — ขายและรับของ <span>Bank Studio staff — sell &amp; receive</span></div>
+        <h2 class="cap-th">พิมพ์ชื่อสินค้า แตะผลลัพธ์เพื่อเพิ่ม</h2>
+        <p class="cap-en">Type a product name and tap the result to add it</p>
+        <div class="cap-n">03 / 20</div>
+      </div>
+      <div class="cap" id="cap-3">
+        <div class="cap-tag">B1 · พนักงาน Bank Studio — ขายและรับของ <span>Bank Studio staff — sell &amp; receive</span></div>
+        <h2 class="cap-th">แตะครั้งเดียว เพิ่ม +1 เข้าออเดอร์ทันที</h2>
+        <p class="cap-en">One tap adds +1 to the running order</p>
+        <div class="cap-n">04 / 20</div>
+      </div>
+      <div class="cap" id="cap-4">
+        <div class="cap-tag">B1 · พนักงาน Bank Studio — ขายและรับของ <span>Bank Studio staff — sell &amp; receive</span></div>
+        <h2 class="cap-th">ออเดอร์โตขึ้นเรื่อยๆ: 3 ชิ้นใน 2 รายการ</h2>
+        <p class="cap-en">The order keeps growing as you add items</p>
+        <div class="cap-n">05 / 20</div>
+      </div>
+      <div class="cap" id="cap-5">
+        <div class="cap-tag">B1 · พนักงาน Bank Studio — ขายและรับของ <span>Bank Studio staff — sell &amp; receive</span></div>
+        <h2 class="cap-th">เลือกช่องทางและเลขอ้างอิง แล้วยืนยัน</h2>
+        <p class="cap-en">Pick the channel and reference, then confirm</p>
+        <div class="cap-n">06 / 20</div>
+      </div>
+      <div class="cap" id="cap-6">
+        <div class="cap-tag">B1 · พนักงาน Bank Studio — ขายและรับของ <span>Bank Studio staff — sell &amp; receive</span></div>
+        <h2 class="cap-th">SO-BS-2569-000009 บันทึกแล้ว สต็อกถูกตัดทันที</h2>
+        <p class="cap-en">Order SO-BS-2569-000009 saved and stock deducted</p>
+        <div class="cap-n">07 / 20</div>
+      </div>
+      <div class="cap" id="cap-7">
+        <div class="cap-tag">B1 · พนักงาน Bank Studio — ขายและรับของ <span>Bank Studio staff — sell &amp; receive</span></div>
+        <h2 class="cap-th">รับเข้าล็อต: จำนวนและวันที่ ไม่มีช่องต้นทุน</h2>
+        <p class="cap-en">Receive a lot: quantity and date only, no cost field</p>
+        <div class="cap-n">08 / 20</div>
+      </div>
+      <div class="cap" id="cap-8">
+        <div class="cap-tag">B1 · พนักงาน Bank Studio — ขายและรับของ <span>Bank Studio staff — sell &amp; receive</span></div>
+        <h2 class="cap-th">หน้าสินค้า: เห็นจำนวนคงเหลือ แต่ไม่เห็นต้นทุน</h2>
+        <p class="cap-en">Product page: quantity on hand, never the cost</p>
+        <div class="cap-n">09 / 20</div>
+      </div>
+      <div class="cap" id="cap-9">
+        <div class="cap-tag">B1 · พนักงาน Bank Studio — ขายและรับของ <span>Bank Studio staff — sell &amp; receive</span></div>
+        <h2 class="cap-th">รายงานของพนักงาน: จำนวนที่ขายเท่านั้น</h2>
+        <p class="cap-en">Staff report: units sold only, no money figures</p>
+        <div class="cap-n">10 / 20</div>
+      </div>
+      <div class="cap" id="cap-10">
+        <div class="cap-tag">B1 · พนักงาน Bank Studio — ขายและรับของ <span>Bank Studio staff — sell &amp; receive</span></div>
+        <h2 class="cap-th">หน้าของเจ้าของ พนักงานเข้าไม่ได้</h2>
+        <p class="cap-en">Owner-only pages are blocked for staff</p>
+        <div class="cap-n">11 / 20</div>
+      </div>
+      <div class="cap" id="cap-11">
+        <div class="cap-tag">B2 · พนักงาน Luminos — สำรวจหน้างาน <span>Luminos staff — site survey</span></div>
+        <h2 class="cap-th">หน้าหลัก Luminos: “บันทึกหน้างานใหม่”</h2>
+        <p class="cap-en">Luminos home with “New site survey”</p>
+        <div class="cap-n">12 / 20</div>
+      </div>
+      <div class="cap" id="cap-12">
+        <div class="cap-tag">B2 · พนักงาน Luminos — สำรวจหน้างาน <span>Luminos staff — site survey</span></div>
+        <h2 class="cap-th">กรอกลูกค้า เบอร์โทร ที่อยู่ และลิงก์แผนที่</h2>
+        <p class="cap-en">Customer, phone, address and map link</p>
+        <div class="cap-n">13 / 20</div>
+      </div>
+      <div class="cap" id="cap-13">
+        <div class="cap-tag">B2 · พนักงาน Luminos — สำรวจหน้างาน <span>Luminos staff — site survey</span></div>
+        <h2 class="cap-th">แนบรูปหน้างาน 3 รูปจากกล้อง</h2>
+        <p class="cap-en">Add three site photos from the camera</p>
+        <div class="cap-n">14 / 20</div>
+      </div>
+      <div class="cap" id="cap-14">
+        <div class="cap-tag">B2 · พนักงาน Luminos — สำรวจหน้างาน <span>Luminos staff — site survey</span></div>
+        <h2 class="cap-th">เพิ่มสินค้าจากสต็อก ใส่จำนวนและตำแหน่งติดตั้ง</h2>
+        <p class="cap-en">Add stock items with quantity and install position</p>
+        <div class="cap-n">15 / 20</div>
+      </div>
+      <div class="cap" id="cap-15">
+        <div class="cap-tag">B2 · พนักงาน Luminos — สำรวจหน้างาน <span>Luminos staff — site survey</span></div>
+        <h2 class="cap-th">แท็กรูปให้ตรงกับรายการสินค้า</h2>
+        <p class="cap-en">Tag the photo to the matching item</p>
+        <div class="cap-n">16 / 20</div>
+      </div>
+      <div class="cap" id="cap-16">
+        <div class="cap-tag">B2 · พนักงาน Luminos — สำรวจหน้างาน <span>Luminos staff — site survey</span></div>
+        <h2 class="cap-th">บันทึกแล้ว SV-LM-2569-0002 ส่งต่อให้เจ้าของได้</h2>
+        <p class="cap-en">Saved as SV-LM-2569-0002: the owner can turn it into a quote</p>
+        <div class="cap-n">17 / 20</div>
+      </div>
+      <div class="cap" id="cap-17">
+        <div class="cap-tag">B2 · พนักงาน Luminos — สำรวจหน้างาน <span>Luminos staff — site survey</span></div>
+        <h2 class="cap-th">ใบงานที่นัดไว้ เช่น WO-LM-2569-0001</h2>
+        <p class="cap-en">Scheduled work orders such as WO-LM-2569-0001</p>
+        <div class="cap-n">18 / 20</div>
+      </div>
+      <div class="cap" id="cap-18">
+        <div class="cap-tag">B2 · พนักงาน Luminos — สำรวจหน้างาน <span>Luminos staff — site survey</span></div>
+        <h2 class="cap-th">ดูใบงานได้อย่างเดียว ไม่มีราคา</h2>
+        <p class="cap-en">Work orders are read-only, with no prices</p>
+        <div class="cap-n">19 / 20</div>
+      </div>
+      <div class="cap" id="cap-19">
+        <div class="cap-tag">B3 · ช่างติดตั้ง — ลิงก์ใบงาน <span>Technician — work-order link</span></div>
+        <h2 class="cap-th">ช่างเปิดลิงก์ ไม่ต้องมีบัญชี: นัดและที่อยู่</h2>
+        <p class="cap-en">The installer opens the link, no account needed: time and address</p>
+        <div class="cap-n">20 / 20</div>
+      </div>
+          <div class="progress"><div class="chips"><span class="chip">B1<i class="chip-on" id="chip-B1">B1</i></span><span class="chip">B2<i class="chip-on" id="chip-B2">B2</i></span><span class="chip">B3<i class="chip-on" id="chip-B3">B3</i></span></div><div class="track"><div id="bar"></div></div></div>
+          <div class="phone"><div class="screen">
+          <img class="shot" id="shot-0" src="captures/staff/01-B1-login.png" alt="" />
+          <img class="shot" id="shot-1" src="captures/staff/02-B1-home.png" alt="" />
+          <img class="shot" id="shot-2" src="captures/staff/03-B1-scan-search.png" alt="" />
+          <img class="shot" id="shot-3" src="captures/staff/04-B1-scan-added.png" alt="" />
+          <img class="shot" id="shot-4" src="captures/staff/05-B1-scan-grow.png" alt="" />
+          <img class="shot" id="shot-5" src="captures/staff/06-B1-confirm.png" alt="" />
+          <img class="shot" id="shot-6" src="captures/staff/07-B1-order-done.png" alt="" />
+          <img class="shot" id="shot-7" src="captures/staff/08-B1-receive.png" alt="" />
+          <img class="shot" id="shot-8" src="captures/staff/09-B1-product.png" alt="" />
+          <img class="shot" id="shot-9" src="captures/staff/10-B1-reports.png" alt="" />
+          <img class="shot" id="shot-10" src="captures/staff/11-B1-403.png" alt="" />
+          <img class="shot" id="shot-11" src="captures/staff/12-B2-home.png" alt="" />
+          <img class="shot" id="shot-12" src="captures/staff/13-B2-form.png" alt="" />
+          <img class="shot" id="shot-13" src="captures/staff/14-B2-photos.png" alt="" />
+          <img class="shot" id="shot-14" src="captures/staff/15-B2-items.png" alt="" />
+          <img class="shot" id="shot-15" src="captures/staff/16-B2-tag.png" alt="" />
+          <img class="shot" id="shot-16" src="captures/staff/17-B2-saved.png" alt="" />
+          <img class="shot" id="shot-17" src="captures/staff/18-B2-workorders.png" alt="" />
+          <img class="shot" id="shot-18" src="captures/staff/19-B2-wo-detail.png" alt="" />
+          <img class="shot" id="shot-19" src="captures/staff/20-B3-tech.png" alt="" />
+          <div class="hl" id="hl-0" style="left:14.850000000000001px;top:447.55px;width:376.93px;height:66.22px"></div>
+          <div class="ripple" id="rp-0" style="left:163.32px;top:440.66px"></div>
+          <div class="finger" id="fg-0" style="left:181.32px;top:458.66px"></div>
+          <div class="hl" id="hl-1" style="left:14.850000000000001px;top:275.52px;width:97.5px;height:103.75px"></div>
+          <div class="ripple" id="rp-1" style="left:23.6px;top:287.4px"></div>
+          <div class="finger" id="fg-1" style="left:41.6px;top:305.4px"></div>
+          <div class="hl" id="hl-2" style="left:-6px;top:540.35px;width:418.64px;height:105.84px"></div>
+          <div class="ripple" id="rp-2" style="left:163.32px;top:553.27px"></div>
+          <div class="finger" id="fg-2" style="left:181.32px;top:571.27px"></div>
+          <div class="hl" id="hl-3" style="left:223.38px;top:428.79px;width:77.69px;height:31.81px"></div>
+          <div class="ripple" id="rp-3" style="left:222.23000000000002px;top:404.7px"></div>
+          <div class="finger" id="fg-3" style="left:240.23000000000002px;top:422.7px"></div>
+          <div class="hl" id="hl-4" style="left:14.850000000000001px;top:738.45px;width:376.93px;height:66.22px"></div>
+          <div class="ripple" id="rp-4" style="left:163.32px;top:731.56px"></div>
+          <div class="finger" id="fg-4" style="left:181.32px;top:749.56px"></div>
+          <div class="hl" id="hl-5" style="left:203.57px;top:803.1px;width:188.21px;height:66.22px"></div>
+          <div class="ripple" id="rp-5" style="left:257.68px;top:796.21px"></div>
+          <div class="finger" id="fg-5" style="left:275.68px;top:814.21px"></div>
+          <div class="hl" id="hl-6" style="left:52.39px;top:13.809999999999999px;width:347.73px;height:30.77px"></div>
+          <div class="ripple" id="rp-6" style="left:186.26px;top:-10.8px"></div>
+          <div class="finger" id="fg-6" style="left:204.26px;top:7.199999999999999px"></div>
+          <div class="hl" id="hl-7" style="left:203.57px;top:778.08px;width:188.21px;height:66.22px"></div>
+          <div class="ripple" id="rp-7" style="left:257.68px;top:771.19px"></div>
+          <div class="finger" id="fg-7" style="left:275.68px;top:789.19px"></div>
+          <div class="hl" id="hl-8" style="left:263px;top:361.01px;width:111.05px;height:34.94px"></div>
+          <div class="ripple" id="rp-8" style="left:278.52px;top:338.48px"></div>
+          <div class="finger" id="fg-8" style="left:296.52px;top:356.48px"></div>
+          <div class="hl" id="hl-9" style="left:29.450000000000003px;top:308.88px;width:362.33px;height:32.85px"></div>
+          <div class="ripple" id="rp-9" style="left:170.62px;top:285.31px"></div>
+          <div class="finger" id="fg-9" style="left:188.62px;top:303.31px"></div>
+          <div class="hl" id="hl-10" style="left:112.86px;top:165px;width:180.91px;height:34.94px"></div>
+          <div class="ripple" id="rp-10" style="left:163.32px;top:142.47px"></div>
+          <div class="finger" id="fg-10" style="left:181.32px;top:160.47px"></div>
+          <div class="hl" id="hl-11" style="left:14.850000000000001px;top:375.61px;width:97.5px;height:103.75px"></div>
+          <div class="ripple" id="rp-11" style="left:23.6px;top:387.49px"></div>
+          <div class="finger" id="fg-11" style="left:41.6px;top:405.49px"></div>
+          <div class="hl" id="hl-12" style="left:32.58px;top:125.37px;width:341.48px;height:62.05px"></div>
+          <div class="ripple" id="rp-12" style="left:163.32px;top:116.4px"></div>
+          <div class="finger" id="fg-12" style="left:181.32px;top:134.4px"></div>
+          <div class="hl" id="hl-13" style="left:117.03px;top:395.42px;width:88.11px;height:88.11px"></div>
+          <div class="ripple" id="rp-13" style="left:121.09px;top:399.48px"></div>
+          <div class="finger" id="fg-13" style="left:139.09px;top:417.48px"></div>
+          <div class="hl" id="hl-14" style="left:32.58px;top:111.82px;width:341.48px;height:300.82px"></div>
+          <div class="ripple" id="rp-14" style="left:163.32px;top:222.23000000000002px"></div>
+          <div class="finger" id="fg-14" style="left:181.32px;top:240.23000000000002px"></div>
+          <div class="hl" id="hl-15" style="left:15.899999999999999px;top:661.3px;width:127.73px;height:127.73px"></div>
+          <div class="ripple" id="rp-15" style="left:39.769999999999996px;top:685.17px"></div>
+          <div class="finger" id="fg-15" style="left:57.769999999999996px;top:703.17px"></div>
+          <div class="hl" id="hl-16" style="left:-6px;top:181.68px;width:418.64px;height:100.63px"></div>
+          <div class="ripple" id="rp-16" style="left:163.32px;top:192px"></div>
+          <div class="finger" id="fg-16" style="left:181.32px;top:210px"></div>
+          <div class="hl" id="hl-17" style="left:-6px;top:119.12px;width:418.64px;height:100.63px"></div>
+          <div class="ripple" id="rp-17" style="left:163.32px;top:129.44px"></div>
+          <div class="finger" id="fg-17" style="left:181.32px;top:147.44px"></div>
+          <div class="hl" id="hl-18" style="left:32.58px;top:222.34px;width:88.11px;height:30.77px"></div>
+          <div class="ripple" id="rp-18" style="left:36.629999999999995px;top:197.73px"></div>
+          <div class="finger" id="fg-18" style="left:54.629999999999995px;top:215.73px"></div>
+          <div class="hl" id="hl-19" style="left:201.49px;top:276.56px;width:172.57px;height:66.22px"></div>
+          <div class="ripple" id="rp-19" style="left:247.76999999999998px;top:269.67px"></div>
+          <div class="finger" id="fg-19" style="left:265.77px;top:287.67px"></div>
+          </div></div>
+        </div>
+
+    <div class="card" id="card-0">
+      <div class="card-k">บทที่ 1 / 3 · B1</div>
+      <h2 class="card-th">พนักงาน Bank Studio — ขายและรับของ</h2>
+      <p class="card-en">Bank Studio staff — sell &amp; receive</p>
+    </div>
+    <div class="card" id="card-1">
+      <div class="card-k">บทที่ 2 / 3 · B2</div>
+      <h2 class="card-th">พนักงาน Luminos — สำรวจหน้างาน</h2>
+      <p class="card-en">Luminos staff — site survey</p>
+    </div>
+    <div class="card" id="card-2">
+      <div class="card-k">บทที่ 3 / 3 · B3</div>
+      <h2 class="card-th">ช่างติดตั้ง — ลิงก์ใบงาน</h2>
+      <p class="card-en">Technician — work-order link</p>
+    </div>
+
+        <div class="layer" id="intro">
+          <div class="i-mark"><span>BL</span></div>
+          <div class="i-line i-kicker">Demo · ระบบหลังร้าน</div>
+          <h1 class="i-line i-title">Bank Studio · Luminos</h1>
+          <p class="i-line i-sub">สต็อกสินค้า ยอดขาย ใบเสนอราคา และงานติดตั้ง ในระบบเดียว</p>
+          <div class="i-line i-label">มุมมองพนักงาน <em>Staff walkthrough</em></div>
+        </div>
+
+        <div class="layer" id="outro">
+          <h2 class="o-line o-title">ใช้ได้ทั้งมือถือและคอมพิวเตอร์</h2>
+          <p class="o-line o-sub">Works on phone and desktop — one system for both businesses.</p>
+          <div class="o-line o-grid">
+            <div><div class="o-k">ทดลองใช้ · Try it</div><div class="o-v">bank-studio-luminos-serene.vercel.app</div></div>
+            <div><div class="o-k">บัญชีทดลอง · Demo accounts</div><div class="o-v">admin1 · staff_bs · staff_lm<br/>รหัสผ่าน demo1234</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo('#intro .i-mark', { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.7, ease: 'back.out(1.6)' }, 0.2);
+      tl.fromTo('#intro .i-line', { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.18, ease: 'power3.out' }, 0.5);
+      tl.to('#intro', { autoAlpha: 0, duration: 0.45, ease: 'power2.in' }, 4.05);
+      tl.set('#stage', { autoAlpha: 1 }, 4.45);
+      tl.fromTo('#bar', { scaleX: 0 }, { scaleX: 1, duration: 116.93, ease: 'none' }, 4.5);
+      tl.fromTo('#card-0', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power1.out' }, 4.5);
+      tl.fromTo('#card-0 .card-th', { y: 30 }, { y: 0, duration: 0.6, ease: 'power3.out' }, 4.5);
+      tl.fromTo('#card-0 .card-en, #card-0 .card-k', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 4.75);
+      tl.to('#card-0', { autoAlpha: 0, duration: 0.35, ease: 'power1.in' }, 6.75);
+      tl.set('#chip-B1', { autoAlpha: 1 }, 4.5);
+      tl.set('#chip-B2', { autoAlpha: 0 }, 4.5);
+      tl.set('#chip-B3', { autoAlpha: 0 }, 4.5);
+      tl.set('#shot-0', { autoAlpha: 1 }, 6.7);
+      tl.set('#shot-0', { autoAlpha: 0 }, 12.88);
+      tl.fromTo('#cap-0', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 7.2);
+      tl.to('#cap-0', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 12.18);
+      tl.fromTo('#hl-0', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 8.3);
+      tl.fromTo('#fg-0', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 10.73);
+      tl.to('#fg-0', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 11.18);
+      tl.fromTo('#rp-0', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 11.18);
+      tl.to('#hl-0, #fg-0', { autoAlpha: 0, duration: 0.25 }, 12.28);
+      tl.fromTo('#shot-1', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 12.48);
+      tl.set('#shot-1', { autoAlpha: 0 }, 18.53);
+      tl.fromTo('#cap-1', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 12.58);
+      tl.to('#cap-1', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 17.83);
+      tl.fromTo('#hl-1', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 13.68);
+      tl.fromTo('#fg-1', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 16.38);
+      tl.to('#fg-1', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 16.83);
+      tl.fromTo('#rp-1', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 16.83);
+      tl.to('#hl-1, #fg-1', { autoAlpha: 0, duration: 0.25 }, 17.93);
+      tl.fromTo('#shot-2', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 18.13);
+      tl.set('#shot-2', { autoAlpha: 0 }, 23.91);
+      tl.fromTo('#cap-2', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 18.23);
+      tl.to('#cap-2', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 23.21);
+      tl.fromTo('#hl-2', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 19.33);
+      tl.fromTo('#fg-2', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 21.76);
+      tl.to('#fg-2', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 22.21);
+      tl.fromTo('#rp-2', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 22.21);
+      tl.to('#hl-2, #fg-2', { autoAlpha: 0, duration: 0.25 }, 23.31);
+      tl.fromTo('#shot-3', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 23.51);
+      tl.set('#shot-3', { autoAlpha: 0 }, 29.38);
+      tl.fromTo('#cap-3', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 23.61);
+      tl.to('#cap-3', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 28.68);
+      tl.fromTo('#hl-3', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 24.71);
+      tl.fromTo('#fg-3', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 27.23);
+      tl.to('#fg-3', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 27.68);
+      tl.fromTo('#rp-3', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 27.68);
+      tl.to('#hl-3, #fg-3', { autoAlpha: 0, duration: 0.25 }, 28.78);
+      tl.fromTo('#shot-4', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 28.98);
+      tl.set('#shot-4', { autoAlpha: 0 }, 34.85);
+      tl.fromTo('#cap-4', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 29.08);
+      tl.to('#cap-4', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 34.15);
+      tl.fromTo('#hl-4', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 30.18);
+      tl.fromTo('#fg-4', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 32.7);
+      tl.to('#fg-4', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 33.15);
+      tl.fromTo('#rp-4', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 33.15);
+      tl.to('#hl-4, #fg-4', { autoAlpha: 0, duration: 0.25 }, 34.25);
+      tl.fromTo('#shot-5', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 34.45);
+      tl.set('#shot-5', { autoAlpha: 0 }, 40.23);
+      tl.fromTo('#cap-5', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 34.55);
+      tl.to('#cap-5', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 39.53);
+      tl.fromTo('#hl-5', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 35.65);
+      tl.fromTo('#fg-5', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 38.08);
+      tl.to('#fg-5', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 38.53);
+      tl.fromTo('#rp-5', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 38.53);
+      tl.to('#hl-5, #fg-5', { autoAlpha: 0, duration: 0.25 }, 39.63);
+      tl.fromTo('#shot-6', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 39.83);
+      tl.set('#shot-6', { autoAlpha: 0 }, 45.88);
+      tl.fromTo('#cap-6', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 39.93);
+      tl.to('#cap-6', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 45.18);
+      tl.fromTo('#hl-6', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 41.03);
+      tl.fromTo('#fg-6', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 43.73);
+      tl.to('#fg-6', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 44.18);
+      tl.fromTo('#rp-6', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 44.18);
+      tl.to('#hl-6, #fg-6', { autoAlpha: 0, duration: 0.25 }, 45.28);
+      tl.fromTo('#shot-7', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 45.48);
+      tl.set('#shot-7', { autoAlpha: 0 }, 51.47);
+      tl.fromTo('#cap-7', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 45.58);
+      tl.to('#cap-7', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 50.77);
+      tl.fromTo('#hl-7', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 46.68);
+      tl.fromTo('#fg-7', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 49.32);
+      tl.to('#fg-7', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 49.77);
+      tl.fromTo('#rp-7', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 49.77);
+      tl.to('#hl-7, #fg-7', { autoAlpha: 0, duration: 0.25 }, 50.87);
+      tl.fromTo('#shot-8', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 51.07);
+      tl.set('#shot-8', { autoAlpha: 0 }, 57.12);
+      tl.fromTo('#cap-8', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 51.17);
+      tl.to('#cap-8', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 56.42);
+      tl.fromTo('#hl-8', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 52.27);
+      tl.fromTo('#fg-8', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 54.97);
+      tl.to('#fg-8', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 55.42);
+      tl.fromTo('#rp-8', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 55.42);
+      tl.to('#hl-8, #fg-8', { autoAlpha: 0, duration: 0.25 }, 56.52);
+      tl.fromTo('#shot-9', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 56.72);
+      tl.set('#shot-9', { autoAlpha: 0 }, 62.53);
+      tl.fromTo('#cap-9', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 56.82);
+      tl.to('#cap-9', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 61.83);
+      tl.fromTo('#hl-9', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 57.92);
+      tl.fromTo('#fg-9', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 60.38);
+      tl.to('#fg-9', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 60.83);
+      tl.fromTo('#rp-9', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 60.83);
+      tl.to('#hl-9, #fg-9', { autoAlpha: 0, duration: 0.25 }, 61.93);
+      tl.fromTo('#shot-10', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 62.13);
+      tl.set('#shot-10', { autoAlpha: 0 }, 67.79);
+      tl.fromTo('#cap-10', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 62.23);
+      tl.to('#cap-10', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 67.09);
+      tl.fromTo('#hl-10', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 63.33);
+      tl.fromTo('#fg-10', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 65.64);
+      tl.to('#fg-10', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 66.09);
+      tl.fromTo('#rp-10', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 66.09);
+      tl.to('#hl-10, #fg-10', { autoAlpha: 0, duration: 0.25 }, 67.19);
+      tl.fromTo('#card-1', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power1.out' }, 67.39);
+      tl.fromTo('#card-1 .card-th', { y: 30 }, { y: 0, duration: 0.6, ease: 'power3.out' }, 67.39);
+      tl.fromTo('#card-1 .card-en, #card-1 .card-k', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 67.64);
+      tl.to('#card-1', { autoAlpha: 0, duration: 0.35, ease: 'power1.in' }, 69.64);
+      tl.set('#chip-B1', { autoAlpha: 0 }, 67.39);
+      tl.set('#chip-B2', { autoAlpha: 1 }, 67.39);
+      tl.set('#chip-B3', { autoAlpha: 0 }, 67.39);
+      tl.set('#shot-11', { autoAlpha: 1 }, 69.59);
+      tl.set('#shot-11', { autoAlpha: 0 }, 75.8);
+      tl.fromTo('#cap-11', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 70.09);
+      tl.to('#cap-11', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 75.1);
+      tl.fromTo('#hl-11', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 71.19);
+      tl.fromTo('#fg-11', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 73.65);
+      tl.to('#fg-11', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 74.1);
+      tl.fromTo('#rp-11', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 74.1);
+      tl.to('#hl-11, #fg-11', { autoAlpha: 0, duration: 0.25 }, 75.2);
+      tl.fromTo('#shot-12', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 75.4);
+      tl.set('#shot-12', { autoAlpha: 0 }, 81.36);
+      tl.fromTo('#cap-12', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 75.5);
+      tl.to('#cap-12', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 80.66);
+      tl.fromTo('#hl-12', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 76.6);
+      tl.fromTo('#fg-12', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 79.21);
+      tl.to('#fg-12', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 79.66);
+      tl.fromTo('#rp-12', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 79.66);
+      tl.to('#hl-12, #fg-12', { autoAlpha: 0, duration: 0.25 }, 80.76);
+      tl.fromTo('#shot-13', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 80.96);
+      tl.set('#shot-13', { autoAlpha: 0 }, 86.56);
+      tl.fromTo('#cap-13', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 81.06);
+      tl.to('#cap-13', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 85.86);
+      tl.fromTo('#hl-13', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 82.16);
+      tl.fromTo('#fg-13', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 84.41);
+      tl.to('#fg-13', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 84.86);
+      tl.fromTo('#rp-13', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 84.86);
+      tl.to('#hl-13, #fg-13', { autoAlpha: 0, duration: 0.25 }, 85.96);
+      tl.fromTo('#shot-14', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 86.16);
+      tl.set('#shot-14', { autoAlpha: 0 }, 92.21);
+      tl.fromTo('#cap-14', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 86.26);
+      tl.to('#cap-14', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 91.51);
+      tl.fromTo('#hl-14', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 87.36);
+      tl.fromTo('#fg-14', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 90.06);
+      tl.to('#fg-14', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 90.51);
+      tl.fromTo('#rp-14', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 90.51);
+      tl.to('#hl-14, #fg-14', { autoAlpha: 0, duration: 0.25 }, 91.61);
+      tl.fromTo('#shot-15', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 91.81);
+      tl.set('#shot-15', { autoAlpha: 0 }, 97.41);
+      tl.fromTo('#cap-15', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 91.91);
+      tl.to('#cap-15', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 96.71);
+      tl.fromTo('#hl-15', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 93.01);
+      tl.fromTo('#fg-15', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 95.26);
+      tl.to('#fg-15', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 95.71);
+      tl.fromTo('#rp-15', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 95.71);
+      tl.to('#hl-15, #fg-15', { autoAlpha: 0, duration: 0.25 }, 96.81);
+      tl.fromTo('#shot-16', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 97.01);
+      tl.set('#shot-16', { autoAlpha: 0 }, 103.09);
+      tl.fromTo('#cap-16', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 97.11);
+      tl.to('#cap-16', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 102.39);
+      tl.fromTo('#hl-16', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 98.21);
+      tl.fromTo('#fg-16', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 100.94);
+      tl.to('#fg-16', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 101.39);
+      tl.fromTo('#rp-16', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 101.39);
+      tl.to('#hl-16, #fg-16', { autoAlpha: 0, duration: 0.25 }, 102.49);
+      tl.fromTo('#shot-17', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 102.69);
+      tl.set('#shot-17', { autoAlpha: 0 }, 108.44);
+      tl.fromTo('#cap-17', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 102.79);
+      tl.to('#cap-17', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 107.74);
+      tl.fromTo('#hl-17', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 103.89);
+      tl.fromTo('#fg-17', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 106.29);
+      tl.to('#fg-17', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 106.74);
+      tl.fromTo('#rp-17', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 106.74);
+      tl.to('#hl-17, #fg-17', { autoAlpha: 0, duration: 0.25 }, 107.84);
+      tl.fromTo('#shot-18', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 108.04);
+      tl.set('#shot-18', { autoAlpha: 0 }, 113.64);
+      tl.fromTo('#cap-18', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 108.14);
+      tl.to('#cap-18', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 112.94);
+      tl.fromTo('#hl-18', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 109.24);
+      tl.fromTo('#fg-18', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 111.49);
+      tl.to('#fg-18', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 111.94);
+      tl.fromTo('#rp-18', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 111.94);
+      tl.to('#hl-18, #fg-18', { autoAlpha: 0, duration: 0.25 }, 113.04);
+      tl.fromTo('#card-2', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power1.out' }, 113.24);
+      tl.fromTo('#card-2 .card-th', { y: 30 }, { y: 0, duration: 0.6, ease: 'power3.out' }, 113.24);
+      tl.fromTo('#card-2 .card-en, #card-2 .card-k', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 113.49);
+      tl.to('#card-2', { autoAlpha: 0, duration: 0.35, ease: 'power1.in' }, 115.49);
+      tl.set('#chip-B1', { autoAlpha: 0 }, 113.24);
+      tl.set('#chip-B2', { autoAlpha: 0 }, 113.24);
+      tl.set('#chip-B3', { autoAlpha: 1 }, 113.24);
+      tl.set('#shot-19', { autoAlpha: 1 }, 115.44);
+      tl.set('#shot-19', { autoAlpha: 0 }, 121.83);
+      tl.fromTo('#cap-19', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 115.94);
+      tl.to('#cap-19', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 121.13);
+      tl.fromTo('#hl-19', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 117.04);
+      tl.fromTo('#fg-19', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 119.68);
+      tl.to('#fg-19', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 120.13);
+      tl.fromTo('#rp-19', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 120.13);
+      tl.to('#hl-19, #fg-19', { autoAlpha: 0, duration: 0.25 }, 121.23);
+      tl.fromTo('#outro', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 121.43);
+      tl.fromTo('#outro .o-line', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.15, ease: 'power3.out' }, 121.73);
+      tl.set('#stage', { autoAlpha: 0 }, 121.93);
+      window.__timelines['main'] = tl;
+    </script>
+  </body>
+</html>

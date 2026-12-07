@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Bank Studio · Luminos — Owner walkthrough</title>
+    <link rel="stylesheet" href="assets/fonts.css" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root { --paper:#f2ede3; --sheet:#fbf8f2; --sunk:#e9e2d4; --rule:#dcd3c2; --rule-strong:#b8ac97; --ink:#1b2130; --ink-2:#474c57; --ink-3:#6c695f; --seal:#b03a24; --moss:#3d6047; --ochre:#8c5a0e; --ochre-tint:#f3e7cf; --on-ink:#fbf8f2;
+        --serif:'Trirong', serif; --sans:'IBM Plex Sans Thai Looped', sans-serif; --mono:'IBM Plex Mono', 'IBM Plex Sans Thai Looped', monospace; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1920px; height:1080px; overflow:hidden; background:var(--paper); font-family:var(--sans); color:var(--ink); }
+      #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:var(--paper); }
+      .clip, .layer { position:absolute; inset:0; }
+      .shot, .cap, .hl, .ripple, .finger, .card, #stage, #outro { opacity:0; visibility:hidden; }
+      .grain { position:absolute; inset:0; background:
+          radial-gradient(1200px 700px at 78% 50%, rgba(233,226,212,.9), rgba(242,237,227,0) 70%),
+          linear-gradient(90deg, transparent 0 1039px, var(--rule) 1039px 1040px, transparent 1040px); }
+
+      /* intro */
+      #intro { display:flex; flex-direction:column; justify-content:center; padding:0 180px; z-index:30; background:var(--paper); }
+      .i-mark { width:120px; height:120px; border-radius:50%; border:3px solid var(--seal); display:grid; place-items:center; margin-bottom:56px; }
+      .i-mark span { width:96px; height:96px; border-radius:50%; background:var(--seal); color:var(--on-ink); display:grid; place-items:center; font:600 34px/1 var(--serif); }
+      .i-kicker { font:500 26px/1 var(--mono); letter-spacing:.18em; color:var(--ink-3); text-transform:uppercase; }
+      .i-title { font:600 112px/1.15 var(--serif); margin:28px 0 20px; }
+      .i-sub { font:400 40px/1.5 var(--sans); color:var(--ink-2); }
+      .i-label { margin-top:56px; display:inline-flex; gap:20px; align-items:baseline; font:600 34px/1 var(--sans); color:var(--ochre); border-top:2px solid var(--rule-strong); padding-top:28px; width:max-content; }
+      .i-label em { font:400 28px/1 var(--mono); font-style:normal; color:var(--ink-3); }
+
+      /* stage */
+      #stage { z-index:10; }
+      .brand { position:absolute; left:140px; top:84px; font:500 22px/1 var(--mono); letter-spacing:.18em; color:var(--ink-3); text-transform:uppercase; }
+      .brand b { color:var(--seal); font-weight:500; }
+      .cap { position:absolute; left:140px; top:250px; width:820px; }
+      .cap-tag { font:600 28px/1.4 var(--sans); color:var(--seal); margin-bottom:28px; }
+      .cap-tag span { font:400 24px/1 var(--mono); color:var(--ink-3); margin-left:10px; }
+      .cap-th { font:600 66px/1.38 var(--serif); color:var(--ink); }
+      .cap-en { margin-top:28px; font:400 32px/1.45 var(--sans); color:var(--ink-3); max-width:760px; }
+      .cap-n { position:absolute; top:-150px; right:0; font:500 22px/1 var(--mono); color:var(--ink-3); letter-spacing:.1em; }
+      .progress { position:absolute; left:140px; bottom:92px; width:820px; }
+      .chips { display:flex; gap:10px; margin-bottom:22px; }
+      .chip { font:500 22px/1 var(--mono); color:var(--ink-3); border:1.5px solid var(--rule-strong); border-radius:999px; padding:10px 16px; }
+      .chip { position:relative; }
+      .chip-on { position:absolute; inset:-1.5px; border-radius:999px; font-style:normal; display:grid; place-items:center; color:var(--on-ink); background:var(--ink); opacity:0; visibility:hidden; }
+      .track { height:4px; background:var(--rule); border-radius:2px; overflow:hidden; }
+      #bar { height:100%; background:var(--seal); transform-origin:0 50%; }
+      .phone { position:absolute; left:1222.5px; top:86px; width:435px; height:908px; border-radius:60px; background:var(--ink); padding:14px;
+        box-shadow: 0 50px 90px -30px rgba(27,33,48,.45), 0 0 0 2px #2c3345 inset; }
+      .screen { position:relative; width:407px; height:880px; border-radius:46px; overflow:hidden; background:var(--sheet); }
+      .shot { position:absolute; left:0; top:0; width:407px; height:880px; }
+      .hl { position:absolute; border:4px solid var(--seal); border-radius:16px; box-shadow:0 0 0 9999px rgba(27,33,48,.16); }
+      .ripple { position:absolute; width:80px; height:80px; border-radius:50%; background:var(--seal); }
+      .finger { position:absolute; width:44px; height:44px; border-radius:50%; background:rgba(251,248,242,.85); border:3px solid var(--seal); box-shadow:0 6px 16px rgba(27,33,48,.35); }
+
+      /* chapter cards */
+      .card { position:absolute; inset:0; z-index:20; background:var(--ink); color:var(--on-ink); display:flex; flex-direction:column; justify-content:center; padding:0 180px; }
+      .card-k { font:500 28px/1 var(--mono); letter-spacing:.14em; color:var(--ochre-tint); }
+      .card-th { font:600 128px/1.25 var(--serif); margin:36px 0 18px; }
+      .card-en { font:400 44px/1.3 var(--sans); color:var(--rule-strong); }
+
+      /* outro */
+      #outro { z-index:25; background:var(--ink); color:var(--on-ink); display:flex; flex-direction:column; justify-content:center; padding:0 180px; }
+      .o-title { font:600 96px/1.25 var(--serif); }
+      .o-sub { font:400 40px/1.5 var(--sans); color:var(--rule-strong); margin-top:18px; }
+      .o-grid { display:flex; gap:80px; margin-top:72px; border-top:2px solid #3a4152; padding-top:44px; }
+      .o-k { font:500 24px/1 var(--mono); letter-spacing:.14em; color:var(--ochre-tint); text-transform:uppercase; margin-bottom:18px; }
+      .o-v { font:500 34px/1.6 var(--mono); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="269.89" data-width="1920" data-height="1080">
+      <div class="clip" id="scene" data-start="0" data-duration="269.89" data-track-index="0">
+        <div class="grain"></div>
+
+        <div class="layer" id="stage">
+          <div class="brand"><b>●</b> Bank Studio · Luminos — มุมมองเจ้าของร้าน</div>
+      <div class="cap" id="cap-0">
+        <div class="cap-tag">A1 · เริ่มต้นวัน <span>Start the day</span></div>
+        <h2 class="cap-th">เข้าสู่ระบบด้วยบัญชีเจ้าของ</h2>
+        <p class="cap-en">Sign in with the owner account</p>
+        <div class="cap-n">01 / 44</div>
+      </div>
+      <div class="cap" id="cap-1">
+        <div class="cap-tag">A1 · เริ่มต้นวัน <span>Start the day</span></div>
+        <h2 class="cap-th">เลือกธุรกิจที่จะดู: Bank Studio</h2>
+        <p class="cap-en">Pick the business to look at</p>
+        <div class="cap-n">02 / 44</div>
+      </div>
+      <div class="cap" id="cap-2">
+        <div class="cap-tag">A1 · เริ่มต้นวัน <span>Start the day</span></div>
+        <h2 class="cap-th">ยอดขายและกำไรวันนี้ เห็นทันที</h2>
+        <p class="cap-en">Today's sales and profit at a glance</p>
+        <div class="cap-n">03 / 44</div>
+      </div>
+      <div class="cap" id="cap-3">
+        <div class="cap-tag">A1 · เริ่มต้นวัน <span>Start the day</span></div>
+        <h2 class="cap-th">สินค้าใกล้หมด เตือนให้สั่งเพิ่มก่อนขาดตลาด</h2>
+        <p class="cap-en">Low-stock products flagged before you run out</p>
+        <div class="cap-n">04 / 44</div>
+      </div>
+      <div class="cap" id="cap-4">
+        <div class="cap-tag">A2 · รับสินค้าเข้า <span>Receive stock</span></div>
+        <h2 class="cap-th">ค้นหา “E27” เจอสินค้า 3 รายการ</h2>
+        <p class="cap-en">Search “E27” to find the product fast</p>
+        <div class="cap-n">05 / 44</div>
+      </div>
+      <div class="cap" id="cap-5">
+        <div class="cap-tag">A2 · รับสินค้าเข้า <span>Receive stock</span></div>
+        <h2 class="cap-th">ล็อตตัดแบบ FIFO พร้อมต้นทุนต่อหน่วย</h2>
+        <p class="cap-en">FIFO lots with the unit cost, visible to the owner only</p>
+        <div class="cap-n">06 / 44</div>
+      </div>
+      <div class="cap" id="cap-6">
+        <div class="cap-tag">A2 · รับสินค้าเข้า <span>Receive stock</span></div>
+        <h2 class="cap-th">รับเข้า 24 ชิ้น ต้นทุนชิ้นละ ฿58.50</h2>
+        <p class="cap-en">Receive 24 units at ฿58.50 each</p>
+        <div class="cap-n">07 / 44</div>
+      </div>
+      <div class="cap" id="cap-7">
+        <div class="cap-tag">A2 · รับสินค้าเข้า <span>Receive stock</span></div>
+        <h2 class="cap-th">สต็อกเพิ่มขึ้น ล็อตใหม่เข้าคิว FIFO</h2>
+        <p class="cap-en">Stock goes up and the new lot joins the FIFO queue</p>
+        <div class="cap-n">08 / 44</div>
+      </div>
+      <div class="cap" id="cap-8">
+        <div class="cap-tag">A2 · รับสินค้าเข้า <span>Receive stock</span></div>
+        <h2 class="cap-th">ล็อตที่ยังไม่ใส่ต้นทุน รอเจ้าของกรอก</h2>
+        <p class="cap-en">Lots without a cost wait here for the owner</p>
+        <div class="cap-n">09 / 44</div>
+      </div>
+      <div class="cap" id="cap-9">
+        <div class="cap-tag">A3 · บันทึกยอดขาย <span>Record sales</span></div>
+        <h2 class="cap-th">เพิ่มสินค้า 2 รายการ จำนวนและราคาต่อหน่วย</h2>
+        <p class="cap-en">Add two items with quantity and price</p>
+        <div class="cap-n">10 / 44</div>
+      </div>
+      <div class="cap" id="cap-10">
+        <div class="cap-tag">A3 · บันทึกยอดขาย <span>Record sales</span></div>
+        <h2 class="cap-th">ช่องทาง Shopee หักค่าธรรมเนียม 28.5%</h2>
+        <p class="cap-en">Shopee is chosen and its 28.5% fee is applied</p>
+        <div class="cap-n">11 / 44</div>
+      </div>
+      <div class="cap" id="cap-11">
+        <div class="cap-tag">A3 · บันทึกยอดขาย <span>Record sales</span></div>
+        <h2 class="cap-th">ดูรายรับสุทธิก่อนกดยืนยันออเดอร์</h2>
+        <p class="cap-en">Check net revenue, then confirm the order</p>
+        <div class="cap-n">12 / 44</div>
+      </div>
+      <div class="cap" id="cap-12">
+        <div class="cap-tag">A3 · บันทึกยอดขาย <span>Record sales</span></div>
+        <h2 class="cap-th">ออเดอร์ SO-BS-2569-000009 ตัดสต็อก รู้กำไรทันที</h2>
+        <p class="cap-en">Order SO-BS-2569-000009: stock deducted FIFO, profit known at once</p>
+        <div class="cap-n">13 / 44</div>
+      </div>
+      <div class="cap" id="cap-13">
+        <div class="cap-tag">A4 · ดูกำไรจริง <span>See true profit</span></div>
+        <h2 class="cap-th">รายงานรายวัน: ออเดอร์และกำไรสุทธิ</h2>
+        <p class="cap-en">Day report: orders and net profit</p>
+        <div class="cap-n">14 / 44</div>
+      </div>
+      <div class="cap" id="cap-14">
+        <div class="cap-tag">A4 · ดูกำไรจริง <span>See true profit</span></div>
+        <h2 class="cap-th">รายงานรายเดือน: ยอดขาย ค่าธรรมเนียม กำไร</h2>
+        <p class="cap-en">Month report: sales, fees, COGS and net profit</p>
+        <div class="cap-n">15 / 44</div>
+      </div>
+      <div class="cap" id="cap-15">
+        <div class="cap-tag">A4 · ดูกำไรจริง <span>See true profit</span></div>
+        <h2 class="cap-th">รายได้ที่ยังไม่รวมในกำไร (รอต้นทุน)</h2>
+        <p class="cap-en">Revenue left out of profit until a cost is entered</p>
+        <div class="cap-n">16 / 44</div>
+      </div>
+      <div class="cap" id="cap-16">
+        <div class="cap-tag">A4 · ดูกำไรจริง <span>See true profit</span></div>
+        <h2 class="cap-th">ส่งออก CSV ให้นักบัญชี</h2>
+        <p class="cap-en">Export a CSV for your accountant</p>
+        <div class="cap-n">17 / 44</div>
+      </div>
+      <div class="cap" id="cap-17">
+        <div class="cap-tag">A4 · ดูกำไรจริง <span>See true profit</span></div>
+        <h2 class="cap-th">มูลค่าสต็อกที่ราคาต้นทุน แยกตามแบรนด์</h2>
+        <p class="cap-en">Stock value at cost, split by brand</p>
+        <div class="cap-n">18 / 44</div>
+      </div>
+      <div class="cap" id="cap-18">
+        <div class="cap-tag">A5 · พิมพ์ฉลาก QR <span>Print QR labels</span></div>
+        <h2 class="cap-th">เลือกสินค้า จำนวนสำเนา ตำแหน่งเริ่มต้น</h2>
+        <p class="cap-en">Pick the product, copies and start position on the sheet</p>
+        <div class="cap-n">19 / 44</div>
+      </div>
+      <div class="cap" id="cap-19">
+        <div class="cap-tag">A6 · ทำใบเสนอราคา <span>Quote an installation</span></div>
+        <h2 class="cap-th">สลับไปธุรกิจ Luminos จากหัวหน้าจอ</h2>
+        <p class="cap-en">Switch the header to Luminos</p>
+        <div class="cap-n">20 / 44</div>
+      </div>
+      <div class="cap" id="cap-20">
+        <div class="cap-tag">A6 · ทำใบเสนอราคา <span>Quote an installation</span></div>
+        <h2 class="cap-th">เลือกประเภทภาษีและกรอกข้อมูลลูกค้า</h2>
+        <p class="cap-en">Choose VAT type and enter the customer</p>
+        <div class="cap-n">21 / 44</div>
+      </div>
+      <div class="cap" id="cap-21">
+        <div class="cap-tag">A6 · ทำใบเสนอราคา <span>Quote an installation</span></div>
+        <h2 class="cap-th">ค่าสินค้า: LED strip 10 เมตร + คอนโทรลเลอร์</h2>
+        <p class="cap-en">Part 1: LED strip and controller with live line totals</p>
+        <div class="cap-n">22 / 44</div>
+      </div>
+      <div class="cap" id="cap-22">
+        <div class="cap-tag">A6 · ทำใบเสนอราคา <span>Quote an installation</span></div>
+        <h2 class="cap-th">ส่วนที่ 2: ค่าติดตั้ง และสวิตช์หัก ณ ที่จ่าย 3%</h2>
+        <p class="cap-en">Part 2: installation fee with the 3% withholding tax switch</p>
+        <div class="cap-n">23 / 44</div>
+      </div>
+      <div class="cap" id="cap-23">
+        <div class="cap-tag">A6 · ทำใบเสนอราคา <span>Quote an installation</span></div>
+        <h2 class="cap-th">สรุปยอด: สินค้า + VAT, ค่าติดตั้ง, หัก ณ ที่จ่าย</h2>
+        <p class="cap-en">Summary: products + VAT, installation, WHT on installation only</p>
+        <div class="cap-n">24 / 44</div>
+      </div>
+      <div class="cap" id="cap-24">
+        <div class="cap-tag">A6 · ทำใบเสนอราคา <span>Quote an installation</span></div>
+        <h2 class="cap-th">ตรวจครบแล้ว กด “ออกใบเสนอราคา”</h2>
+        <p class="cap-en">All good: issue the quotation</p>
+        <div class="cap-n">25 / 44</div>
+      </div>
+      <div class="cap" id="cap-25">
+        <div class="cap-tag">A6 · ทำใบเสนอราคา <span>Quote an installation</span></div>
+        <h2 class="cap-th">ออกเลขที่ QT-LM-V-2569-0003 สำเร็จ</h2>
+        <p class="cap-en">Quotation QT-LM-V-2569-0003 issued</p>
+        <div class="cap-n">26 / 44</div>
+      </div>
+      <div class="cap" id="cap-26">
+        <div class="cap-tag">A6 · ทำใบเสนอราคา <span>Quote an installation</span></div>
+        <h2 class="cap-th">ลิงก์และ QR สำหรับส่งให้ลูกค้าทาง LINE</h2>
+        <p class="cap-en">Customer link and QR code to send by LINE</p>
+        <div class="cap-n">27 / 44</div>
+      </div>
+      <div class="cap" id="cap-27">
+        <div class="cap-tag">A7 · รับชำระเงิน <span>Get paid</span></div>
+        <h2 class="cap-th">ลูกค้าเปิดลิงก์: เห็นทั้ง 2 ส่วนของใบเสนอราคา</h2>
+        <p class="cap-en">The customer opens the link and sees both parts</p>
+        <div class="cap-n">28 / 44</div>
+      </div>
+      <div class="cap" id="cap-28">
+        <div class="cap-tag">A7 · รับชำระเงิน <span>Get paid</span></div>
+        <h2 class="cap-th">แนบสลิปโอนมัดจำ ฿5,000</h2>
+        <p class="cap-en">The customer attaches the transfer slip for the ฿5,000 deposit</p>
+        <div class="cap-n">29 / 44</div>
+      </div>
+      <div class="cap" id="cap-29">
+        <div class="cap-tag">A7 · รับชำระเงิน <span>Get paid</span></div>
+        <h2 class="cap-th">ระบบแจ้งว่าได้รับสลิปแล้ว รอเจ้าของตรวจ</h2>
+        <p class="cap-en">Slip received: now waiting for the owner to check</p>
+        <div class="cap-n">30 / 44</div>
+      </div>
+      <div class="cap" id="cap-30">
+        <div class="cap-tag">A7 · รับชำระเงิน <span>Get paid</span></div>
+        <h2 class="cap-th">สลิปรอตรวจ: QT-LM-V-2569-0003</h2>
+        <p class="cap-en">Slips to review: QT-LM-V-2569-0003</p>
+        <div class="cap-n">31 / 44</div>
+      </div>
+      <div class="cap" id="cap-31">
+        <div class="cap-tag">A7 · รับชำระเงิน <span>Get paid</span></div>
+        <h2 class="cap-th">ยอดตรงกัน กด “ยืนยันรับชำระ”</h2>
+        <p class="cap-en">Amounts match: confirm the payment</p>
+        <div class="cap-n">32 / 44</div>
+      </div>
+      <div class="cap" id="cap-32">
+        <div class="cap-tag">A7 · รับชำระเงิน <span>Get paid</span></div>
+        <h2 class="cap-th">สถานะเป็น “รับมัดจำแล้ว” ยอดคงเหลือคำนวณให้</h2>
+        <p class="cap-en">Status moves to deposit paid and the balance is updated</p>
+        <div class="cap-n">33 / 44</div>
+      </div>
+      <div class="cap" id="cap-33">
+        <div class="cap-tag">A7 · รับชำระเงิน <span>Get paid</span></div>
+        <h2 class="cap-th">ลูกค้าจ่ายส่วนที่เหลือเป็นเงินสด: บันทึกเอง</h2>
+        <p class="cap-en">Record the remaining balance paid in cash</p>
+        <div class="cap-n">34 / 44</div>
+      </div>
+      <div class="cap" id="cap-34">
+        <div class="cap-tag">A7 · รับชำระเงิน <span>Get paid</span></div>
+        <h2 class="cap-th">ชำระครบแล้ว สถานะ “ชำระแล้ว”</h2>
+        <p class="cap-en">Fully paid: status is now PAID</p>
+        <div class="cap-n">35 / 44</div>
+      </div>
+      <div class="cap" id="cap-35">
+        <div class="cap-tag">A8 · งานติดตั้ง <span>Run the install job</span></div>
+        <h2 class="cap-th">จากใบเสนอราคาที่ชำระแล้ว กด “สร้างใบงาน”</h2>
+        <p class="cap-en">From the paid quotation, create the work order</p>
+        <div class="cap-n">36 / 44</div>
+      </div>
+      <div class="cap" id="cap-36">
+        <div class="cap-tag">A8 · งานติดตั้ง <span>Run the install job</span></div>
+        <h2 class="cap-th">กรอกนัดหมาย ช่าง แผนที่ และวิธีติดตั้ง</h2>
+        <p class="cap-en">Fill in appointment, technicians, map and method</p>
+        <div class="cap-n">37 / 44</div>
+      </div>
+      <div class="cap" id="cap-37">
+        <div class="cap-tag">A8 · งานติดตั้ง <span>Run the install job</span></div>
+        <h2 class="cap-th">ลิงก์ช่าง: นัด ที่อยู่ แผนที่ ไม่มีราคา</h2>
+        <p class="cap-en">Technician link: schedule, address and map, no prices</p>
+        <div class="cap-n">38 / 44</div>
+      </div>
+      <div class="cap" id="cap-38">
+        <div class="cap-tag">A8 · งานติดตั้ง <span>Run the install job</span></div>
+        <h2 class="cap-th">ยืนยัน “ปิดงานและตัดสต็อก” แบบ FIFO</h2>
+        <p class="cap-en">Confirm: stock is deducted FIFO and profit is booked</p>
+        <div class="cap-n">39 / 44</div>
+      </div>
+      <div class="cap" id="cap-39">
+        <div class="cap-tag">A8 · งานติดตั้ง <span>Run the install job</span></div>
+        <h2 class="cap-th">ปิดงานแล้ว สต็อกถูกตัดและกำไรเข้ารายงาน</h2>
+        <p class="cap-en">Closed: Luminos stock deducted, revenue and profit recorded</p>
+        <div class="cap-n">40 / 44</div>
+      </div>
+      <div class="cap" id="cap-40">
+        <div class="cap-tag">A8 · งานติดตั้ง <span>Run the install job</span></div>
+        <h2 class="cap-th">ใบส่งของ (DN) พร้อมช่องเซ็นรับ</h2>
+        <p class="cap-en">Delivery note with signature lines</p>
+        <div class="cap-n">41 / 44</div>
+      </div>
+      <div class="cap" id="cap-41">
+        <div class="cap-tag">A9 · ควบคุมระบบ <span>Stay in control</span></div>
+        <h2 class="cap-th">สร้างบัญชีพนักงาน กำหนดคลังที่เห็นได้</h2>
+        <p class="cap-en">Create staff accounts and assign warehouses</p>
+        <div class="cap-n">42 / 44</div>
+      </div>
+      <div class="cap" id="cap-42">
+        <div class="cap-tag">A9 · ควบคุมระบบ <span>Stay in control</span></div>
+        <h2 class="cap-th">ตั้งค่าข้อมูลบริษัท ช่องทางขายและค่าธรรมเนียม</h2>
+        <p class="cap-en">Issuer data, sales channels and fees</p>
+        <div class="cap-n">43 / 44</div>
+      </div>
+      <div class="cap" id="cap-43">
+        <div class="cap-tag">A9 · ควบคุมระบบ <span>Stay in control</span></div>
+        <h2 class="cap-th">บันทึกการแก้ไข: ใครเปลี่ยนอะไร ก่อน-หลัง</h2>
+        <p class="cap-en">Audit log: who changed what, before and after</p>
+        <div class="cap-n">44 / 44</div>
+      </div>
+          <div class="progress"><div class="chips"><span class="chip">A1<i class="chip-on" id="chip-A1">A1</i></span><span class="chip">A2<i class="chip-on" id="chip-A2">A2</i></span><span class="chip">A3<i class="chip-on" id="chip-A3">A3</i></span><span class="chip">A4<i class="chip-on" id="chip-A4">A4</i></span><span class="chip">A5<i class="chip-on" id="chip-A5">A5</i></span><span class="chip">A6<i class="chip-on" id="chip-A6">A6</i></span><span class="chip">A7<i class="chip-on" id="chip-A7">A7</i></span><span class="chip">A8<i class="chip-on" id="chip-A8">A8</i></span><span class="chip">A9<i class="chip-on" id="chip-A9">A9</i></span></div><div class="track"><div id="bar"></div></div></div>
+          <div class="phone"><div class="screen">
+          <img class="shot" id="shot-0" src="captures/owner/01-A1-login.png" alt="" />
+          <img class="shot" id="shot-1" src="captures/owner/02-A1-choose.png" alt="" />
+          <img class="shot" id="shot-2" src="captures/owner/03-A1-home.png" alt="" />
+          <img class="shot" id="shot-3" src="captures/owner/04-A1-home-lowstock.png" alt="" />
+          <img class="shot" id="shot-4" src="captures/owner/05-A2-search.png" alt="" />
+          <img class="shot" id="shot-5" src="captures/owner/06-A2-lots.png" alt="" />
+          <img class="shot" id="shot-6" src="captures/owner/07-A2-receive.png" alt="" />
+          <img class="shot" id="shot-7" src="captures/owner/08-A2-after.png" alt="" />
+          <img class="shot" id="shot-8" src="captures/owner/09-A2-pending.png" alt="" />
+          <img class="shot" id="shot-9" src="captures/owner/10-A3-items.png" alt="" />
+          <img class="shot" id="shot-10" src="captures/owner/11-A3-channel.png" alt="" />
+          <img class="shot" id="shot-11" src="captures/owner/12-A3-confirm.png" alt="" />
+          <img class="shot" id="shot-12" src="captures/owner/13-A3-detail.png" alt="" />
+          <img class="shot" id="shot-13" src="captures/owner/14-A4-day.png" alt="" />
+          <img class="shot" id="shot-14" src="captures/owner/15-A4-month.png" alt="" />
+          <img class="shot" id="shot-15" src="captures/owner/16-A4-excluded.png" alt="" />
+          <img class="shot" id="shot-16" src="captures/owner/17-A4-csv.png" alt="" />
+          <img class="shot" id="shot-17" src="captures/owner/18-A4-stockvalue.png" alt="" />
+          <img class="shot" id="shot-18" src="captures/owner/19-A5-labels.png" alt="" />
+          <img class="shot" id="shot-19" src="captures/owner/20-A6-switch.png" alt="" />
+          <img class="shot" id="shot-20" src="captures/owner/21-A6-customer.png" alt="" />
+          <img class="shot" id="shot-21" src="captures/owner/22-A6-products.png" alt="" />
+          <img class="shot" id="shot-22" src="captures/owner/23-A6-install.png" alt="" />
+          <img class="shot" id="shot-23" src="captures/owner/24-A6-summary.png" alt="" />
+          <img class="shot" id="shot-24" src="captures/owner/25-A6-issue.png" alt="" />
+          <img class="shot" id="shot-25" src="captures/owner/26-A6-issued.png" alt="" />
+          <img class="shot" id="shot-26" src="captures/owner/27-A6-link.png" alt="" />
+          <img class="shot" id="shot-27" src="captures/owner/28-A7-customer.png" alt="" />
+          <img class="shot" id="shot-28" src="captures/owner/29-A7-upload.png" alt="" />
+          <img class="shot" id="shot-29" src="captures/owner/30-A7-received.png" alt="" />
+          <img class="shot" id="shot-30" src="captures/owner/31-A7-slips.png" alt="" />
+          <img class="shot" id="shot-31" src="captures/owner/32-A7-confirm.png" alt="" />
+          <img class="shot" id="shot-32" src="captures/owner/33-A7-deposit.png" alt="" />
+          <img class="shot" id="shot-33" src="captures/owner/34-A7-cash.png" alt="" />
+          <img class="shot" id="shot-34" src="captures/owner/35-A7-paid.png" alt="" />
+          <img class="shot" id="shot-35" src="captures/owner/36-A8-create.png" alt="" />
+          <img class="shot" id="shot-36" src="captures/owner/37-A8-form.png" alt="" />
+          <img class="shot" id="shot-37" src="captures/owner/38-A8-tech.png" alt="" />
+          <img class="shot" id="shot-38" src="captures/owner/39-A8-complete-dlg.png" alt="" />
+          <img class="shot" id="shot-39" src="captures/owner/40-A8-done.png" alt="" />
+          <img class="shot" id="shot-40" src="captures/owner/41-A8-dn.png" alt="" />
+          <img class="shot" id="shot-41" src="captures/owner/42-A9-users.png" alt="" />
+          <img class="shot" id="shot-42" src="captures/owner/43-A9-settings.png" alt="" />
+          <img class="shot" id="shot-43" src="captures/owner/44-A9-audit.png" alt="" />
+          <div class="hl" id="hl-0" style="left:14.850000000000001px;top:447.55px;width:376.93px;height:66.22px"></div>
+          <div class="ripple" id="rp-0" style="left:163.32px;top:440.66px"></div>
+          <div class="finger" id="fg-0" style="left:181.32px;top:458.66px"></div>
+          <div class="hl" id="hl-1" style="left:14.850000000000001px;top:150.4px;width:376.93px;height:95.41px"></div>
+          <div class="ripple" id="rp-1" style="left:163.32px;top:158.11px"></div>
+          <div class="finger" id="fg-1" style="left:181.32px;top:176.11px"></div>
+          <div class="hl" id="hl-2" style="left:14.850000000000001px;top:261.96px;width:189.25px;height:112.09px"></div>
+          <div class="ripple" id="rp-2" style="left:69.48px;top:278.01px"></div>
+          <div class="finger" id="fg-2" style="left:87.48px;top:296.01px"></div>
+          <div class="hl" id="hl-3" style="left:-6px;top:673.81px;width:418.64px;height:105.84px"></div>
+          <div class="ripple" id="rp-3" style="left:163.32px;top:686.73px"></div>
+          <div class="finger" id="fg-3" style="left:181.32px;top:704.73px"></div>
+          <div class="hl" id="hl-4" style="left:83.67px;top:391.25px;width:308.11px;height:72.47px"></div>
+          <div class="ripple" id="rp-4" style="left:197.73px;top:387.49px"></div>
+          <div class="finger" id="fg-4" style="left:215.73px;top:405.49px"></div>
+          <div class="hl" id="hl-5" style="left:300.54px;top:505.94px;width:73.52000000000001px;height:30.77px"></div>
+          <div class="ripple" id="rp-5" style="left:297.3px;top:481.33000000000004px"></div>
+          <div class="finger" id="fg-5" style="left:315.3px;top:499.33000000000004px"></div>
+          <div class="hl" id="hl-6" style="left:203.57px;top:778.08px;width:188.21px;height:66.22px"></div>
+          <div class="ripple" id="rp-6" style="left:257.68px;top:771.19px"></div>
+          <div class="finger" id="fg-6" style="left:275.68px;top:789.19px"></div>
+          <div class="hl" id="hl-7" style="left:300.54px;top:575.8px;width:73.52000000000001px;height:30.77px"></div>
+          <div class="ripple" id="rp-7" style="left:297.3px;top:551.18px"></div>
+          <div class="finger" id="fg-7" style="left:315.3px;top:569.18px"></div>
+          <div class="hl" id="hl-8" style="left:14.850000000000001px;top:130.59px;width:312.28px;height:28.68px"></div>
+          <div class="ripple" id="rp-8" style="left:130.99px;top:104.93px"></div>
+          <div class="finger" id="fg-8" style="left:148.99px;top:122.93px"></div>
+          <div class="hl" id="hl-9" style="left:32.58px;top:368.31px;width:341.48px;height:181.95px"></div>
+          <div class="ripple" id="rp-9" style="left:163.32px;top:419.29px"></div>
+          <div class="finger" id="fg-9" style="left:181.32px;top:437.29px"></div>
+          <div class="hl" id="hl-10" style="left:32.58px;top:408.98px;width:341.48px;height:62.05px"></div>
+          <div class="ripple" id="rp-10" style="left:163.32px;top:400.01px"></div>
+          <div class="finger" id="fg-10" style="left:181.32px;top:418.01px"></div>
+          <div class="hl" id="hl-11" style="left:203.57px;top:803.1px;width:188.21px;height:66.22px"></div>
+          <div class="ripple" id="rp-11" style="left:257.68px;top:796.21px"></div>
+          <div class="finger" id="fg-11" style="left:275.68px;top:814.21px"></div>
+          <div class="hl" id="hl-12" style="left:52.39px;top:13.809999999999999px;width:347.73px;height:30.77px"></div>
+          <div class="ripple" id="rp-12" style="left:186.26px;top:-10.8px"></div>
+          <div class="finger" id="fg-12" style="left:204.26px;top:7.199999999999999px"></div>
+          <div class="hl" id="hl-13" style="left:218.17px;top:332.86px;width:157.97px;height:30.77px"></div>
+          <div class="ripple" id="rp-13" style="left:257.15px;top:308.25px"></div>
+          <div class="finger" id="fg-13" style="left:275.15px;top:326.25px"></div>
+          <div class="hl" id="hl-14" style="left:218.17px;top:309.92px;width:157.97px;height:30.77px"></div>
+          <div class="ripple" id="rp-14" style="left:257.15px;top:285.31px"></div>
+          <div class="finger" id="fg-14" style="left:275.15px;top:303.31px"></div>
+          <div class="hl" id="hl-15" style="left:32.58px;top:424.62px;width:341.48px;height:30.77px"></div>
+          <div class="ripple" id="rp-15" style="left:163.32px;top:400.01px"></div>
+          <div class="finger" id="fg-15" style="left:181.32px;top:418.01px"></div>
+          <div class="hl" id="hl-16" style="left:14.850000000000001px;top:713.43px;width:195.51px;height:66.22px"></div>
+          <div class="ripple" id="rp-16" style="left:72.6px;top:706.54px"></div>
+          <div class="finger" id="fg-16" style="left:90.6px;top:724.54px"></div>
+          <div class="hl" id="hl-17" style="left:29.450000000000003px;top:246.32px;width:130.86px;height:57.88px"></div>
+          <div class="ripple" id="rp-17" style="left:54.879999999999995px;top:235.26px"></div>
+          <div class="finger" id="fg-17" style="left:72.88px;top:253.26px"></div>
+          <div class="hl" id="hl-18" style="left:14.850000000000001px;top:283.86px;width:376.93px;height:66.22px"></div>
+          <div class="ripple" id="rp-18" style="left:163.32px;top:276.97px"></div>
+          <div class="finger" id="fg-18" style="left:181.32px;top:294.97px"></div>
+          <div class="hl" id="hl-19" style="left:15.899999999999999px;top:797.89px;width:374.84px;height:66.22px"></div>
+          <div class="ripple" id="rp-19" style="left:163.32px;top:791px"></div>
+          <div class="finger" id="fg-19" style="left:181.32px;top:809px"></div>
+          <div class="hl" id="hl-20" style="left:32.58px;top:277.6px;width:341.48px;height:62.05px"></div>
+          <div class="ripple" id="rp-20" style="left:163.32px;top:268.63px"></div>
+          <div class="finger" id="fg-20" style="left:181.32px;top:286.63px"></div>
+          <div class="hl" id="hl-21" style="left:32.58px;top:-6px;width:341.48px;height:304.99px"></div>
+          <div class="ripple" id="rp-21" style="left:163.32px;top:106.5px"></div>
+          <div class="finger" id="fg-21" style="left:181.32px;top:124.5px"></div>
+          <div class="hl" id="hl-22" style="left:32.58px;top:411.06px;width:341.48px;height:57.88px"></div>
+          <div class="ripple" id="rp-22" style="left:163.32px;top:400px"></div>
+          <div class="finger" id="fg-22" style="left:181.32px;top:418px"></div>
+          <div class="hl" id="hl-23" style="left:32.58px;top:422.53px;width:341.48px;height:34.94px"></div>
+          <div class="ripple" id="rp-23" style="left:163.32px;top:400px"></div>
+          <div class="finger" id="fg-23" style="left:181.32px;top:418px"></div>
+          <div class="hl" id="hl-24" style="left:203.57px;top:803.1px;width:188.21px;height:66.22px"></div>
+          <div class="ripple" id="rp-24" style="left:257.68px;top:796.21px"></div>
+          <div class="finger" id="fg-24" style="left:275.68px;top:814.21px"></div>
+          <div class="hl" id="hl-25" style="left:52.39px;top:13.809999999999999px;width:347.73px;height:30.77px"></div>
+          <div class="ripple" id="rp-25" style="left:186.26px;top:-10.8px"></div>
+          <div class="finger" id="fg-25" style="left:204.26px;top:7.199999999999999px"></div>
+          <div class="hl" id="hl-26" style="left:32.58px;top:424.62px;width:341.48px;height:30.77px"></div>
+          <div class="ripple" id="rp-26" style="left:163.32px;top:400.01px"></div>
+          <div class="finger" id="fg-26" style="left:181.32px;top:418.01px"></div>
+          <div class="hl" id="hl-27" style="left:47.18px;top:634.19px;width:326.88px;height:30.77px"></div>
+          <div class="ripple" id="rp-27" style="left:170.62px;top:609.58px"></div>
+          <div class="finger" id="fg-27" style="left:188.62px;top:627.58px"></div>
+          <div class="hl" id="hl-28" style="left:32.58px;top:389.17px;width:341.48px;height:66.22px"></div>
+          <div class="ripple" id="rp-28" style="left:163.32px;top:382.28px"></div>
+          <div class="finger" id="fg-28" style="left:181.32px;top:400.28px"></div>
+          <div class="hl" id="hl-29" style="left:32.58px;top:410.02px;width:341.48px;height:59.96px"></div>
+          <div class="ripple" id="rp-29" style="left:163.32px;top:400px"></div>
+          <div class="finger" id="fg-29" style="left:181.32px;top:418px"></div>
+          <div class="hl" id="hl-30" style="left:-6px;top:181.68px;width:418.64px;height:86.03px"></div>
+          <div class="ripple" id="rp-30" style="left:163.32px;top:184.7px"></div>
+          <div class="finger" id="fg-30" style="left:181.32px;top:202.7px"></div>
+          <div class="hl" id="hl-31" style="left:203.57px;top:803.1px;width:188.21px;height:66.22px"></div>
+          <div class="ripple" id="rp-31" style="left:257.68px;top:796.21px"></div>
+          <div class="finger" id="fg-31" style="left:275.68px;top:814.21px"></div>
+          <div class="hl" id="hl-32" style="left:32.58px;top:421.49px;width:133.99px;height:37.019999999999996px"></div>
+          <div class="ripple" id="rp-32" style="left:59.56999999999999px;top:400px"></div>
+          <div class="finger" id="fg-32" style="left:77.57px;top:418px"></div>
+          <div class="hl" id="hl-33" style="left:203.57px;top:797.89px;width:187.17px;height:66.22px"></div>
+          <div class="ripple" id="rp-33" style="left:257.15px;top:791px"></div>
+          <div class="finger" id="fg-33" style="left:275.15px;top:809px"></div>
+          <div class="hl" id="hl-34" style="left:49.26px;top:68.03px;width:65.18px;height:30.77px"></div>
+          <div class="ripple" id="rp-34" style="left:41.849999999999994px;top:43.42px"></div>
+          <div class="finger" id="fg-34" style="left:59.849999999999994px;top:61.42px"></div>
+          <div class="hl" id="hl-35" style="left:32.58px;top:498.64px;width:341.48px;height:66.22px"></div>
+          <div class="ripple" id="rp-35" style="left:163.32px;top:491.75px"></div>
+          <div class="finger" id="fg-35" style="left:181.32px;top:509.75px"></div>
+          <div class="hl" id="hl-36" style="left:32.58px;top:408.98px;width:170.48px;height:62.05px"></div>
+          <div class="ripple" id="rp-36" style="left:77.82px;top:400.01px"></div>
+          <div class="finger" id="fg-36" style="left:95.82px;top:418.01px"></div>
+          <div class="hl" id="hl-37" style="left:32.58px;top:297.41px;width:172.57px;height:66.22px"></div>
+          <div class="ripple" id="rp-37" style="left:78.87px;top:290.52px"></div>
+          <div class="finger" id="fg-37" style="left:96.87px;top:308.52px"></div>
+          <div class="hl" id="hl-38" style="left:203.57px;top:797.89px;width:187.17px;height:66.22px"></div>
+          <div class="ripple" id="rp-38" style="left:257.15px;top:791px"></div>
+          <div class="finger" id="fg-38" style="left:275.15px;top:809px"></div>
+          <div class="hl" id="hl-39" style="left:299.5px;top:72.2px;width:74.56px;height:30.77px"></div>
+          <div class="ripple" id="rp-39" style="left:296.78px;top:47.59px"></div>
+          <div class="finger" id="fg-39" style="left:314.78px;top:65.59px"></div>
+          
+          <div class="hl" id="hl-41" style="left:14.850000000000001px;top:289.07px;width:312.28px;height:28.68px"></div>
+          <div class="ripple" id="rp-41" style="left:130.99px;top:263.41px"></div>
+          <div class="finger" id="fg-41" style="left:148.99px;top:281.41px"></div>
+          
+          <div class="hl" id="hl-43" style="left:-6px;top:85.75px;width:418.64px;height:157.97px"></div>
+          <div class="ripple" id="rp-43" style="left:163.32px;top:124.74000000000001px"></div>
+          <div class="finger" id="fg-43" style="left:181.32px;top:142.74px"></div>
+          </div></div>
+        </div>
+
+    <div class="card" id="card-0">
+      <div class="card-k">บทที่ 1 / 9 · A1</div>
+      <h2 class="card-th">เริ่มต้นวัน</h2>
+      <p class="card-en">Start the day</p>
+    </div>
+    <div class="card" id="card-1">
+      <div class="card-k">บทที่ 2 / 9 · A2</div>
+      <h2 class="card-th">รับสินค้าเข้า</h2>
+      <p class="card-en">Receive stock</p>
+    </div>
+    <div class="card" id="card-2">
+      <div class="card-k">บทที่ 3 / 9 · A3</div>
+      <h2 class="card-th">บันทึกยอดขาย</h2>
+      <p class="card-en">Record sales</p>
+    </div>
+    <div class="card" id="card-3">
+      <div class="card-k">บทที่ 4 / 9 · A4</div>
+      <h2 class="card-th">ดูกำไรจริง</h2>
+      <p class="card-en">See true profit</p>
+    </div>
+    <div class="card" id="card-4">
+      <div class="card-k">บทที่ 5 / 9 · A5</div>
+      <h2 class="card-th">พิมพ์ฉลาก QR</h2>
+      <p class="card-en">Print QR labels</p>
+    </div>
+    <div class="card" id="card-5">
+      <div class="card-k">บทที่ 6 / 9 · A6</div>
+      <h2 class="card-th">ทำใบเสนอราคา</h2>
+      <p class="card-en">Quote an installation</p>
+    </div>
+    <div class="card" id="card-6">
+      <div class="card-k">บทที่ 7 / 9 · A7</div>
+      <h2 class="card-th">รับชำระเงิน</h2>
+      <p class="card-en">Get paid</p>
+    </div>
+    <div class="card" id="card-7">
+      <div class="card-k">บทที่ 8 / 9 · A8</div>
+      <h2 class="card-th">งานติดตั้ง</h2>
+      <p class="card-en">Run the install job</p>
+    </div>
+    <div class="card" id="card-8">
+      <div class="card-k">บทที่ 9 / 9 · A9</div>
+      <h2 class="card-th">ควบคุมระบบ</h2>
+      <p class="card-en">Stay in control</p>
+    </div>
+
+        <div class="layer" id="intro">
+          <div class="i-mark"><span>BL</span></div>
+          <div class="i-line i-kicker">Demo · ระบบหลังร้าน</div>
+          <h1 class="i-line i-title">Bank Studio · Luminos</h1>
+          <p class="i-line i-sub">สต็อกสินค้า ยอดขาย ใบเสนอราคา และงานติดตั้ง ในระบบเดียว</p>
+          <div class="i-line i-label">มุมมองเจ้าของร้าน <em>Owner walkthrough</em></div>
+        </div>
+
+        <div class="layer" id="outro">
+          <h2 class="o-line o-title">ใช้ได้ทั้งมือถือและคอมพิวเตอร์</h2>
+          <p class="o-line o-sub">Works on phone and desktop — one system for both businesses.</p>
+          <div class="o-line o-grid">
+            <div><div class="o-k">ทดลองใช้ · Try it</div><div class="o-v">bank-studio-luminos-serene.vercel.app</div></div>
+            <div><div class="o-k">บัญชีทดลอง · Demo accounts</div><div class="o-v">admin1 · staff_bs · staff_lm<br/>รหัสผ่าน demo1234</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo('#intro .i-mark', { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.7, ease: 'back.out(1.6)' }, 0.2);
+      tl.fromTo('#intro .i-line', { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.18, ease: 'power3.out' }, 0.5);
+      tl.to('#intro', { autoAlpha: 0, duration: 0.45, ease: 'power2.in' }, 4.05);
+      tl.set('#stage', { autoAlpha: 1 }, 4.45);
+      tl.fromTo('#bar', { scaleX: 0 }, { scaleX: 1, duration: 259.39, ease: 'none' }, 4.5);
+      tl.fromTo('#card-0', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power1.out' }, 4.5);
+      tl.fromTo('#card-0 .card-th', { y: 30 }, { y: 0, duration: 0.6, ease: 'power3.out' }, 4.5);
+      tl.fromTo('#card-0 .card-en, #card-0 .card-k', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 4.75);
+      tl.to('#card-0', { autoAlpha: 0, duration: 0.35, ease: 'power1.in' }, 6.75);
+      tl.set('#chip-A1', { autoAlpha: 1 }, 4.5);
+      tl.set('#chip-A2', { autoAlpha: 0 }, 4.5);
+      tl.set('#chip-A3', { autoAlpha: 0 }, 4.5);
+      tl.set('#chip-A4', { autoAlpha: 0 }, 4.5);
+      tl.set('#chip-A5', { autoAlpha: 0 }, 4.5);
+      tl.set('#chip-A6', { autoAlpha: 0 }, 4.5);
+      tl.set('#chip-A7', { autoAlpha: 0 }, 4.5);
+      tl.set('#chip-A8', { autoAlpha: 0 }, 4.5);
+      tl.set('#chip-A9', { autoAlpha: 0 }, 4.5);
+      tl.set('#shot-0', { autoAlpha: 1 }, 6.7);
+      tl.set('#shot-0', { autoAlpha: 0 }, 12.7);
+      tl.fromTo('#cap-0', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 7.2);
+      tl.to('#cap-0', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 12);
+      tl.fromTo('#hl-0', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 8.3);
+      tl.fromTo('#fg-0', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 10.55);
+      tl.to('#fg-0', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 11);
+      tl.fromTo('#rp-0', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 11);
+      tl.to('#hl-0, #fg-0', { autoAlpha: 0, duration: 0.25 }, 12.1);
+      tl.fromTo('#shot-1', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 12.3);
+      tl.set('#shot-1', { autoAlpha: 0 }, 17.93);
+      tl.fromTo('#cap-1', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 12.4);
+      tl.to('#cap-1', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 17.23);
+      tl.fromTo('#hl-1', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 13.5);
+      tl.fromTo('#fg-1', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 15.78);
+      tl.to('#fg-1', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 16.23);
+      tl.fromTo('#rp-1', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 16.23);
+      tl.to('#hl-1, #fg-1', { autoAlpha: 0, duration: 0.25 }, 17.33);
+      tl.fromTo('#shot-2', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 17.53);
+      tl.set('#shot-2', { autoAlpha: 0 }, 23.13);
+      tl.fromTo('#cap-2', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 17.63);
+      tl.to('#cap-2', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 22.43);
+      tl.fromTo('#hl-2', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 18.73);
+      tl.fromTo('#fg-2', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 20.98);
+      tl.to('#fg-2', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 21.43);
+      tl.fromTo('#rp-2', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 21.43);
+      tl.to('#hl-2, #fg-2', { autoAlpha: 0, duration: 0.25 }, 22.53);
+      tl.fromTo('#shot-3', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 22.73);
+      tl.set('#shot-3', { autoAlpha: 0 }, 28.69);
+      tl.fromTo('#cap-3', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 22.83);
+      tl.to('#cap-3', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 27.99);
+      tl.fromTo('#hl-3', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 23.93);
+      tl.fromTo('#fg-3', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 26.54);
+      tl.to('#fg-3', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 26.99);
+      tl.fromTo('#rp-3', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 26.99);
+      tl.to('#hl-3, #fg-3', { autoAlpha: 0, duration: 0.25 }, 28.09);
+      tl.fromTo('#card-1', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power1.out' }, 28.29);
+      tl.fromTo('#card-1 .card-th', { y: 30 }, { y: 0, duration: 0.6, ease: 'power3.out' }, 28.29);
+      tl.fromTo('#card-1 .card-en, #card-1 .card-k', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 28.54);
+      tl.to('#card-1', { autoAlpha: 0, duration: 0.35, ease: 'power1.in' }, 30.54);
+      tl.set('#chip-A1', { autoAlpha: 0 }, 28.29);
+      tl.set('#chip-A2', { autoAlpha: 1 }, 28.29);
+      tl.set('#chip-A3', { autoAlpha: 0 }, 28.29);
+      tl.set('#chip-A4', { autoAlpha: 0 }, 28.29);
+      tl.set('#chip-A5', { autoAlpha: 0 }, 28.29);
+      tl.set('#chip-A6', { autoAlpha: 0 }, 28.29);
+      tl.set('#chip-A7', { autoAlpha: 0 }, 28.29);
+      tl.set('#chip-A8', { autoAlpha: 0 }, 28.29);
+      tl.set('#chip-A9', { autoAlpha: 0 }, 28.29);
+      tl.set('#shot-4', { autoAlpha: 1 }, 30.49);
+      tl.set('#shot-4', { autoAlpha: 0 }, 36.49);
+      tl.fromTo('#cap-4', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 30.99);
+      tl.to('#cap-4', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 35.79);
+      tl.fromTo('#hl-4', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 32.09);
+      tl.fromTo('#fg-4', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 34.34);
+      tl.to('#fg-4', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 34.79);
+      tl.fromTo('#rp-4', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 34.79);
+      tl.to('#hl-4, #fg-4', { autoAlpha: 0, duration: 0.25 }, 35.89);
+      tl.fromTo('#shot-5', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 36.09);
+      tl.set('#shot-5', { autoAlpha: 0 }, 41.84);
+      tl.fromTo('#cap-5', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 36.19);
+      tl.to('#cap-5', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 41.14);
+      tl.fromTo('#hl-5', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 37.29);
+      tl.fromTo('#fg-5', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 39.69);
+      tl.to('#fg-5', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 40.14);
+      tl.fromTo('#rp-5', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 40.14);
+      tl.to('#hl-5, #fg-5', { autoAlpha: 0, duration: 0.25 }, 41.24);
+      tl.fromTo('#shot-6', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 41.44);
+      tl.set('#shot-6', { autoAlpha: 0 }, 47.19);
+      tl.fromTo('#cap-6', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 41.54);
+      tl.to('#cap-6', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 46.49);
+      tl.fromTo('#hl-6', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 42.64);
+      tl.fromTo('#fg-6', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 45.04);
+      tl.to('#fg-6', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 45.49);
+      tl.fromTo('#rp-6', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 45.49);
+      tl.to('#hl-6, #fg-6', { autoAlpha: 0, duration: 0.25 }, 46.59);
+      tl.fromTo('#shot-7', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 46.79);
+      tl.set('#shot-7', { autoAlpha: 0 }, 52.54);
+      tl.fromTo('#cap-7', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 46.89);
+      tl.to('#cap-7', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 51.84);
+      tl.fromTo('#hl-7', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 47.99);
+      tl.fromTo('#fg-7', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 50.39);
+      tl.to('#fg-7', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 50.84);
+      tl.fromTo('#rp-7', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 50.84);
+      tl.to('#hl-7, #fg-7', { autoAlpha: 0, duration: 0.25 }, 51.94);
+      tl.fromTo('#shot-8', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 52.14);
+      tl.set('#shot-8', { autoAlpha: 0 }, 57.92);
+      tl.fromTo('#cap-8', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 52.24);
+      tl.to('#cap-8', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 57.22);
+      tl.fromTo('#hl-8', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 53.34);
+      tl.fromTo('#fg-8', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 55.77);
+      tl.to('#fg-8', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 56.22);
+      tl.fromTo('#rp-8', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 56.22);
+      tl.to('#hl-8, #fg-8', { autoAlpha: 0, duration: 0.25 }, 57.32);
+      tl.fromTo('#card-2', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power1.out' }, 57.52);
+      tl.fromTo('#card-2 .card-th', { y: 30 }, { y: 0, duration: 0.6, ease: 'power3.out' }, 57.52);
+      tl.fromTo('#card-2 .card-en, #card-2 .card-k', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 57.77);
+      tl.to('#card-2', { autoAlpha: 0, duration: 0.35, ease: 'power1.in' }, 59.77);
+      tl.set('#chip-A1', { autoAlpha: 0 }, 57.52);
+      tl.set('#chip-A2', { autoAlpha: 0 }, 57.52);
+      tl.set('#chip-A3', { autoAlpha: 1 }, 57.52);
+      tl.set('#chip-A4', { autoAlpha: 0 }, 57.52);
+      tl.set('#chip-A5', { autoAlpha: 0 }, 57.52);
+      tl.set('#chip-A6', { autoAlpha: 0 }, 57.52);
+      tl.set('#chip-A7', { autoAlpha: 0 }, 57.52);
+      tl.set('#chip-A8', { autoAlpha: 0 }, 57.52);
+      tl.set('#chip-A9', { autoAlpha: 0 }, 57.52);
+      tl.set('#shot-9', { autoAlpha: 1 }, 59.72);
+      tl.set('#shot-9', { autoAlpha: 0 }, 66.05);
+      tl.fromTo('#cap-9', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 60.22);
+      tl.to('#cap-9', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 65.35);
+      tl.fromTo('#hl-9', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 61.32);
+      tl.fromTo('#fg-9', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 63.9);
+      tl.to('#fg-9', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 64.35);
+      tl.fromTo('#rp-9', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 64.35);
+      tl.to('#hl-9, #fg-9', { autoAlpha: 0, duration: 0.25 }, 65.45);
+      tl.fromTo('#shot-10', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 65.65);
+      tl.set('#shot-10', { autoAlpha: 0 }, 71.43);
+      tl.fromTo('#cap-10', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 65.75);
+      tl.to('#cap-10', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 70.73);
+      tl.fromTo('#hl-10', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 66.85);
+      tl.fromTo('#fg-10', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 69.28);
+      tl.to('#fg-10', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 69.73);
+      tl.fromTo('#rp-10', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 69.73);
+      tl.to('#hl-10, #fg-10', { autoAlpha: 0, duration: 0.25 }, 70.83);
+      tl.fromTo('#shot-11', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 71.03);
+      tl.set('#shot-11', { autoAlpha: 0 }, 76.69);
+      tl.fromTo('#cap-11', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 71.13);
+      tl.to('#cap-11', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 75.99);
+      tl.fromTo('#hl-11', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 72.23);
+      tl.fromTo('#fg-11', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 74.54);
+      tl.to('#fg-11', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 74.99);
+      tl.fromTo('#rp-11', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 74.99);
+      tl.to('#hl-11, #fg-11', { autoAlpha: 0, duration: 0.25 }, 76.09);
+      tl.fromTo('#shot-12', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 76.29);
+      tl.set('#shot-12', { autoAlpha: 0 }, 82.4);
+      tl.fromTo('#cap-12', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 76.39);
+      tl.to('#cap-12', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 81.7);
+      tl.fromTo('#hl-12', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 77.49);
+      tl.fromTo('#fg-12', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 80.25);
+      tl.to('#fg-12', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 80.7);
+      tl.fromTo('#rp-12', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 80.7);
+      tl.to('#hl-12, #fg-12', { autoAlpha: 0, duration: 0.25 }, 81.8);
+      tl.fromTo('#card-3', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power1.out' }, 82);
+      tl.fromTo('#card-3 .card-th', { y: 30 }, { y: 0, duration: 0.6, ease: 'power3.out' }, 82);
+      tl.fromTo('#card-3 .card-en, #card-3 .card-k', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 82.25);
+      tl.to('#card-3', { autoAlpha: 0, duration: 0.35, ease: 'power1.in' }, 84.25);
+      tl.set('#chip-A1', { autoAlpha: 0 }, 82);
+      tl.set('#chip-A2', { autoAlpha: 0 }, 82);
+      tl.set('#chip-A3', { autoAlpha: 0 }, 82);
+      tl.set('#chip-A4', { autoAlpha: 1 }, 82);
+      tl.set('#chip-A5', { autoAlpha: 0 }, 82);
+      tl.set('#chip-A6', { autoAlpha: 0 }, 82);
+      tl.set('#chip-A7', { autoAlpha: 0 }, 82);
+      tl.set('#chip-A8', { autoAlpha: 0 }, 82);
+      tl.set('#chip-A9', { autoAlpha: 0 }, 82);
+      tl.set('#shot-13', { autoAlpha: 1 }, 84.2);
+      tl.set('#shot-13', { autoAlpha: 0 }, 90.29);
+      tl.fromTo('#cap-13', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 84.7);
+      tl.to('#cap-13', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 89.59);
+      tl.fromTo('#hl-13', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 85.8);
+      tl.fromTo('#fg-13', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 88.14);
+      tl.to('#fg-13', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 88.59);
+      tl.fromTo('#rp-13', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 88.59);
+      tl.to('#hl-13, #fg-13', { autoAlpha: 0, duration: 0.25 }, 89.69);
+      tl.fromTo('#shot-14', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 89.89);
+      tl.set('#shot-14', { autoAlpha: 0 }, 95.79);
+      tl.fromTo('#cap-14', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 89.99);
+      tl.to('#cap-14', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 95.09);
+      tl.fromTo('#hl-14', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 91.09);
+      tl.fromTo('#fg-14', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 93.64);
+      tl.to('#fg-14', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 94.09);
+      tl.fromTo('#rp-14', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 94.09);
+      tl.to('#hl-14, #fg-14', { autoAlpha: 0, duration: 0.25 }, 95.19);
+      tl.fromTo('#shot-15', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 95.39);
+      tl.set('#shot-15', { autoAlpha: 0 }, 101.14);
+      tl.fromTo('#cap-15', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 95.49);
+      tl.to('#cap-15', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 100.44);
+      tl.fromTo('#hl-15', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 96.59);
+      tl.fromTo('#fg-15', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 98.99);
+      tl.to('#fg-15', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 99.44);
+      tl.fromTo('#rp-15', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 99.44);
+      tl.to('#hl-15, #fg-15', { autoAlpha: 0, duration: 0.25 }, 100.54);
+      tl.fromTo('#shot-16', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 100.74);
+      tl.set('#shot-16', { autoAlpha: 0 }, 106.34);
+      tl.fromTo('#cap-16', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 100.84);
+      tl.to('#cap-16', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 105.64);
+      tl.fromTo('#hl-16', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 101.94);
+      tl.fromTo('#fg-16', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 104.19);
+      tl.to('#fg-16', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 104.64);
+      tl.fromTo('#rp-16', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 104.64);
+      tl.to('#hl-16, #fg-16', { autoAlpha: 0, duration: 0.25 }, 105.74);
+      tl.fromTo('#shot-17', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 105.94);
+      tl.set('#shot-17', { autoAlpha: 0 }, 111.75);
+      tl.fromTo('#cap-17', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 106.04);
+      tl.to('#cap-17', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 111.05);
+      tl.fromTo('#hl-17', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 107.14);
+      tl.fromTo('#fg-17', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 109.6);
+      tl.to('#fg-17', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 110.05);
+      tl.fromTo('#rp-17', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 110.05);
+      tl.to('#hl-17, #fg-17', { autoAlpha: 0, duration: 0.25 }, 111.15);
+      tl.fromTo('#card-4', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power1.out' }, 111.35);
+      tl.fromTo('#card-4 .card-th', { y: 30 }, { y: 0, duration: 0.6, ease: 'power3.out' }, 111.35);
+      tl.fromTo('#card-4 .card-en, #card-4 .card-k', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 111.6);
+      tl.to('#card-4', { autoAlpha: 0, duration: 0.35, ease: 'power1.in' }, 113.6);
+      tl.set('#chip-A1', { autoAlpha: 0 }, 111.35);
+      tl.set('#chip-A2', { autoAlpha: 0 }, 111.35);
+      tl.set('#chip-A3', { autoAlpha: 0 }, 111.35);
+      tl.set('#chip-A4', { autoAlpha: 0 }, 111.35);
+      tl.set('#chip-A5', { autoAlpha: 1 }, 111.35);
+      tl.set('#chip-A6', { autoAlpha: 0 }, 111.35);
+      tl.set('#chip-A7', { autoAlpha: 0 }, 111.35);
+      tl.set('#chip-A8', { autoAlpha: 0 }, 111.35);
+      tl.set('#chip-A9', { autoAlpha: 0 }, 111.35);
+      tl.set('#shot-18', { autoAlpha: 1 }, 113.55);
+      tl.set('#shot-18', { autoAlpha: 0 }, 119.79);
+      tl.fromTo('#cap-18', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 114.05);
+      tl.to('#cap-18', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 119.09);
+      tl.fromTo('#hl-18', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 115.15);
+      tl.fromTo('#fg-18', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 117.64);
+      tl.to('#fg-18', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 118.09);
+      tl.fromTo('#rp-18', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 118.09);
+      tl.to('#hl-18, #fg-18', { autoAlpha: 0, duration: 0.25 }, 119.19);
+      tl.fromTo('#card-5', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power1.out' }, 119.39);
+      tl.fromTo('#card-5 .card-th', { y: 30 }, { y: 0, duration: 0.6, ease: 'power3.out' }, 119.39);
+      tl.fromTo('#card-5 .card-en, #card-5 .card-k', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 119.64);
+      tl.to('#card-5', { autoAlpha: 0, duration: 0.35, ease: 'power1.in' }, 121.64);
+      tl.set('#chip-A1', { autoAlpha: 0 }, 119.39);
+      tl.set('#chip-A2', { autoAlpha: 0 }, 119.39);
+      tl.set('#chip-A3', { autoAlpha: 0 }, 119.39);
+      tl.set('#chip-A4', { autoAlpha: 0 }, 119.39);
+      tl.set('#chip-A5', { autoAlpha: 0 }, 119.39);
+      tl.set('#chip-A6', { autoAlpha: 1 }, 119.39);
+      tl.set('#chip-A7', { autoAlpha: 0 }, 119.39);
+      tl.set('#chip-A8', { autoAlpha: 0 }, 119.39);
+      tl.set('#chip-A9', { autoAlpha: 0 }, 119.39);
+      tl.set('#shot-19', { autoAlpha: 1 }, 121.59);
+      tl.set('#shot-19', { autoAlpha: 0 }, 127.68);
+      tl.fromTo('#cap-19', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 122.09);
+      tl.to('#cap-19', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 126.98);
+      tl.fromTo('#hl-19', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 123.19);
+      tl.fromTo('#fg-19', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 125.53);
+      tl.to('#fg-19', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 125.98);
+      tl.fromTo('#rp-19', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 125.98);
+      tl.to('#hl-19, #fg-19', { autoAlpha: 0, duration: 0.25 }, 127.08);
+      tl.fromTo('#shot-20', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 127.28);
+      tl.set('#shot-20', { autoAlpha: 0 }, 133);
+      tl.fromTo('#cap-20', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 127.38);
+      tl.to('#cap-20', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 132.3);
+      tl.fromTo('#hl-20', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 128.48);
+      tl.fromTo('#fg-20', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 130.85);
+      tl.to('#fg-20', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 131.3);
+      tl.fromTo('#rp-20', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 131.3);
+      tl.to('#hl-20, #fg-20', { autoAlpha: 0, duration: 0.25 }, 132.4);
+      tl.fromTo('#shot-21', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 132.6);
+      tl.set('#shot-21', { autoAlpha: 0 }, 138.59);
+      tl.fromTo('#cap-21', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 132.7);
+      tl.to('#cap-21', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 137.89);
+      tl.fromTo('#hl-21', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 133.8);
+      tl.fromTo('#fg-21', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 136.44);
+      tl.to('#fg-21', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 136.89);
+      tl.fromTo('#rp-21', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 136.89);
+      tl.to('#hl-21, #fg-21', { autoAlpha: 0, duration: 0.25 }, 137.99);
+      tl.fromTo('#shot-22', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 138.19);
+      tl.set('#shot-22', { autoAlpha: 0 }, 144.3);
+      tl.fromTo('#cap-22', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 138.29);
+      tl.to('#cap-22', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 143.6);
+      tl.fromTo('#hl-22', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 139.39);
+      tl.fromTo('#fg-22', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 142.15);
+      tl.to('#fg-22', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 142.6);
+      tl.fromTo('#rp-22', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 142.6);
+      tl.to('#hl-22, #fg-22', { autoAlpha: 0, duration: 0.25 }, 143.7);
+      tl.fromTo('#shot-23', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 143.9);
+      tl.set('#shot-23', { autoAlpha: 0 }, 150.04);
+      tl.fromTo('#cap-23', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 144);
+      tl.to('#cap-23', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 149.34);
+      tl.fromTo('#hl-23', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 145.1);
+      tl.fromTo('#fg-23', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 147.89);
+      tl.to('#fg-23', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 148.34);
+      tl.fromTo('#rp-23', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 148.34);
+      tl.to('#hl-23, #fg-23', { autoAlpha: 0, duration: 0.25 }, 149.44);
+      tl.fromTo('#shot-24', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 149.64);
+      tl.set('#shot-24', { autoAlpha: 0 }, 155.24);
+      tl.fromTo('#cap-24', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 149.74);
+      tl.to('#cap-24', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 154.54);
+      tl.fromTo('#hl-24', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 150.84);
+      tl.fromTo('#fg-24', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 153.09);
+      tl.to('#fg-24', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 153.54);
+      tl.fromTo('#rp-24', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 153.54);
+      tl.to('#hl-24, #fg-24', { autoAlpha: 0, duration: 0.25 }, 154.64);
+      tl.fromTo('#shot-25', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 154.84);
+      tl.set('#shot-25', { autoAlpha: 0 }, 160.56);
+      tl.fromTo('#cap-25', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 154.94);
+      tl.to('#cap-25', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 159.86);
+      tl.fromTo('#hl-25', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 156.04);
+      tl.fromTo('#fg-25', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 158.41);
+      tl.to('#fg-25', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 158.86);
+      tl.fromTo('#rp-25', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 158.86);
+      tl.to('#hl-25, #fg-25', { autoAlpha: 0, duration: 0.25 }, 159.96);
+      tl.fromTo('#shot-26', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 160.16);
+      tl.set('#shot-26', { autoAlpha: 0 }, 166);
+      tl.fromTo('#cap-26', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 160.26);
+      tl.to('#cap-26', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 165.3);
+      tl.fromTo('#hl-26', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 161.36);
+      tl.fromTo('#fg-26', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 163.85);
+      tl.to('#fg-26', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 164.3);
+      tl.fromTo('#rp-26', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 164.3);
+      tl.to('#hl-26, #fg-26', { autoAlpha: 0, duration: 0.25 }, 165.4);
+      tl.fromTo('#card-6', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power1.out' }, 165.6);
+      tl.fromTo('#card-6 .card-th', { y: 30 }, { y: 0, duration: 0.6, ease: 'power3.out' }, 165.6);
+      tl.fromTo('#card-6 .card-en, #card-6 .card-k', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 165.85);
+      tl.to('#card-6', { autoAlpha: 0, duration: 0.35, ease: 'power1.in' }, 167.85);
+      tl.set('#chip-A1', { autoAlpha: 0 }, 165.6);
+      tl.set('#chip-A2', { autoAlpha: 0 }, 165.6);
+      tl.set('#chip-A3', { autoAlpha: 0 }, 165.6);
+      tl.set('#chip-A4', { autoAlpha: 0 }, 165.6);
+      tl.set('#chip-A5', { autoAlpha: 0 }, 165.6);
+      tl.set('#chip-A6', { autoAlpha: 0 }, 165.6);
+      tl.set('#chip-A7', { autoAlpha: 1 }, 165.6);
+      tl.set('#chip-A8', { autoAlpha: 0 }, 165.6);
+      tl.set('#chip-A9', { autoAlpha: 0 }, 165.6);
+      tl.set('#shot-27', { autoAlpha: 1 }, 167.8);
+      tl.set('#shot-27', { autoAlpha: 0 }, 174.25);
+      tl.fromTo('#cap-27', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 168.3);
+      tl.to('#cap-27', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 173.55);
+      tl.fromTo('#hl-27', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 169.4);
+      tl.fromTo('#fg-27', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 172.1);
+      tl.to('#fg-27', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 172.55);
+      tl.fromTo('#rp-27', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 172.55);
+      tl.to('#hl-27, #fg-27', { autoAlpha: 0, duration: 0.25 }, 173.65);
+      tl.fromTo('#shot-28', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 173.85);
+      tl.set('#shot-28', { autoAlpha: 0 }, 179.45);
+      tl.fromTo('#cap-28', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 173.95);
+      tl.to('#cap-28', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 178.75);
+      tl.fromTo('#hl-28', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 175.05);
+      tl.fromTo('#fg-28', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 177.3);
+      tl.to('#fg-28', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 177.75);
+      tl.fromTo('#rp-28', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 177.75);
+      tl.to('#hl-28, #fg-28', { autoAlpha: 0, duration: 0.25 }, 178.85);
+      tl.fromTo('#shot-29', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 179.05);
+      tl.set('#shot-29', { autoAlpha: 0 }, 184.92);
+      tl.fromTo('#cap-29', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 179.15);
+      tl.to('#cap-29', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 184.22);
+      tl.fromTo('#hl-29', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 180.25);
+      tl.fromTo('#fg-29', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 182.77);
+      tl.to('#fg-29', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 183.22);
+      tl.fromTo('#rp-29', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 183.22);
+      tl.to('#hl-29, #fg-29', { autoAlpha: 0, duration: 0.25 }, 184.32);
+      tl.fromTo('#shot-30', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 184.52);
+      tl.set('#shot-30', { autoAlpha: 0 }, 190.12);
+      tl.fromTo('#cap-30', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 184.62);
+      tl.to('#cap-30', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 189.42);
+      tl.fromTo('#hl-30', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 185.72);
+      tl.fromTo('#fg-30', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 187.97);
+      tl.to('#fg-30', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 188.42);
+      tl.fromTo('#rp-30', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 188.42);
+      tl.to('#hl-30, #fg-30', { autoAlpha: 0, duration: 0.25 }, 189.52);
+      tl.fromTo('#shot-31', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 189.72);
+      tl.set('#shot-31', { autoAlpha: 0 }, 195.32);
+      tl.fromTo('#cap-31', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 189.82);
+      tl.to('#cap-31', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 194.62);
+      tl.fromTo('#hl-31', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 190.92);
+      tl.fromTo('#fg-31', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 193.17);
+      tl.to('#fg-31', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 193.62);
+      tl.fromTo('#rp-31', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 193.62);
+      tl.to('#hl-31, #fg-31', { autoAlpha: 0, duration: 0.25 }, 194.72);
+      tl.fromTo('#shot-32', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 194.92);
+      tl.set('#shot-32', { autoAlpha: 0 }, 200.91);
+      tl.fromTo('#cap-32', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 195.02);
+      tl.to('#cap-32', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 200.21);
+      tl.fromTo('#hl-32', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 196.12);
+      tl.fromTo('#fg-32', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 198.76);
+      tl.to('#fg-32', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 199.21);
+      tl.fromTo('#rp-32', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 199.21);
+      tl.to('#hl-32, #fg-32', { autoAlpha: 0, duration: 0.25 }, 200.31);
+      tl.fromTo('#shot-33', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 200.51);
+      tl.set('#shot-33', { autoAlpha: 0 }, 206.5);
+      tl.fromTo('#cap-33', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 200.61);
+      tl.to('#cap-33', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 205.8);
+      tl.fromTo('#hl-33', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 201.71);
+      tl.fromTo('#fg-33', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 204.35);
+      tl.to('#fg-33', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 204.8);
+      tl.fromTo('#rp-33', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 204.8);
+      tl.to('#hl-33, #fg-33', { autoAlpha: 0, duration: 0.25 }, 205.9);
+      tl.fromTo('#shot-34', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 206.1);
+      tl.set('#shot-34', { autoAlpha: 0 }, 211.7);
+      tl.fromTo('#cap-34', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 206.2);
+      tl.to('#cap-34', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 211);
+      tl.fromTo('#hl-34', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 207.3);
+      tl.fromTo('#fg-34', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 209.55);
+      tl.to('#fg-34', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 210);
+      tl.fromTo('#rp-34', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 210);
+      tl.to('#hl-34, #fg-34', { autoAlpha: 0, duration: 0.25 }, 211.1);
+      tl.fromTo('#card-7', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power1.out' }, 211.3);
+      tl.fromTo('#card-7 .card-th', { y: 30 }, { y: 0, duration: 0.6, ease: 'power3.out' }, 211.3);
+      tl.fromTo('#card-7 .card-en, #card-7 .card-k', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 211.55);
+      tl.to('#card-7', { autoAlpha: 0, duration: 0.35, ease: 'power1.in' }, 213.55);
+      tl.set('#chip-A1', { autoAlpha: 0 }, 211.3);
+      tl.set('#chip-A2', { autoAlpha: 0 }, 211.3);
+      tl.set('#chip-A3', { autoAlpha: 0 }, 211.3);
+      tl.set('#chip-A4', { autoAlpha: 0 }, 211.3);
+      tl.set('#chip-A5', { autoAlpha: 0 }, 211.3);
+      tl.set('#chip-A6', { autoAlpha: 0 }, 211.3);
+      tl.set('#chip-A7', { autoAlpha: 0 }, 211.3);
+      tl.set('#chip-A8', { autoAlpha: 1 }, 211.3);
+      tl.set('#chip-A9', { autoAlpha: 0 }, 211.3);
+      tl.set('#shot-35', { autoAlpha: 1 }, 213.5);
+      tl.set('#shot-35', { autoAlpha: 0 }, 219.8);
+      tl.fromTo('#cap-35', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 214);
+      tl.to('#cap-35', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 219.1);
+      tl.fromTo('#hl-35', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 215.1);
+      tl.fromTo('#fg-35', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 217.65);
+      tl.to('#fg-35', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 218.1);
+      tl.fromTo('#rp-35', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 218.1);
+      tl.to('#hl-35, #fg-35', { autoAlpha: 0, duration: 0.25 }, 219.2);
+      tl.fromTo('#shot-36', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 219.4);
+      tl.set('#shot-36', { autoAlpha: 0 }, 225.24);
+      tl.fromTo('#cap-36', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 219.5);
+      tl.to('#cap-36', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 224.54);
+      tl.fromTo('#hl-36', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 220.6);
+      tl.fromTo('#fg-36', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 223.09);
+      tl.to('#fg-36', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 223.54);
+      tl.fromTo('#rp-36', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 223.54);
+      tl.to('#hl-36, #fg-36', { autoAlpha: 0, duration: 0.25 }, 224.64);
+      tl.fromTo('#shot-37', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 224.84);
+      tl.set('#shot-37', { autoAlpha: 0 }, 230.71);
+      tl.fromTo('#cap-37', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 224.94);
+      tl.to('#cap-37', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 230.01);
+      tl.fromTo('#hl-37', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 226.04);
+      tl.fromTo('#fg-37', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 228.56);
+      tl.to('#fg-37', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 229.01);
+      tl.fromTo('#rp-37', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 229.01);
+      tl.to('#hl-37, #fg-37', { autoAlpha: 0, duration: 0.25 }, 230.11);
+      tl.fromTo('#shot-38', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 230.31);
+      tl.set('#shot-38', { autoAlpha: 0 }, 236.06);
+      tl.fromTo('#cap-38', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 230.41);
+      tl.to('#cap-38', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 235.36);
+      tl.fromTo('#hl-38', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 231.51);
+      tl.fromTo('#fg-38', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 233.91);
+      tl.to('#fg-38', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 234.36);
+      tl.fromTo('#rp-38', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 234.36);
+      tl.to('#hl-38, #fg-38', { autoAlpha: 0, duration: 0.25 }, 235.46);
+      tl.fromTo('#shot-39', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 235.66);
+      tl.set('#shot-39', { autoAlpha: 0 }, 241.53);
+      tl.fromTo('#cap-39', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 235.76);
+      tl.to('#cap-39', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 240.83);
+      tl.fromTo('#hl-39', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 236.86);
+      tl.fromTo('#fg-39', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 239.38);
+      tl.to('#fg-39', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 239.83);
+      tl.fromTo('#rp-39', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 239.83);
+      tl.to('#hl-39, #fg-39', { autoAlpha: 0, duration: 0.25 }, 240.93);
+      tl.fromTo('#shot-40', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 241.13);
+      tl.set('#shot-40', { autoAlpha: 0 }, 245.93);
+      tl.fromTo('#cap-40', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 241.23);
+      tl.to('#cap-40', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 245.23);
+      tl.fromTo('#card-8', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power1.out' }, 245.53);
+      tl.fromTo('#card-8 .card-th', { y: 30 }, { y: 0, duration: 0.6, ease: 'power3.out' }, 245.53);
+      tl.fromTo('#card-8 .card-en, #card-8 .card-k', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 245.78);
+      tl.to('#card-8', { autoAlpha: 0, duration: 0.35, ease: 'power1.in' }, 247.78);
+      tl.set('#chip-A1', { autoAlpha: 0 }, 245.53);
+      tl.set('#chip-A2', { autoAlpha: 0 }, 245.53);
+      tl.set('#chip-A3', { autoAlpha: 0 }, 245.53);
+      tl.set('#chip-A4', { autoAlpha: 0 }, 245.53);
+      tl.set('#chip-A5', { autoAlpha: 0 }, 245.53);
+      tl.set('#chip-A6', { autoAlpha: 0 }, 245.53);
+      tl.set('#chip-A7', { autoAlpha: 0 }, 245.53);
+      tl.set('#chip-A8', { autoAlpha: 0 }, 245.53);
+      tl.set('#chip-A9', { autoAlpha: 1 }, 245.53);
+      tl.set('#shot-41', { autoAlpha: 1 }, 247.73);
+      tl.set('#shot-41', { autoAlpha: 0 }, 253.94);
+      tl.fromTo('#cap-41', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 248.23);
+      tl.to('#cap-41', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 253.24);
+      tl.fromTo('#hl-41', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 249.33);
+      tl.fromTo('#fg-41', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 251.79);
+      tl.to('#fg-41', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 252.24);
+      tl.fromTo('#rp-41', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 252.24);
+      tl.to('#hl-41, #fg-41', { autoAlpha: 0, duration: 0.25 }, 253.34);
+      tl.fromTo('#shot-42', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 253.54);
+      tl.set('#shot-42', { autoAlpha: 0 }, 258.79);
+      tl.fromTo('#cap-42', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 253.64);
+      tl.to('#cap-42', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 258.09);
+      tl.fromTo('#shot-43', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.inOut' }, 258.39);
+      tl.set('#shot-43', { autoAlpha: 0 }, 264.29);
+      tl.fromTo('#cap-43', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 258.49);
+      tl.to('#cap-43', { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power1.in' }, 263.59);
+      tl.fromTo('#hl-43', { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 259.59);
+      tl.fromTo('#fg-43', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 0.9, scale: 1, duration: 0.4, ease: 'power2.out' }, 262.14);
+      tl.to('#fg-43', { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 }, 262.59);
+      tl.fromTo('#rp-43', { autoAlpha: 0.55, scale: 0.2 }, { autoAlpha: 0, scale: 1.9, duration: 0.75, ease: 'power2.out' }, 262.59);
+      tl.to('#hl-43, #fg-43', { autoAlpha: 0, duration: 0.25 }, 263.69);
+      tl.fromTo('#outro', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 263.89);
+      tl.fromTo('#outro .o-line', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.15, ease: 'power3.out' }, 264.19);
+      tl.set('#stage', { autoAlpha: 0 }, 264.39);
+      window.__timelines['main'] = tl;
+    </script>
+  </body>
+</html>
