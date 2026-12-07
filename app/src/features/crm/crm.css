@@ -1,0 +1,57 @@
+.crm { padding: 20px var(--pad-x) 32px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+@media (min-width: 1024px) { .crm { padding: 36px 40px; } }
+.crm__head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 24px; padding-bottom: 18px; border-bottom: 1px solid var(--ink); }
+.crm__headmain { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.crm__titlerow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.crm__title { margin: 0; }
+.crm__stats { display: flex; flex-wrap: wrap; gap: 12px 0; }
+.crm__stat { border-left: 1px solid var(--rule); padding-left: 16px; margin-right: 16px; }
+.crm__stat:last-child { margin-right: 0; }
+.crm__fig { font-size: 34px; line-height: 44px; }
+
+.crm__board { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; background: var(--sheet); border: 1px solid var(--rule); border-right: 0; min-height: 470px; }
+.crm-col { flex: 0 0 260px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 8px; padding: 0 12px 12px; border-right: 1px solid var(--rule); min-width: 0; }
+@media (min-width: 1024px) { .crm-col { flex: 1 1 0; min-width: 150px; } }
+.crm-col.is-over { background: var(--sunk); }
+.crm-col__head { display: flex; align-items: center; gap: 8px; padding: 12px 0 10px; border-bottom: 1px solid var(--rule); }
+.crm-col__head--finish { border-bottom: 2px solid var(--ink); }
+.crm-col__name { flex: 1; min-width: 0; }
+.crm-card { display: flex; flex-direction: column; align-items: flex-start; text-align: left; width: 100%; padding: 10px 12px; background: var(--paper); border: 1px solid var(--rule); border-radius: 2px; cursor: grab; }
+.crm-card:hover, .crm-card:focus-visible { border-color: var(--ink-3); }
+.crm-card.is-drag { opacity: .45; }
+.crm-card__name { line-height: 26px; }
+.crm-card__detail { color: var(--ink-2); }
+.crm-slot { border: 1px dashed var(--rule-strong); border-radius: 2px; padding: 10px 0; text-align: center; }
+.crm-addbtn { width: 100%; padding: 8px; border: 1px solid var(--rule-strong); border-radius: 2px; font-size: 13px; font-weight: 500; color: var(--ochre); }
+.crm-addbtn:hover { background: var(--ochre-tint); }
+.crm-add { display: flex; flex-direction: column; gap: 6px; }
+.crm-add .input { min-height: 36px; padding: 6px 10px; font-size: 14px; }
+.crm-add__btns { display: flex; gap: 6px; }
+
+.crm-exit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 16px; border: 1px dashed var(--rule-strong); border-radius: 2px; }
+.crm-exit.is-over { background: var(--sunk); }
+.crm-exit__text { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.crm-exit__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.crm-chip { padding: 2px 10px; border: 1px solid var(--rule-strong); border-radius: 2px; background: var(--paper); font-size: 13px; }
+
+.crm__bottom { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 1024px) { .crm__bottom { grid-template-columns: 1fr 1fr; align-items: start; } }
+.crm-panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 3px; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; }
+.crm-panel__head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.crm-panel__head h2 { margin: 0; }
+.crm-todos { list-style: none; margin: 0; padding: 0; }
+.crm-todo { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--rule); }
+.crm-todo__text { flex: 1; min-width: 0; }
+.crm-todo__text.is-done { text-decoration: line-through; color: var(--ink-3); }
+.crm-check { width: 14px; height: 14px; margin: 0; accent-color: var(--ink); flex: none; }
+.crm-todo__rm { width: 28px; height: 28px; color: var(--ink-3); font-size: 18px; line-height: 1; }
+.crm-todoadd { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; }
+.crm-todoadd .input { flex: 1 1 160px; width: auto; }
+.crm-todoadd .crm-todoadd__date { flex: 0 0 150px; }
+
+.crm-sheet { display: flex; flex-direction: column; gap: 12px; }
+.crm-sheet__stages { display: flex; flex-wrap: wrap; gap: 6px; }
+.crm-stagebtn { padding: 6px 10px; border: 1px solid var(--rule-strong); border-radius: 2px; font-size: 13px; background: var(--paper); }
+.crm-stagebtn.is-on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.crm-stagebtn--drop { border-style: dashed; }
+.crm-sheet__link { color: var(--ochre); text-decoration: underline; }

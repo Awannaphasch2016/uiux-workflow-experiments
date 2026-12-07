@@ -138,7 +138,7 @@ a.row:hover, button.row:hover { background: #fffdf8; }
 @media (min-width: 960px) {
   .has-nav .shell__main { padding-bottom: 0; }
   .shell.has-nav { padding-left: 96px; }
-  .navbar { top: 0; right: auto; width: 96px; height: auto; flex-direction: column; justify-content: flex-start; gap: 6px; padding: 24px 0; border-top: 0; border-right: 1px solid var(--rule); }
+  .navbar { top: 0; right: auto; width: 96px; height: auto; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 6px; padding: 24px 0; border-top: 0; border-right: 1px solid var(--rule); }
   .navbar__item { height: auto; flex: none; padding: 6px 0; }
   .has-nav .screen__footer { bottom: 0; }
   .toast { bottom: 24px; }
